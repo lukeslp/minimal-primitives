@@ -38,4 +38,4 @@ Most games have an Access setting. One switch steps a highlight through the game
 
 Look and hold by head or eyes uses the front camera only if you turn it on in a game's Access settings; frames are processed on the phone and never saved or sent. No internet permission: nothing loads from the network, and links open in your browser. Saves and scores stay on the phone and out of cloud backup and device transfer. The other permission is vibration, for haptic feedback.
 
-Games and collection by Luke Steuber, MIT License. Hexsweeper Sphere geometry inspired by Rob Scanlon's hexasphere.js (MIT). Earth and Moon textures: Solar System Scope, CC BY 4.0. IBM Plex fonts: SIL Open Font License.
+Games and collection: MIT License. Hexsweeper Sphere geometry inspired by Rob Scanlon's hexasphere.js (MIT). Earth and Moon textures: Solar System Scope, CC BY 4.0. IBM Plex fonts: SIL Open Font License.

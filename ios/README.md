@@ -34,6 +34,11 @@ xcodebuild -project MinimalPrimitives.xcodeproj -scheme MinimalPrimitives \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
 ```
 
+For the TestFlight upload script, set `MINIMAL_ASC_CONFIG` to a JSON file with
+`key_id`, `issuer_id` and `key_filepath` for an App Store Connect API key. Run
+`ios/scripts/testflight.sh BUILD_NUMBER` from a logged-in macOS session with the
+signing keychain unlocked. The build number must exceed the previous upload.
+
 The app icon comes from the Hexsweeper Sphere tile, as on Android:
 `swift ios/tools/draw-icons.swift` from the repository root redraws it into
 `Assets.xcassets`.

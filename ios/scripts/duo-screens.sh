@@ -1,6 +1,5 @@
 #!/bin/sh
 # Photograph the app on an iPhone Duo simulator in whatever pose Device Hub has it in.
-# By Luke Steuber.
 #
 #   ios/scripts/duo-screens.sh <simulator udid> <label> [game id]
 #

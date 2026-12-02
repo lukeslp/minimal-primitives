@@ -106,8 +106,11 @@
         {
           "path": "hexsweeper/sphere/assets/reflections/SOURCES.md",
           "source": "sphere/assets/reflections/SOURCES.md",
-          "sha256": "bafae4ba0fbb1e9b7624e256eca217fa476f8e811e9026ef20d7b7d6231ee0dd",
-          "bytes": 4413
+          "sha256": "25d749c6c57b7ba870c7f9b18251857840eca041287a7992c074640b4cbe4cab",
+          "bytes": 4595,
+          "upstreamSha256": "bafae4ba0fbb1e9b7624e256eca217fa476f8e811e9026ef20d7b7d6231ee0dd",
+          "upstreamBytes": 4413,
+          "localChanges": "Correct removed-photo provenance and the third-party notices link; retain unresolved rights concerns."
         },
         {
           "path": "hexsweeper/sphere/assets/reflections/amber-tempest-1280.webp",

@@ -14,7 +14,8 @@ photos into a competing image service. The repository's MIT license does not
 cover these six; they stay under the Unsplash License.
 
 Five had no source and were removed the same day, with their materials. One,
-Stratosphere, has a probable source and is still here.
+Stratosphere, has only a probable source and was removed from this checkout in
+version 0.5.9. Its files remain in Git history; removal did not establish rights.
 
 ## Confirmed
 
@@ -33,12 +34,12 @@ than that would show is not recorded.
 
 ## Not confirmed
 
-Treat this one as **unconfirmed**: no author and no license is recorded, and
+The removed Stratosphere photograph remains **unconfirmed**: no author and no license is recorded, and
 the MIT license does not cover it.
 
 | Subject | Files | What it shows | Search result | Status |
 |---|---|---|---|---|
-| Stratosphere | `stratosphere-1024.webp`, `stratosphere-2048.webp` | Cloud deck from above under a blue sky with cirrus, 2:1 | Closest is [Above-cloud photo of blue skies](https://unsplash.com/photos/yQorCngxzwI), Taylor Van Riper, Unsplash License, a portrait photo. The file here is a 2:1 panorama, so it is either a reworked version or a different image. | probable, not confirmed |
+| Stratosphere | `stratosphere-1024.webp`, `stratosphere-2048.webp` | Cloud deck from above under a blue sky with cirrus, 2:1 | Closest is [Above-cloud photo of blue skies](https://unsplash.com/photos/yQorCngxzwI), Taylor Van Riper, Unsplash License, a portrait photo. The removed file is a 2:1 panorama, so it is either a reworked version or a different image. | probable, not confirmed |
 
 ## Removed
 
@@ -66,5 +67,6 @@ Their sources are not recorded either.
 For each image, record the source page URL, the title, the author as the
 source credits them, the license name and URL, and what was changed (crop,
 rotation, resize, color, WebP conversion). Then move it to the "Reflection
-photographs" section of [THIRD-PARTY-NOTICES.md](../../../THIRD-PARTY-NOTICES.md)
-with that credit. An image whose source cannot be found should be replaced.
+photographs" section of [THIRD-PARTY-NOTICES.md](../../../../../THIRD-PARTY-NOTICES.md)
+with that credit. Unconfirmed images still need a redistribution decision,
+including copies retained in Git history.

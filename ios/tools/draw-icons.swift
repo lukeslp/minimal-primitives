@@ -1,5 +1,5 @@
 // Draws the iOS app icon from the Hexsweeper Sphere tile, the same artwork
-// the Android launcher uses. By Luke Steuber.
+// the Android launcher uses.
 //   swift ios/tools/draw-icons.swift   (from the repository root)
 // The icon is the tile's black line work on white paper, lines thickened by
 // one pixel so they survive small sizes. There is no launch image: the launch

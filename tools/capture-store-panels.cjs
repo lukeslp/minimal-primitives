@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// App Store panels from the built collection. Luke Steuber.
+// App Store panels from the built collection.
 // Usage: node tools/capture-store-panels.cjs EXTRACTED_ZIP_DIR OUT_DIR iphone|ipad [panel,panel]
 // Fresh storage per panel; later boards open through each game's own ?level= link; hints, taps and keys are real input.
 // Uses the same external Playwright and Chrome as the browser tests.
-const {chromium}=require(process.env.MINIMAL_PLAYWRIGHT||'/Users/luke/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core');
+const {chromium}=require(process.env.MINIMAL_PLAYWRIGHT||'playwright-core');
 const http=require('http'),fs=require('fs'),path=require('path');
 const [dir,out,devName]=process.argv.slice(2);
 const DEV={iphone:{viewport:{width:440,height:956},scale:3},ipad:{viewport:{width:1032,height:1376},scale:2}}[devName];
@@ -46,7 +46,7 @@ const panels={
 const only=process.argv[5]?process.argv[5].split(','):Object.keys(panels);
 const server=http.createServer((q,r)=>{const f=path.join(dir,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!f.startsWith(dir)||!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.writeHead(404).end();r.setHeader('Content-Type',types[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(r);}).listen(5016+(devName==='ipad'?1:0),'127.0.0.1',async()=>{
  const port=server.address().port;
- const b=await chromium.launch({executablePath:process.env.MINIMAL_CHROME||'/Users/luke/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'});
+ const b=await chromium.launch({executablePath:process.env.MINIMAL_CHROME||undefined});
  fs.mkdirSync(out,{recursive:true});
  for(const name of only){const s=panels[name];
   const ctx=await b.newContext({viewport:DEV.viewport,deviceScaleFactor:DEV.scale,isMobile:true,hasTouch:false,colorScheme:s.scheme,reducedMotion:'reduce'});

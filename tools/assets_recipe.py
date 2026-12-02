@@ -57,10 +57,13 @@ PHOTO_PRESET = re.compile(
     r'    \{\n      id: "([a-z-]+)",\n      label: "[^"\n]*",\n      shortLabel: "[^"\n]*",\n'
     r'(      fallback: [^\n]*\n)      swatch: [^\n]*\n'
     r'      texture: \{ desktop: "assets/reflections/[^\n]*\n    \},')
-# SOURCES.md: the unconfirmed photograph's table and the line saying it is still here.
-SOURCES_STILL = 'Five had no source and were removed the same day, with their materials. One,\nStratosphere, has a probable source and is still here.\n'
+# SOURCES.md: the removed photograph's table and the current checkout's provenance note.
+SOURCES_STILL = ('Five had no source and were removed the same day, with their materials. One,\n'
+                 'Stratosphere, has only a probable source and was removed from this checkout in\n'
+                 'version 0.5.9. Its files remain in Git history; removal did not establish rights.\n')
 SOURCES_APP = ('Five had no source and were removed the same day, with their materials. One,\n'
-               'Stratosphere, has only a probable source; the Minimal Primitives app leaves it out.\n')
+               'Stratosphere, has only a probable source; the Minimal Primitives app leaves it out.\n'
+               'Its files remain in Git history; removal did not establish rights.\n')
 SOURCES_UNCONFIRMED = re.compile(r'## Not confirmed\n.*?(?=## Removed\n)', re.S)
 
 

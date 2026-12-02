@@ -1,4 +1,4 @@
-/* Actual export, native inputs, real Python/SQLite/Node API. Luke Steuber.
+/* Actual export, native inputs, real Python/SQLite/Node API.
  * HTTPS fixtures use a loopback TLS proxy, so Chromium itself enforces CORS.
  * No route.fulfill/API stub, web security flags, production requests or new deps.
  */
@@ -13,8 +13,8 @@ const net = require('node:net');
 const { spawn, execFileSync } = require('node:child_process');
 const { once } = require('node:events');
 const { ROOT } = require('./real-score-fixtures/proofs.cjs');
-const { chromium } = require(process.env.MINIMAL_PLAYWRIGHT || '/Users/luke/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core');
-const CHROME = process.env.MINIMAL_CHROME || '/Users/luke/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const { chromium } = require(process.env.MINIMAL_PLAYWRIGHT || 'playwright-core');
+const CHROME = process.env.MINIMAL_CHROME || undefined;
 const TEST_ROOT = path.resolve(__dirname, '..');
 const BUILD = path.join(ROOT, 'build/html');
 const PREFIX = 'lukesteuber.minimal.collection.v1:';
