@@ -57,7 +57,9 @@ PHOTO_PRESET = re.compile(
     r'    \{\n      id: "([a-z-]+)",\n      label: "[^"\n]*",\n      shortLabel: "[^"\n]*",\n'
     r'(      fallback: [^\n]*\n)      swatch: [^\n]*\n'
     r'      texture: \{ desktop: "assets/reflections/[^\n]*\n    \},')
-# SOURCES.md: the removed photograph's table and the current checkout's provenance note.
+# SOURCES.md: accept the pinned upstream paragraph and the corrected checkout note.
+SOURCES_UPSTREAM = ('Five had no source and were removed the same day, with their materials. One,\n'
+                    'Stratosphere, has a probable source and is still here.\n')
 SOURCES_STILL = ('Five had no source and were removed the same day, with their materials. One,\n'
                  'Stratosphere, has only a probable source and was removed from this checkout in\n'
                  'version 0.5.9. Its files remain in Git history; removal did not establish rights.\n')
@@ -137,7 +139,10 @@ def rewrite(game, path, data):
     """Byte files the build copies: SOURCES.md no longer says Stratosphere is here."""
     if game['id'] != GAME or path != SOURCES:
         return data
-    text = once(data.decode(), SOURCES_STILL, SOURCES_APP, path)
+    text = data.decode()
+    if SOURCES_UPSTREAM in text:
+        text = once(text, SOURCES_UPSTREAM, SOURCES_STILL, path)
+    text = once(text, SOURCES_STILL, SOURCES_APP, path)
     text = cut(text, SOURCES_UNCONFIRMED, path)
     for name in NEVER_NAMES:
         if name in text:
