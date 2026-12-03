@@ -1,4 +1,4 @@
-// Minimal Primitives for iPhone, iPad and Mac (Mac Catalyst). By Luke Steuber.
+// Minimal Primitives for iPhone, iPad and Mac (Mac Catalyst).
 // The whole browser collection is bundled in the app and served to a
 // WKWebView from the app itself, so the library's catalog fetch, ES modules
 // and localStorage work as they do on the web. Nothing is loaded from the

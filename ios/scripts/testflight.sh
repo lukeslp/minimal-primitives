@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds Minimal Primitives for iPhone and iPad and uploads it to TestFlight: ios/scripts/testflight.sh BUILD_NUMBER
-# Each upload needs a build number higher than the last. Run from napoleon's logged-in session (signing needs
-# the login keychain). By Luke Steuber.
+# Each upload needs a build number higher than the last. Run from a logged-in macOS session
+# with the signing keychain unlocked.
 set -euo pipefail
 build="${1:?build number}"
 cd "$(dirname "$0")/../.."

@@ -7,9 +7,9 @@ const path = require('node:path');
 const vm = require('node:vm');
 const http = require('node:http');
 const { execFileSync } = require('node:child_process');
-const { chromium } = require('/Users/luke/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core');
+const { chromium } = require(process.env.MINIMAL_PLAYWRIGHT || 'playwright-core');
 const ROOT = path.resolve(__dirname, '..');
-const CHROME = '/Users/luke/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const CHROME = process.env.MINIMAL_CHROME || undefined;
 const categories = ['unassisted', 'assisted', 'repeat', 'repeat-assisted', 'practice'];
 let checks = 0;
 function ok(value, message) { assert.ok(value, message); checks++; }

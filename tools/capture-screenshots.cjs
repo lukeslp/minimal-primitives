@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Release screenshots taken from the built ZIP, as a new visitor sees it. Luke Steuber.
+/* Release screenshots taken from the built ZIP, as a new visitor sees it.
  *
  *   node tools/capture-screenshots.cjs [--zip build/minimal-primitives-browser.zip]
  *     [--out release/screenshots] [--page release/itch-page.md] [--receipt file.json]
@@ -13,8 +13,8 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), http = require('node:http');
 const {createHash} = require('node:crypto'), {execFileSync} = require('node:child_process');
-const {chromium} = require(process.env.MINIMAL_PLAYWRIGHT || '/Users/luke/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core');
-const CHROME = process.env.MINIMAL_CHROME || '/Users/luke/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const {chromium} = require(process.env.MINIMAL_PLAYWRIGHT || 'playwright-core');
+const CHROME = process.env.MINIMAL_CHROME || undefined;
 const ROOT = path.resolve(__dirname, '..');
 
 const PHONE = {viewport: {width: 390, height: 844}, scale: 3, mobile: true};

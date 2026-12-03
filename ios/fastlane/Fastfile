@@ -1,6 +1,5 @@
 # Minimal Primitives for iPhone and iPad on TestFlight. From ios/: scripts/testflight.sh BUILD_NUMBER
-# Auth: the App Store Connect API key in ~/.appstoreconnect/api_key.json (key_id, issuer_id, key_filepath),
-# the same key LocalType uses. By Luke Steuber.
+# Auth: MINIMAL_ASC_CONFIG points to a JSON file with key_id, issuer_id and key_filepath.
 default_platform(:ios)
 
 TEAM = "596T7J7FB6"
@@ -9,7 +8,9 @@ PROFILE = "Minimal Primitives App Store"
 
 def connect
   require "json"
-  cfg = JSON.parse(File.read(File.expand_path("~/.appstoreconnect/api_key.json")))
+  config = ENV["MINIMAL_ASC_CONFIG"]
+  UI.user_error!("Set MINIMAL_ASC_CONFIG to an App Store Connect JSON configuration file") if config.to_s.empty?
+  cfg = JSON.parse(File.read(File.expand_path(config)))
   Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.create(
     key_id: cfg["key_id"], issuer_id: cfg["issuer_id"], filepath: File.expand_path(cfg["key_filepath"]))
   cfg

@@ -1,7 +1,7 @@
 /* Exercise the actual archive in a cross-origin, explicit-filename embed. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),{execFileSync}=require('node:child_process');
-const {chromium}=require(process.env.MINIMAL_PLAYWRIGHT||'/Users/luke/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core');
-const chrome=process.env.MINIMAL_CHROME||'/Users/luke/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const {chromium}=require(process.env.MINIMAL_PLAYWRIGHT||'playwright-core');
+const chrome=process.env.MINIMAL_CHROME||undefined;
 const root=path.resolve(__dirname,'..'),prefix='/html/4815162/';
 // The library's tiles are the Minimal index's (index.json); the last one opens the accessible puzzles and has an icon, not a picture.
 const mainTiles=JSON.parse(fs.readFileSync(path.join(root,'index.json'))).tiles.filter(t=>!t.notBundled).length;
@@ -134,7 +134,7 @@ test('archive runs every title inside an itch-style embed without outside reques
   await collection.locator('#scores-button').click();await collection.waitForFunction(()=>!!document.fullscreenElement);
   assert.ok(await collection.evaluate(()=>innerWidth>=960));await collection.evaluate(()=>document.exitFullscreen());
   assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);assert.deepEqual(outside,[]);
-  const shots=path.join('/Users/luke/craft/reports/by-date/2026-10-14/minimal-build','release');fs.mkdirSync(shots,{recursive:true});
+  const shots=path.resolve(process.env.MINIMAL_PACKAGE_EVIDENCE || path.join(root,'artifacts/package'));fs.mkdirSync(shots,{recursive:true});
   await page.screenshot({path:path.join(shots,'minimal-embed.png')});
   for(const viewport of [{width:390,height:844},{width:844,height:390}]){
    const embed=await browser.newPage({viewport,hasTouch:true,isMobile:true});await quiet(embed);

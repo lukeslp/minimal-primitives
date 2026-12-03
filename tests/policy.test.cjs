@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {chromium}=require(process.env.MINIMAL_PLAYWRIGHT||'/Users/luke/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core');
-const chrome=process.env.MINIMAL_CHROME||'/Users/luke/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const {chromium}=require(process.env.MINIMAL_PLAYWRIGHT||'playwright-core');
+const chrome=process.env.MINIMAL_CHROME||undefined;
 const root=path.resolve(__dirname,'../build/html'),origin='https://minimal-policy.test';
 let browser;test.before(async()=>browser=await chromium.launch({executablePath:chrome}));test.after(()=>browser.close());
 async function setup(sharing){

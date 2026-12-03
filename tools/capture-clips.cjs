@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Short play clips for the itch page, taken from the built ZIP. Luke Steuber.
+/* Short play clips for the itch page, taken from the built ZIP.
  *
  *   node tools/capture-clips.cjs [--zip build/minimal-primitives-browser.zip] [--out release/clips] [--only id,id]
  *
@@ -13,8 +13,8 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), http = require('node:http');
 const {execFileSync} = require('node:child_process');
-const {chromium} = require(process.env.MINIMAL_PLAYWRIGHT || '/Users/luke/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core');
-const CHROME = process.env.MINIMAL_CHROME || '/Users/luke/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const {chromium} = require(process.env.MINIMAL_PLAYWRIGHT || 'playwright-core');
+const CHROME = process.env.MINIMAL_CHROME || undefined;
 const ROOT = path.resolve(__dirname, '..'), SIZE = 720, PLAY_MS = 8000;
 const PORTS = [5010, 5011, 5012, 5013, 5014, 5015, 5016, 5017, 5018, 5019, 5050, 5051, 5052, 5053, 5054, 5055, 5056, 5057, 5058, 5059];
 const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.wasm': 'application/wasm', '.task': 'application/octet-stream'};

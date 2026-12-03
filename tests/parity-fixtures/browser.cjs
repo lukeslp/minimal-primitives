@@ -4,9 +4,9 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const ROOT = path.resolve(process.env.MINIMAL_ROOT || path.join(__dirname, '../..'));
-const PW = process.env.MINIMAL_PLAYWRIGHT || '/Users/luke/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core';
-const CHROME = process.env.MINIMAL_CHROME || '/Users/luke/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
-const EVIDENCE = process.env.MINIMAL_PARITY_EVIDENCE || '/Users/luke/craft/reports/by-date/2026-10-14/minimal-build/parity-review';
+const PW = process.env.MINIMAL_PLAYWRIGHT || 'playwright-core';
+const CHROME = process.env.MINIMAL_CHROME || undefined;
+const EVIDENCE = process.env.MINIMAL_PARITY_EVIDENCE || path.join(ROOT, 'artifacts/parity-review');
 const ORIGIN = 'https://lukesteuber.com';
 // The motor-accessible puzzles have no resume or score adapter; package.test.cjs opens each one.
 const games = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources.json'))).games.filter(g => g.id !== 'hexsweeper' && g.group !== 'accessible');

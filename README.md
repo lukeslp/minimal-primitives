@@ -1,9 +1,6 @@
 # Minimal Primitives
 
-[![itch.io](https://img.shields.io/badge/itch.io-game_page-FA5C5C?style=flat-square)](https://lukesteuber.itch.io/minimal-primitives)
-[![Android download](https://img.shields.io/badge/Android-direct_download-34A853?style=flat-square)](https://dr.eamer.dev/downloads/apps/minimal-primitives/)
-[![F-Droid repository](https://img.shields.io/badge/F--Droid-LocalType_releases_repo-1976D2?style=flat-square)](https://dr.eamer.dev/downloads/fdroid/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[itch.io](https://lukesteuber.itch.io/minimal-primitives) · [Android download](https://dr.eamer.dev/downloads/apps/minimal-primitives/) · [F-Droid repository](https://dr.eamer.dev/downloads/fdroid/)
 
 Small puzzle games, collected into one offline package for the browser,
 Android and iOS.
@@ -77,16 +74,30 @@ TestFlight. See [the iOS notes](ios/README.md) and the
 ## How the package is made
 
 Imports are verified against `sources.json`, and the game snapshots under
-`imports/` are never edited by hand. Changes for the collection are build-only
-transforms in `tools/` whose anchors fail the build when the source drifts. See
+`imports/` are kept as imported, except for the corrected photograph provenance
+document. Its original hash is retained as `upstreamSha256` in `sources.json`.
+Changes for the collection are build-only transforms in `tools/` whose anchors fail the build when the source drifts. See
 [the implementation contract](docs/implementation.md).
 
 The package changes what would not work inside an app: puzzle sharing and downloads are hidden, the camera starts only
 after a press in the game that is open, a link from one packaged page to another keeps Home working, and the library's
 Settings carries the privacy policy (`web/privacy.html`).
 
-Run `npm test` for acceptance. Browser tests use external Playwright and Chrome
-installations and install no packages. After a build,
+Run `npm test` for acceptance after building. Browser tests and capture scripts
+need an existing `playwright-core` installation and a compatible Chromium browser;
+these dependencies are not declared in `package.json`. They install no packages.
+I use the following overrides when those installations are outside Node's module
+search path or Playwright's browser cache:
+
+```sh
+MINIMAL_PLAYWRIGHT=/path/to/playwright-core MINIMAL_CHROME=/path/to/chromium npm test
+```
+
+Without overrides, scripts resolve `playwright-core` normally and use its default
+Chromium executable. Test screenshots go to `artifacts/package` and
+`artifacts/parity-review`; `MINIMAL_PACKAGE_EVIDENCE` and
+`MINIMAL_PARITY_EVIDENCE` override those directories. Capture scripts accept the
+output arguments shown in their source comments. After a build,
 `node tools/capture-screenshots.cjs` retakes every release screenshot from the
 ZIP. See [parity coverage](docs/parity-review.md) and
 [score coverage](docs/real-score-verification.md).
@@ -114,3 +125,8 @@ fonts (SIL Open Font License 1.1), Hexsweeper Sphere geometry inspired by Rob
 Scanlon's hexasphere.js (MIT), Three.js (MIT), and six photographs for
 Hexsweeper Sphere's reflection themes, under the Unsplash License (full build
 only).
+
+Photograph provenance is recorded in
+[SOURCES.md](imports/hexsweeper/sphere/assets/reflections/SOURCES.md). Rights to
+the artwork shown in Stained Oculus remain unresolved, and removed images remain
+in Git history.

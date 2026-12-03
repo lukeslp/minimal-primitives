@@ -1,5 +1,4 @@
 // The web view that plays the collection, and the rules for what it may load.
-// By Luke Steuber.
 import UIKit
 import WebKit
 import UniformTypeIdentifiers

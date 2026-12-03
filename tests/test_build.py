@@ -109,6 +109,33 @@ class ExportTests(unittest.TestCase):
             self.assertLess(len(archive.namelist()), 1000)
 
 
+class AssetsRecipeTests(unittest.TestCase):
+    def test_provenance_rewrite_accepts_reimported_and_corrected_sources(self):
+        from assets_recipe import rewrite, SOURCES
+        corrected = (ROOT / 'imports' / SOURCES).read_text()
+        current = ('Five had no source and were removed the same day, with their materials. One,\n'
+                   'Stratosphere, has only a probable source and was removed from this checkout in\n'
+                   'version 0.5.9. Its files remain in Git history; removal did not establish rights.\n')
+        upstream = ('Five had no source and were removed the same day, with their materials. One,\n'
+                    'Stratosphere, has a probable source and is still here.\n')
+        self.assertEqual(corrected.count(current), 1)
+        reimported = corrected.replace(current, upstream)
+        game = {'id': 'hexsweeper'}
+        packaged = rewrite(game, SOURCES, corrected.encode())
+        self.assertEqual(rewrite(game, SOURCES, reimported.encode()), packaged)
+        text = packaged.decode()
+        self.assertIn('the Minimal Primitives app leaves it out.', text)
+        self.assertIn('Its files remain in Git history; removal did not establish rights.', text)
+        self.assertIn('That question is open.', text)
+        self.assertNotIn('## Not confirmed', text)
+        self.assertNotIn('is still here', text)
+        for anchor in [current, upstream]:
+            for replacement in ['', anchor + anchor, current + upstream]:
+                with self.subTest(anchor=anchor, replacement=replacement):
+                    with self.assertRaisesRegex(ValueError, 'Assets anchor drift'):
+                        rewrite(game, SOURCES, corrected.replace(current, replacement).encode())
+
+
 class CameraFreeVariantTests(unittest.TestCase):
     """The fdroid variant: no MediaPipe and no head or eye input; every game and switch/touch mode stays."""
 
