@@ -521,7 +521,7 @@ function settings() {
     button.append(document.createTextNode(String(index + 1)));
     const label = document.createElement('span');
     label.className = 'stage-state';
-    label.textContent = {current:'Current',completed:'Done',available:'Open',locked:'Locked'}[state];
+    label.textContent = {current:'Current',completed:'Completed',available:'Available',locked:'Locked'}[state];
     button.append(label);
     button.disabled = !available;
     button.dataset.state = state;
@@ -559,9 +559,20 @@ $('reset-stage').addEventListener('click', () => {
 });
 $('reset-game').addEventListener('click', () => {
   cancel();
+  $('reset-confirm').showModal();
+});
+$('reset-confirm').addEventListener('close', () => {
+  if ($('settings').open) $('reset-game').focus({ preventScroll: true });
+});
+$('reset-confirm').addEventListener('click', event => {
+  if (event.target === $('reset-confirm')) $('reset-confirm').close();
+});
+$('confirm-reset').addEventListener('click', () => {
+  cancel();
   const { motion, sound } = record;
   record = { ...fresh(), motion, sound };
   marks();
+  $('reset-confirm').close();
   $('settings').close();
   load(0);
 });

@@ -255,9 +255,9 @@ final class CollectionViewController: UIViewController, WKNavigationDelegate, WK
             await wait(3000);
             const f = document.querySelector('#player iframe'), w = f?.contentWindow, d = f?.contentDocument;
             const attrs = el => el ? Object.fromEntries([...el.attributes].filter(a => a.name.startsWith('data-duo') || a.name === 'style').map(a => [a.name, a.value])) : null;
-            return JSON.stringify({ top: attrs(document.documentElement), player: document.getElementById('player').dataset.duo || null,
+            return JSON.stringify({ top: attrs(document.documentElement),
               frame: f && f.getBoundingClientRect().toJSON(), child: attrs(d?.documentElement), childShim: !!w?.DuoFold && w.DuoFold.document === d,
-              proxies: [...document.querySelectorAll('#duo-pane .duo-proxy')].map(b => b.getAttribute('aria-label')), size: [innerWidth, innerHeight] });
+              size: [innerWidth, innerHeight] });
             """
             webView.callAsyncJavaScript(probe, arguments: ["game": game], in: nil, in: .page) { result in
                 let text = (try? result.get() as? String) ?? "nil"

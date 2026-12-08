@@ -757,3 +757,86 @@ test('a new player starts each game on its opening board, with the handshake out
     assert.deepEqual(ctx.parity.errors,[],id);
   }
 });
+
+// adapters/hooks.js adds Collection scores at the end of each game's Settings body. Since game-riffs PR 290 Notan and
+// Bending keep their footer (All games · lukesteuber.com) inside that body, where the button would have followed it;
+// it goes above the footer there, as everywhere else, and stays in the sheet on the smallest phone.
+test('every game keeps Collection scores above its Settings footer, and Notan\'s and Bending\'s footers lead Home',async t=>{
+  for(const g of h.games){
+    const ctx=await h.context(await getBrowser(),{width:320,height:568});
+    try{
+      const {page,frame}=await h.shell(ctx,g);
+      await frame.locator(g.id==='bending'?'#settings-button':'#settings-btn').click();
+      await frame.waitForFunction(()=>document.querySelector('#settings')?.open);
+      const place=await frame.locator('#settings [data-minimal-collection="scores"]').evaluate(button=>{
+        const sheet=button.closest('dialog'),foot=sheet.querySelector('.sheet-foot');
+        button.scrollIntoView({block:'nearest'});
+        const b=button.getBoundingClientRect(),s=sheet.getBoundingClientRect(),f=foot?.getBoundingClientRect();
+        return {inside:b.height>0&&b.top>=s.top-1&&b.bottom<=s.bottom+1,
+          above:!foot||(!!(button.compareDocumentPosition(foot)&Node.DOCUMENT_POSITION_FOLLOWING)&&b.bottom<=f.top+1)};
+      });
+      assert.deepEqual(place,{inside:true,above:true},g.id);
+      if(['notan','bending'].includes(g.id)){
+        const foot=frame.locator('#settings .sheet-foot');
+        assert.equal((await foot.innerText()).trim(),'All games · lukesteuber.com',g.id);
+        assert.equal(await foot.evaluate(n=>n.previousElementSibling?.dataset.minimalCollection),'scores',g.id+': right above the footer');
+        await foot.locator('a',{hasText:'All games'}).focus();await page.keyboard.press('Enter');
+        await page.locator('#library:visible').waitFor();assert.equal(await page.locator('#player iframe').count(),0,g.id+': All games leads Home');
+      }
+      assert.deepEqual(ctx.parity.errors,[],g.id);
+    }finally{await ctx.close();}
+  }
+});
+
+// Bending's "Reset game" became "Erase progress…" with a confirm in game-riffs PR 290, and its stage grid says Completed
+// and Available. Cancel keeps the progress; Erase starts at stage 1 with Sound and Motion as they were, and the library's
+// save is the erased one.
+test('Bending: Erase progress asks first, keeps Sound and Motion, and the library save follows',async t=>{
+  const ctx=await h.context(await getBrowser(),viewport);t.after(()=>ctx.close());
+  const {page,frame}=await h.shell(ctx,game('bending'));
+  await a.solve(frame,'bending');await frame.locator('#next-btn').click();await a.tick(page,1200);
+  let state=await h.snapshot(frame);
+  assert.deepEqual([state.record.board,state.record.stages[0].solved],[1,true],'stage 1 solved, on stage 2');
+  await frame.locator('#settings-button').click();
+  const labels=await frame.locator('#settings .stage-state').allTextContents();
+  assert.deepEqual(labels.slice(0,2),['Completed','Current']);
+  assert.ok(labels.every(l=>['Completed','Current','Available','Locked'].includes(l)),labels.join());
+  const motion=state.record.motion;await frame.locator('#motion').click();
+  await frame.locator('#reset-game').click();
+  const confirm=frame.locator('#reset-confirm');
+  assert.equal(await confirm.evaluate(d=>d.open),true,'Erase progress asks first');
+  assert.equal(await frame.evaluate(()=>document.activeElement?.textContent.trim()),'Cancel','Cancel is focused first');
+  await page.keyboard.press('Enter');
+  assert.equal(await confirm.evaluate(d=>d.open),false);
+  await frame.waitForFunction(()=>document.activeElement?.id==='reset-game');
+  state=await h.snapshot(frame);
+  assert.deepEqual([state.record.board,state.record.stages[0].solved],[1,true],'Cancel keeps the progress');
+  await frame.locator('#reset-game').click();await frame.locator('#confirm-reset').click();
+  assert.equal(await frame.locator('dialog[open]').count(),0,'both sheets close');
+  state=await h.snapshot(frame);
+  assert.equal(state.record.board,0);assert.equal(state.record.stages.some(s=>s.solved),false,'progress erased');
+  assert.equal(state.record.motion,!motion,'Motion as the player left it');
+  await goHome(page,frame);
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('lukesteuber.minimal.collection.v1:saves')).bending.state);
+  assert.deepEqual([saved.record.board,saved.record.stages.some(s=>s.solved),saved.record.motion],[0,false,!motion],'the library keeps the erased save');
+  assert.deepEqual(ctx.parity.errors,[]);
+});
+
+// ---- Accessibility review (2026-12-03): leaving a game puts focus back where the player was. ----
+test("Home from a game, by keyboard, returns focus to its tile, or to its link on the tile's card",async t=>{
+  const ctx=await h.context(await getBrowser(),viewport);t.after(()=>ctx.close());
+  const page=await library(ctx);
+  // A tile of its own, a mode opened from a card's "Also" link, and a game of the accessible grid.
+  for(const [key,list] of [['towers','#library'],['hexsweeper:classic','#library'],['glance','#accessible']]){
+    if(list==='#accessible'){await page.locator('#access-open').focus();await page.keyboard.press('Enter');await page.locator('#accessible:visible').waitFor();
+      const tile=page.locator(`#access-tiles [data-open="${key}"]`);await tile.focus();await page.keyboard.press('Enter');}
+    else await h.open(page,key);
+    await page.waitForSelector('#player iframe');const frame=inner(page);
+    await frame.waitForFunction(()=>document.readyState==='complete'&&!!document.getElementById('minimal-home'));
+    await goHome(page,frame,list);
+    assert.equal(await page.evaluate(()=>document.activeElement?.dataset.open),key,'focus returns to what opened '+key);
+    assert.equal(await page.evaluate(()=>{const r=document.activeElement.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}),true,key+' is in view');
+    if(list==='#accessible'){await page.locator('#access-back').focus();await page.keyboard.press('Enter');await page.locator('#library:visible').waitFor();}
+  }
+  assert.deepEqual(ctx.parity.errors,[]);
+});

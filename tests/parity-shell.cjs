@@ -308,7 +308,7 @@ test('a finished game shows its solved board in color, or one color where it has
   assert.deepEqual([sets.Slant.set,sets.Notan.set,sets.Cast.set,sets.Tilt.set,sets.Horologist.set].map(([key,field,list])=>[key,field,list.length]),
     [['slant.progress.v1','completed',54],['ink.v1','solved',53],['cast-3d.v1','finished',25],['tilt-levels-grok.v1','done',25],['horologist-plate.v1','solved',25]],"the index's own table, with Notan's from the package");
   assert.deepEqual(sets.Notan.set[2],RAMP,"Notan's campaign is its ramp; New Game+ is not part of it");
-  assert.deepEqual(LIFE.tiles.filter(x=>x.solved).map(x=>x.name),['Slant','Notan','Hexsweeper','Bridges','Akari','Towers','Weaves','Folding','Spiral Galaxies','Cast','Tangles','Horologist','Tents','Shoo','Balance']);
+  assert.deepEqual(LIFE.tiles.filter(x=>x.solved).map(x=>x.name),['Slant','Notan','Akari','Balance','Towers','Hexsweeper','Weaves','Bridges','Folding','Cast','Spiral Galaxies','Tangles','Horologist','Tents','Shoo']);
   const ctx=await h.context(await getBrowser(),{width:390,height:844},{seed:{localStorage:{...seen,
     'lukesteuber.minimal.slant:slant.progress.v1':done('Slant',54),'lukesteuber.minimal.notan:ink.v1':ink(RAMP.concat(PLUS)),'lukesteuber.minimal.akari:akari.progress.v1':done('Akari',50),
     'lukesteuber.minimal.bridges:bridges.progress.v1':done('Bridges',49),'lukesteuber.minimal.tilt:tilt-levels-grok.v1':JSON.stringify({done:ids('Tilt').slice(0,-1)}),

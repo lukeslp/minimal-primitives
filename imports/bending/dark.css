@@ -7,7 +7,7 @@
 .dark .stage-list button { justify-content: center; padding: 0; color: var(--sub); font: 500 13px/1 var(--mono); }
 .dark .stage-list button[data-complete="true"] { color: var(--ink); background: var(--band); }
 .dark .keys { border-top: 0; padding-top: 0; }
-.dark .help-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--sub); font: 500 13px/1 var(--mono); }
+.dark .help-more summary { min-height: 44px; padding: 12px 0; cursor: pointer; color: var(--sub); font: 500 13px/1 var(--mono); }
 .dark .help-more p { margin: 0 0 12px; color: var(--sub); }
 .dark .planet-button {
   position: absolute; width: 44px; height: 44px; padding: 0; border: 0;

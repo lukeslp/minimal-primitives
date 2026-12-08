@@ -298,7 +298,7 @@
       "id": "notan",
       "title": "Notan",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "notan/index.html",
       "runtime": {
         "id": "notan",
@@ -389,8 +389,8 @@
         {
           "path": "notan/index.html",
           "source": "notan/index.html",
-          "sha256": "9ce6a9be0d1a7e82c9257ee3204501f2eaf90552edac82f333b729bfdbb6f96f",
-          "bytes": 12211
+          "sha256": "6aab4a43935f0845d115c912b59ae0eea84a91ac70a74a35a858b076b9fc76ab",
+          "bytes": 12639
         },
         {
           "path": "notan/levels.js",
@@ -401,8 +401,8 @@
         {
           "path": "notan/notan.css",
           "source": "notan/notan.css",
-          "sha256": "c319bd5dace4dfc26d79df1f8d9f002cc19bfd8034adeeed789200c3c2c75e8f",
-          "bytes": 19324
+          "sha256": "092dc6196482f6e8a93138d1e09fa61720b1c4755458cc36fb727e27ee51e4bf",
+          "bytes": 19535
         },
         {
           "path": "notan/notan.js",
@@ -446,7 +446,7 @@
       "id": "akari",
       "title": "Akari",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "akari/index.html",
       "runtime": {
         "id": "akari",
@@ -515,8 +515,8 @@
         {
           "path": "akari/akari.js",
           "source": "akari/akari.js",
-          "sha256": "ef83263724481893a9da29e4c30ee927e8bc983aee06e9cf7eb279e03e200f5e",
-          "bytes": 30130
+          "sha256": "5c510abc36f25371eb83f76d222bd2e094732b4847fb1cb305a908dffed0f9af",
+          "bytes": 30535
         },
         {
           "path": "akari/bridge-client.js",
@@ -527,8 +527,8 @@
         {
           "path": "akari/controls.css",
           "source": "akari/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "akari/controls.js",
@@ -569,7 +569,7 @@
         {
           "path": "akari/index.html",
           "source": "akari/index.html",
-          "sha256": "5fc38f0438ed689a1d0d8a4c66636c69b969bfa4cb030c1c26db69feb2e937d0",
+          "sha256": "42fe0b704a218f350aab27fc472f5847131d7ab10f6e1789d31d27622a51cefd",
           "bytes": 8103
         },
         {
@@ -647,8 +647,8 @@
         {
           "path": "akari-light/controls.css",
           "source": "akari-classic/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "akari-light/controls.js",
@@ -689,7 +689,7 @@
         {
           "path": "akari-light/index.html",
           "source": "akari-classic/index.html",
-          "sha256": "423dcaf8e2f70c6f77fa31d62cb82881a7405f14e7ccf4f0f38e18217dbbbca0",
+          "sha256": "f9b4432d02dae0d81b32858732010f51e83d37a7ed28cc2849edf25361603403",
           "bytes": 7356
         },
         {
@@ -734,7 +734,7 @@
       "id": "galaxies",
       "title": "Spiral Galaxies",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "galaxies/index.html",
       "runtime": {
         "id": "galaxies",
@@ -810,8 +810,8 @@
         {
           "path": "galaxies/controls.css",
           "source": "galaxies/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "galaxies/controls.js",
@@ -858,13 +858,13 @@
         {
           "path": "galaxies/galaxies.js",
           "source": "galaxies/galaxies.js",
-          "sha256": "ac7f2cc8766283d368a53a0f7f2741a460bd4bd368ade5b197c24b174d2a6da7",
-          "bytes": 47318
+          "sha256": "82ffa82191732b6229ee738fbd0d179525627b7f877030fb5959d71004e8d886",
+          "bytes": 47736
         },
         {
           "path": "galaxies/index.html",
           "source": "galaxies/index.html",
-          "sha256": "9c7e7294f07a4351299cceed9e2094831980d275014d7268e8e433159bc8b89b",
+          "sha256": "42454e672e2ce98f66ea53d25b4ca5dcb6ea96264b500de3811eebb1fb2c0dd3",
           "bytes": 8968
         },
         {
@@ -903,7 +903,7 @@
       "id": "bridges",
       "title": "Bridges",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "bridges/index.html",
       "runtime": {
         "id": "bridges",
@@ -946,14 +946,14 @@
         {
           "path": "bridges/bridges.css",
           "source": "bridges/bridges.css",
-          "sha256": "9f1e79166ef5a76823b6034692492f9d4966d37d6ec40a8d4abdcf44078a48ed",
-          "bytes": 15424
+          "sha256": "953ae12d307146d6e9ebaf1489a0c4624a7a31f189b57e90bfaf020288124a03",
+          "bytes": 15464
         },
         {
           "path": "bridges/bridges.js",
           "source": "bridges/bridges.js",
-          "sha256": "3f84e715e8dc344b7e78bffd8da3b868f2aa2d29cc1b0ae65923ab60e8639b70",
-          "bytes": 42839
+          "sha256": "d3ed276adca2056dc26df61b9ee79b282fefd8da6d9a7c0389f8c5c1443b76cd",
+          "bytes": 43257
         },
         {
           "path": "bridges/circuits.js",
@@ -964,8 +964,8 @@
         {
           "path": "bridges/controls.css",
           "source": "bridges/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "bridges/controls.js",
@@ -1006,7 +1006,7 @@
         {
           "path": "bridges/index.html",
           "source": "bridges/index.html",
-          "sha256": "95d8a2c11ddfde291c30aff05fdff8f3ea7cb07cb9928b4e491284bf6b2393df",
+          "sha256": "761b8165417deb51f06d033623e932407d7a5ea8a8c860852207be87cb1728a8",
           "bytes": 9055
         },
         {
@@ -1051,7 +1051,7 @@
       "id": "slant",
       "title": "Slant",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "slant/index.html",
       "runtime": {
         "id": "slant",
@@ -1094,8 +1094,8 @@
         {
           "path": "slant/controls.css",
           "source": "slant/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "slant/controls.js",
@@ -1136,7 +1136,7 @@
         {
           "path": "slant/index.html",
           "source": "slant/index.html",
-          "sha256": "531c630278d0badb1213a27648012edf2a3ccd0b39cf80a7e00a8d31b5f9ee55",
+          "sha256": "f50d6c6484de55ec57468a8c66d2a38f01704c1f2d2c302c106d877b7a1454e8",
           "bytes": 9949
         },
         {
@@ -1184,14 +1184,14 @@
         {
           "path": "slant/slant.css",
           "source": "slant/slant.css",
-          "sha256": "2f391233b6473b1a24f610c22719ec564c6457f45fa20b343b5d58d64a575ef2",
-          "bytes": 16223
+          "sha256": "5a65bb0ce8c46c5ed871ee789a93314a6b44b0bc937242787b35b95a0777942c",
+          "bytes": 16773
         },
         {
           "path": "slant/slant.js",
           "source": "slant/slant.js",
-          "sha256": "e8aa6e63cde766356be39891558ef533f71b1f1dbc32cae891914d51342a5ea7",
-          "bytes": 44810
+          "sha256": "22aa447aaa7c622566f51543e7269e8addc41d5e765fd3b47371b7c9009d6ac4",
+          "bytes": 45467
         }
       ]
     },
@@ -1199,7 +1199,7 @@
       "id": "fold",
       "title": "Fold",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "fold/index.html",
       "runtime": {
         "id": "fold",
@@ -1246,8 +1246,8 @@
         {
           "path": "fold/controls.css",
           "source": "fold/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "fold/controls.js",
@@ -1276,8 +1276,8 @@
         {
           "path": "fold/fold.js",
           "source": "fold/fold.js",
-          "sha256": "7d6029e012a5eae21633f76158c10587cc11798e08e442f5219e39c82041c377",
-          "bytes": 56430
+          "sha256": "b94b1d657bb2e79122f013620c5bad66788c6cb7eb46a6dc049102b10563ff8d",
+          "bytes": 56819
         },
         {
           "path": "fold/fonts/IBMPlexMono-500.woff2",
@@ -1300,8 +1300,8 @@
         {
           "path": "fold/index.html",
           "source": "fold/index.html",
-          "sha256": "a0eefaca1130af8e8522e68154673c89de3f8882fcd2f0f0dbde0ada090a6df0",
-          "bytes": 7740
+          "sha256": "382e2c104a634e694b24382fb7f43b6ffaafe1c8e3480d0aef94c034c4ec9d5f",
+          "bytes": 7737
         },
         {
           "path": "fold/levels.js",
@@ -1327,7 +1327,7 @@
       "id": "bending",
       "title": "Bending",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "bending/index.html",
       "runtime": {
         "id": "rimlight",
@@ -1397,8 +1397,8 @@
         {
           "path": "bending/controls.css",
           "source": "rimlight/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "bending/controls.js",
@@ -1415,14 +1415,14 @@
         {
           "path": "bending/dark.css",
           "source": "rimlight/dark.css",
-          "sha256": "702430afaaf28fa353b84860f61d4251250db00295b2d3af0e26897c2a589016",
-          "bytes": 2656
+          "sha256": "799d17dde564a9fb4734642bb756a930a2b9d4dd2c789898e273e85b377b3221",
+          "bytes": 2637
         },
         {
           "path": "bending/dark.mjs",
           "source": "rimlight/dark.mjs",
-          "sha256": "9bc0577c18c0b26a7284936b33285313bfe14f51524926ea29315c126457449c",
-          "bytes": 30817
+          "sha256": "df4604592cde9308003871d0eb9504aef68542c1ee644b8c7512e50e21ff8ad0",
+          "bytes": 31222
         },
         {
           "path": "bending/engine.mjs",
@@ -1451,8 +1451,8 @@
         {
           "path": "bending/index.html",
           "source": "rimlight/index.html",
-          "sha256": "5b5584fcc2a1b29525cdcebb183a0dc146771251e8cd97e3e27618b67ec5755c",
-          "bytes": 8091
+          "sha256": "e2d1e08c2930bef18de7aaac4bf9b2c19d3f70cfe0588b536cce3b4764693c4e",
+          "bytes": 9078
         },
         {
           "path": "bending/levels.mjs",
@@ -1481,8 +1481,8 @@
         {
           "path": "bending/rimlight.css",
           "source": "rimlight/rimlight.css",
-          "sha256": "66d3f8aa7b231103ea77abc70986edc2e9f78e786aebdce1caaad9af5363e620",
-          "bytes": 10241
+          "sha256": "19d5b243f851181a73fd059e6cb1bfd6f2428e3e8b14b0cd616dba9ade098cec",
+          "bytes": 10456
         },
         {
           "path": "bending/runtime.json",
@@ -1514,7 +1514,7 @@
       "id": "tilt",
       "title": "Tilt",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "tilt/index.html",
       "runtime": {
         "id": "tilt-levels",
@@ -1561,8 +1561,8 @@
         {
           "path": "tilt/controls.css",
           "source": "tilt-levels/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "tilt/controls.js",
@@ -1603,7 +1603,7 @@
         {
           "path": "tilt/index.html",
           "source": "tilt-levels/index.html",
-          "sha256": "f02c92449a4933973e0b051b80a3fc29fade4af5d788f9cc76a1508d3068c994",
+          "sha256": "33a036423904034b4b13146ff0e58c5c40346997c40dd5dc2a44864140679d1b",
           "bytes": 5761
         },
         {
@@ -1648,7 +1648,7 @@
       "id": "horologist",
       "title": "Horologist",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "horologist/index.html",
       "runtime": {
         "id": "horologist",
@@ -1701,8 +1701,8 @@
         {
           "path": "horologist/controls.css",
           "source": "horologist/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "horologist/controls.js",
@@ -1743,7 +1743,7 @@
         {
           "path": "horologist/index.html",
           "source": "horologist/index.html",
-          "sha256": "b3271fe6eee3a11bcf1d94cc398bfe5f7f261ee69c6f0e5c01c64d41d1614348",
+          "sha256": "e3368ec35cd476e01408c2680d76baba8a04aa58a5e601ab809b4d1a82e3071b",
           "bytes": 5525
         },
         {
@@ -1782,7 +1782,7 @@
       "id": "towers",
       "title": "Towers",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "towers/index.html",
       "runtime": {
         "id": "towers",
@@ -1821,8 +1821,8 @@
         {
           "path": "towers/controls.css",
           "source": "towers/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "towers/controls.js",
@@ -1863,7 +1863,7 @@
         {
           "path": "towers/index.html",
           "source": "towers/index.html",
-          "sha256": "29c947ab516e8e0cc68cc8c23b1c762df38d15be4ac8c69c0e19ef6cddfa5d77",
+          "sha256": "9afc63eb28737c676e8804e26b00a0bf684fd8543ce65c6751f985410bcd52bd",
           "bytes": 7360
         },
         {
@@ -1902,7 +1902,7 @@
       "id": "tents",
       "title": "Tents",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "tents/index.html",
       "runtime": {
         "id": "tents",
@@ -1941,8 +1941,8 @@
         {
           "path": "tents/controls.css",
           "source": "tents/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "tents/controls.js",
@@ -1983,7 +1983,7 @@
         {
           "path": "tents/index.html",
           "source": "tents/index.html",
-          "sha256": "a271ae7086c3b4bcc2a02f92b593074130d308853fc97f49b498e0c9be70b283",
+          "sha256": "79bf1a624dfd7bb75cda331085758537967deb16a9473dd6001510036652e2e0",
           "bytes": 6444
         },
         {
@@ -2022,7 +2022,7 @@
       "id": "constellations",
       "title": "Constellations",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "constellations/index.html",
       "runtime": {
         "id": "constellations",
@@ -2065,8 +2065,8 @@
         {
           "path": "constellations/app.js",
           "source": "constellations/app.js",
-          "sha256": "0f01c0dcb2022e6a5eb27c8e87662f75c5eedfd781dcee102af89d05fe5f3b21",
-          "bytes": 43313
+          "sha256": "23e73a1e74e82e4d358b2ac83ee55078c19ca9e1a515d26a318377c1108b6867",
+          "bytes": 43348
         },
         {
           "path": "constellations/boards.js",
@@ -2125,7 +2125,7 @@
         {
           "path": "constellations/index.html",
           "source": "constellations/index.html",
-          "sha256": "cbc7cba1c03ab934cdccf54048a511ef9af90ab90b0bd049f344b726cd66313b",
+          "sha256": "f9c48530d1e57447c429de198d635c7dfe79cb21d8b23ec2e936caab0ee8a161",
           "bytes": 5891
         },
         {
@@ -2170,7 +2170,7 @@
       "id": "shoo-minimal",
       "title": "Shoo · Minimal",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "shoo-minimal/index.html",
       "runtime": {
         "id": "shoo-minimal",
@@ -2223,8 +2223,8 @@
         {
           "path": "shoo-minimal/controls.css",
           "source": "shoo-minimal/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "shoo-minimal/controls.js",
@@ -2265,7 +2265,7 @@
         {
           "path": "shoo-minimal/index.html",
           "source": "shoo-minimal/index.html",
-          "sha256": "b1f3a28ea200451160d42adf0b07bf7916f10f51d0083aa0e6a4cf609f42f8a1",
+          "sha256": "cc8ab449ffb1f1efecb095405e427341badca194ce6a2ac0aaa4998510de50ac",
           "bytes": 6488
         },
         {
@@ -2304,7 +2304,7 @@
       "id": "balance",
       "title": "Balance",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "balance/index.html",
       "runtime": {
         "id": "balance",
@@ -2356,8 +2356,8 @@
         {
           "path": "balance/controls.css",
           "source": "balance/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "balance/controls.js",
@@ -2404,7 +2404,7 @@
         {
           "path": "balance/index.html",
           "source": "balance/index.html",
-          "sha256": "a51d302aed95300203d5c74314588f82f014b8294d61a2cec63536c654424823",
+          "sha256": "ca2589e37c4802944bef528b5ad366a135bf23e67658d423b287822b003a6234",
           "bytes": 6458
         },
         {
@@ -2431,7 +2431,7 @@
       "id": "cast",
       "title": "Cast",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "cast/index.html",
       "runtime": {
         "id": "cast-3d",
@@ -2495,8 +2495,8 @@
         {
           "path": "cast/cast-3d.css",
           "source": "cast-3d/cast-3d.css",
-          "sha256": "7b2f669ac3459f558594972d06bc1ad63d7518b26ce52eeefc76863c1daa945e",
-          "bytes": 6824
+          "sha256": "f5e92525e5e21d9573e0fb34bc3e859f92a1db14b9846840431e98293414a2a7",
+          "bytes": 6803
         },
         {
           "path": "cast/cast-3d.js",
@@ -2507,8 +2507,8 @@
         {
           "path": "cast/controls.css",
           "source": "cast-3d/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "cast/controls.js",
@@ -2555,8 +2555,8 @@
         {
           "path": "cast/index.html",
           "source": "cast-3d/index.html",
-          "sha256": "5221fbb0286b560ae5ddb629b579266e2bd21c49560b38bc453a38ed2ac408a6",
-          "bytes": 5954
+          "sha256": "2cd390d02b49cc4e0762e949484c73baf8f12e2fb56e8206c95415963094af21",
+          "bytes": 5952
         },
         {
           "path": "cast/og.png",
@@ -2600,7 +2600,7 @@
       "id": "tilt-3d",
       "title": "Tilt · 3D",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "tilt-3d/index.html",
       "runtime": {
         "id": "tilt-3d",
@@ -2633,8 +2633,8 @@
         {
           "path": "tilt-3d/access.js",
           "source": "tilt-3d/access.js",
-          "sha256": "d4a1181bf44be5cf7ba114bd47618295f3ea8d7b6f69ebda4ff15e4c89681fb3",
-          "bytes": 94153
+          "sha256": "069019c6a67489b2d50a47c22c526af1cf07760632792de2bf467e32267045e8",
+          "bytes": 94278
         },
         {
           "path": "tilt-3d/bridge-client.js",
@@ -2651,14 +2651,14 @@
         {
           "path": "tilt-3d/controls.css",
           "source": "tilt-3d/controls.css",
-          "sha256": "bcaadfeafd11cd562ec547a3f5425ca64031433d4f7518020dfefcec647f207a",
-          "bytes": 10183
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "tilt-3d/controls.js",
           "source": "tilt-3d/controls.js",
-          "sha256": "9362f32f501ad29e606abab520e94471577274544004fa5f71fd5fb0ed0fe807",
-          "bytes": 26661
+          "sha256": "6edba3df6c3d8195249fab06fa43fe25cff6e130a2cc07b44ded0fbcbc43506b",
+          "bytes": 33387
         },
         {
           "path": "tilt-3d/engine.js",
@@ -2693,7 +2693,7 @@
         {
           "path": "tilt-3d/index.html",
           "source": "tilt-3d/index.html",
-          "sha256": "b5d7d2115a1e674a459da273784c378df867a897eb3e80c626405625efc3492c",
+          "sha256": "b84465ffd83691d1db2a954767ba25ccda884cacfaeccc944c7347e1f43d9cc2",
           "bytes": 7063
         },
         {
@@ -2729,14 +2729,14 @@
         {
           "path": "tilt-3d/tilt-3d.js",
           "source": "tilt-3d/tilt-3d.js",
-          "sha256": "2cf709ae25b8e26ab3c36ac7981f060d2bf508b819d798dd2a022366a89551fb",
-          "bytes": 102603
+          "sha256": "2e7462792336ff70d4b29ad5b715cfb0aa0f424a81cc91406acdb8044265e951",
+          "bytes": 102619
         },
         {
           "path": "tilt-3d/tilt-input.js",
           "source": "tilt-3d/tilt-input.js",
-          "sha256": "02a623466af03eb68740aa054b73fa7c3a76a19036c30698d5ca4bb2ff38766d",
-          "bytes": 4804
+          "sha256": "38724ac5a31b8f62899c2cbd14a7a5906f9f218536cc94e4e1f823dae0125cd7",
+          "bytes": 4820
         },
         {
           "path": "tilt-3d/vendor/LICENSE-THREE.txt",
@@ -2762,7 +2762,7 @@
       "id": "cube-maze",
       "title": "Cube Maze",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "cube-maze/index.html",
       "runtime": {
         "id": "cube-maze",
@@ -2818,8 +2818,8 @@
         {
           "path": "cube-maze/controls.css",
           "source": "cube-maze/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "cube-maze/controls.js",
@@ -2878,8 +2878,8 @@
         {
           "path": "cube-maze/index.html",
           "source": "cube-maze/index.html",
-          "sha256": "590acb292b4eaf296f0fd5c207e2bf66e78de2a12f71c7cd84ca73f0dc4e9601",
-          "bytes": 6679
+          "sha256": "bb7a62ab757daa39cc19a247bcb5b337b6519ea7ad47b8175c1a36e4a5d65d00",
+          "bytes": 6685
         },
         {
           "path": "cube-maze/og.png",
@@ -2917,7 +2917,7 @@
       "id": "tangles",
       "title": "Tangles",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "tangles/index.html",
       "runtime": {
         "id": "loop",
@@ -2979,8 +2979,8 @@
         {
           "path": "tangles/controls.css",
           "source": "loop/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "tangles/controls.js",
@@ -3021,8 +3021,8 @@
         {
           "path": "tangles/experiments.html",
           "source": "loop/experiments.html",
-          "sha256": "9697b51e4d368fe9d07cd50bc8d0c5bb1367ecbe661806f3aba01c6020710244",
-          "bytes": 4331
+          "sha256": "678b32bf2f359d16ee0df82a6f70ab023315f4607ffb97f7666c9273f35757cd",
+          "bytes": 4481
         },
         {
           "path": "tangles/experiments.js",
@@ -3057,7 +3057,7 @@
         {
           "path": "tangles/index.html",
           "source": "loop/index.html",
-          "sha256": "9e306cc82a77699e30365e55c5b868dd368574fc307bcc474c6944c9e226a97d",
+          "sha256": "068d4cac52d8d42c1ed7e3fa8a466684ef935f533d9d90de2b68ee70c9d6e26a",
           "bytes": 6163
         },
         {
@@ -3114,7 +3114,7 @@
       "id": "weaves",
       "title": "Weaves",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "weaves/index.html",
       "runtime": {
         "id": "weave-minimal",
@@ -3162,8 +3162,8 @@
         {
           "path": "weaves/controls.css",
           "source": "weave-minimal/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "weaves/controls.js",
@@ -3222,8 +3222,8 @@
         {
           "path": "weaves/index.html",
           "source": "weave-minimal/index.html",
-          "sha256": "104bef1fb17eba76bb0edf9efe9ed14d853f1c0af3ef173ad7beb658998ef174",
-          "bytes": 6438
+          "sha256": "559ea94473ab8ab88e88577d937462c128be0690731cdacbdff3a08ba0db5873",
+          "bytes": 6435
         },
         {
           "path": "weaves/og.png",
@@ -3255,7 +3255,7 @@
       "id": "glance",
       "title": "Glance",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "glance/index.html",
       "runtime": {
         "id": "glance",
@@ -3269,6 +3269,7 @@
           "fonts/IBMPlexSans-400.woff2",
           "fonts/OFL.txt",
           "gaze.js",
+          "look.js",
           "glance.css",
           "glance.js",
           "index.html",
@@ -3314,14 +3315,14 @@
         {
           "path": "glance/controls.css",
           "source": "glance/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "glance/controls.js",
           "source": "glance/controls.js",
-          "sha256": "4e0234fdb783340f746401490d6d58d55ff71ba23f5bb8e1ea5d0d5895e6cff1",
-          "bytes": 33403
+          "sha256": "5a83b6b7a540ee4b7bcd950cff13926b1a19de7101f59706581807fbfc72ae98",
+          "bytes": 33496
         },
         {
           "path": "glance/engine.js",
@@ -3362,20 +3363,26 @@
         {
           "path": "glance/glance.css",
           "source": "glance/glance.css",
-          "sha256": "8a6b9d7af350abcb63e9f529e3e847b330ad33eea447f7becb27c1cbe58fd8d6",
-          "bytes": 10265
+          "sha256": "61f048fd7001bacfef21c195ac8f57ae140d1725ea23d67235bfcdf25e6a5b70",
+          "bytes": 10333
         },
         {
           "path": "glance/glance.js",
           "source": "glance/glance.js",
-          "sha256": "6f86d9b6354a3525a568e676d8afa9181bdc5e86525307d4fdb1a4b64e62305e",
-          "bytes": 56561
+          "sha256": "078e4825b751a0fe6f0ebce7e05657457ba9fdc79ef81bbc635bebb809cb2b40",
+          "bytes": 58557
         },
         {
           "path": "glance/index.html",
           "source": "glance/index.html",
-          "sha256": "18a45b84f7009cbfe365e2ee6fe0ce890984553597dede7ad2185ff2ebed90e9",
-          "bytes": 5465
+          "sha256": "bce7bd920d61d5cd8e0ee31042b34399001169e2cf73644beae789e7b79f4404",
+          "bytes": 5509
+        },
+        {
+          "path": "glance/look.js",
+          "source": "glance/look.js",
+          "sha256": "d66ca6c1f495f0fa90559410568572da7a29b7602b392a20ccfefad5865b4bc3",
+          "bytes": 8322
         },
         {
           "path": "glance/payoff.js",
@@ -3386,8 +3393,8 @@
         {
           "path": "glance/runtime.json",
           "source": "glance/runtime.json",
-          "sha256": "2567b7228f49648f1b24bf061a10f379d849cc89d31e613263172e269ef12d95",
-          "bytes": 591
+          "sha256": "cb73bd3224578136ffe0eb119250a8914e53067fe1baa443d8f01d19d5b72cdb",
+          "bytes": 606
         },
         {
           "path": "glance/track.js",
@@ -3433,7 +3440,7 @@
       "id": "glyph",
       "title": "Glyph",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "glyph/index.html",
       "runtime": {
         "id": "glyph",
@@ -3447,6 +3454,7 @@
           "fonts/IBMPlexSans-400.woff2",
           "fonts/OFL.txt",
           "gaze.js",
+          "look.js",
           "glyph.css",
           "glyph.js",
           "index.html",
@@ -3491,14 +3499,14 @@
         {
           "path": "glyph/controls.css",
           "source": "glyph/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "glyph/controls.js",
           "source": "glyph/controls.js",
-          "sha256": "3a67cfe419a822a92dfac09c4d47cce62760d9e55b453af38e561bd32c1b5f80",
-          "bytes": 33445
+          "sha256": "12e8e4a51edf65accc047b399fd3356c4a1c11814941e27eaff848027af68dd4",
+          "bytes": 33538
         },
         {
           "path": "glyph/engine.js",
@@ -3539,20 +3547,26 @@
         {
           "path": "glyph/glyph.css",
           "source": "glyph/glyph.css",
-          "sha256": "0a37eda26125301a69115aa13aeecc8618333313d7e5106b08351a0e910922a1",
-          "bytes": 10127
+          "sha256": "bdf00f02cc820179bbef5e7f5906ea23d637d2c699a6f05c161ae33fa59a4698",
+          "bytes": 10195
         },
         {
           "path": "glyph/glyph.js",
           "source": "glyph/glyph.js",
-          "sha256": "e8cc0abae4c2da1567b48da710d766d53b17c51433072ab79f6aaa2a3e362958",
-          "bytes": 64084
+          "sha256": "fa0b10bc6508352ffcda71b93a54829e41d87cfae190ec0b01162ea1fc250795",
+          "bytes": 66148
         },
         {
           "path": "glyph/index.html",
           "source": "glyph/index.html",
-          "sha256": "9c1b0873829bdd4f9afa8b95587a9f09c0972a89c09380a10441e802af9da273",
-          "bytes": 5576
+          "sha256": "14ec859e4bce87f7052ccbe8d0846a59dded523cfe18fb7de9d84f1b9fbb5a41",
+          "bytes": 5620
+        },
+        {
+          "path": "glyph/look.js",
+          "source": "glyph/look.js",
+          "sha256": "d66ca6c1f495f0fa90559410568572da7a29b7602b392a20ccfefad5865b4bc3",
+          "bytes": 8322
         },
         {
           "path": "glyph/payoff.js",
@@ -3563,8 +3577,8 @@
         {
           "path": "glyph/runtime.json",
           "source": "glyph/runtime.json",
-          "sha256": "daa2cd7b67495e5649f058cb2c1b7ac34114cb292275b8437ecf5e33a62a3cc0",
-          "bytes": 697
+          "sha256": "1220d1ed95a08c97287f88e30c6435f9445963b90578c9b5d28db2e570951fa0",
+          "bytes": 712
         },
         {
           "path": "glyph/trace.js",
@@ -3586,7 +3600,7 @@
       "id": "pursuit",
       "title": "Pursuit",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "pursuit/index.html",
       "runtime": {
         "id": "pursuit",
@@ -3600,6 +3614,7 @@
           "fonts/IBMPlexSans-400.woff2",
           "fonts/OFL.txt",
           "gaze.js",
+          "look.js",
           "index.html",
           "payoff.js",
           "pursuit.css",
@@ -3643,20 +3658,20 @@
         {
           "path": "pursuit/controls.css",
           "source": "pursuit/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "pursuit/controls.js",
           "source": "pursuit/controls.js",
-          "sha256": "56b5d2ccdd3d91318d81cdbbeb4d53f80066ecb91c59e652012a174c88d9eb1a",
-          "bytes": 33404
+          "sha256": "e5410189ea8d47cbad1cad8bb7387bac916df1bfc8f900157f939c8764c25f7e",
+          "bytes": 33497
         },
         {
           "path": "pursuit/engine.js",
           "source": "pursuit/engine.js",
-          "sha256": "33309c7ce1de22275b90318fdde4c53518ea76ce36a121fe8ec02d6bd834081f",
-          "bytes": 13804
+          "sha256": "fdcccb29998b9c238708926f1834aef0cf064791b0c938e3e26d9921a4029096",
+          "bytes": 14124
         },
         {
           "path": "pursuit/favicon.svg",
@@ -3691,8 +3706,14 @@
         {
           "path": "pursuit/index.html",
           "source": "pursuit/index.html",
-          "sha256": "b2acb50b28a4e9ba01937cce6c8be2379da9c3f2ac33558a7942c4c28f489d22",
-          "bytes": 5340
+          "sha256": "f3aced1fa5db92fad2fea15bee40d27def91311b4158f3ae3b799e2890c7bc04",
+          "bytes": 5384
+        },
+        {
+          "path": "pursuit/look.js",
+          "source": "pursuit/look.js",
+          "sha256": "d66ca6c1f495f0fa90559410568572da7a29b7602b392a20ccfefad5865b4bc3",
+          "bytes": 8322
         },
         {
           "path": "pursuit/payoff.js",
@@ -3703,20 +3724,20 @@
         {
           "path": "pursuit/pursuit.css",
           "source": "pursuit/pursuit.css",
-          "sha256": "611804197c62afea5ad9ef35b431308ccfb68ac351c6353ae6a63bfa1699d704",
-          "bytes": 8205
+          "sha256": "6b3987a5516eb12efd041ba5a425e4247102972a5a2080b54763ce0dcc7095a2",
+          "bytes": 8275
         },
         {
           "path": "pursuit/pursuit.js",
           "source": "pursuit/pursuit.js",
-          "sha256": "7e470c6dabf029dbd42b9b87b614591c57e403cb13c4a6a75e3ee875dcfeb818",
-          "bytes": 56842
+          "sha256": "c0864c4e43dc9a1832931a129cbb0d7096c18ab52e150a5c2ec009abf9901d9e",
+          "bytes": 60121
         },
         {
           "path": "pursuit/runtime.json",
           "source": "pursuit/runtime.json",
-          "sha256": "f0bc7b01fb1e4b5300af837a117b4f6ca1817cdf4bd700d7753cc5ca5338bb32",
-          "bytes": 706
+          "sha256": "d08d83da76fb8f52b4a4f413c0dc29043a8e08b1021574595fcce1c225e45609",
+          "bytes": 721
         },
         {
           "path": "pursuit/track.js",
@@ -3732,7 +3753,7 @@
       "id": "shoo",
       "title": "Shoo",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "shoo/index.html",
       "runtime": {
         "id": "shoo",
@@ -3746,6 +3767,7 @@
           "fonts/IBMPlexSans-400.woff2",
           "fonts/OFL.txt",
           "gaze.js",
+          "look.js",
           "index.html",
           "payoff.js",
           "shoo.css",
@@ -3789,14 +3811,14 @@
         {
           "path": "shoo/controls.css",
           "source": "shoo/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "shoo/controls.js",
           "source": "shoo/controls.js",
-          "sha256": "88ebe026765987d8d098be8404bed5ecd7162c8b2285b81fcd899752143f601f",
-          "bytes": 33401
+          "sha256": "a3af2c4ad492b66c169d52136ff30c65b8c9d2d41479a34398d9dfd74451b6c1",
+          "bytes": 33494
         },
         {
           "path": "shoo/engine.js",
@@ -3837,8 +3859,14 @@
         {
           "path": "shoo/index.html",
           "source": "shoo/index.html",
-          "sha256": "b1116786cc19e503fad5991456e707c19c7d52e33dc67cb05342d7d5c062358f",
-          "bytes": 5645
+          "sha256": "558927c60ee67a54e858069a5ddeb44bfa2b8f0566556b9a6ba026c32d0e8eaa",
+          "bytes": 5689
+        },
+        {
+          "path": "shoo/look.js",
+          "source": "shoo/look.js",
+          "sha256": "d66ca6c1f495f0fa90559410568572da7a29b7602b392a20ccfefad5865b4bc3",
+          "bytes": 8322
         },
         {
           "path": "shoo/payoff.js",
@@ -3849,20 +3877,20 @@
         {
           "path": "shoo/runtime.json",
           "source": "shoo/runtime.json",
-          "sha256": "83d285c59e67132c4bd12faa5e5c8212e1bdf218d0ba73b766ac1156370d7b22",
-          "bytes": 649
+          "sha256": "3d72e36466701f0ba4341b955f3e92a48ff651a7787364f0cd4d790ea5121342",
+          "bytes": 664
         },
         {
           "path": "shoo/shoo.css",
           "source": "shoo/shoo.css",
-          "sha256": "ada30cea88556ce88b5bed957691223904048519506df732608af73ab797f756",
-          "bytes": 10721
+          "sha256": "d7e4916c4ffa6d9523dd49733424488c58724bf74def5f353be52f8782e42bd2",
+          "bytes": 10789
         },
         {
           "path": "shoo/shoo.js",
           "source": "shoo/shoo.js",
-          "sha256": "042c2048ac16cb5d2d34f2eddc0b957acd37029a46efb30267be54f181a7609d",
-          "bytes": 68588
+          "sha256": "46df4e220fb0165182d4c286f10c4b60157897b3351863b5865875a3c756d470",
+          "bytes": 70655
         },
         {
           "path": "shoo/track.js",
@@ -3878,7 +3906,7 @@
       "id": "nod",
       "title": "Nod",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "nod/index.html",
       "runtime": {
         "id": "nod",
@@ -3891,6 +3919,7 @@
           "fonts/IBMPlexSans-400.woff2",
           "fonts/OFL.txt",
           "gaze.js",
+          "look.js",
           "index.html",
           "levels.js",
           "nod.css",
@@ -3929,14 +3958,14 @@
         {
           "path": "nod/controls.css",
           "source": "nod/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "nod/controls.js",
           "source": "nod/controls.js",
-          "sha256": "b3f3c60d45673e7b5f8341af4cbb73d2cdf68389694a291b088ee334bd305801",
-          "bytes": 33391
+          "sha256": "2150f970f46e4125d248f63a46c7154c6b4c2721f6c2ed9da85812dfe717c7bf",
+          "bytes": 33484
         },
         {
           "path": "nod/engine.js",
@@ -3971,14 +4000,14 @@
         {
           "path": "nod/gaze.js",
           "source": "nod/gaze.js",
-          "sha256": "fb844b0c5ad543934d44155e271334a3950fc519a484d2318c360d07703eba27",
-          "bytes": 20463
+          "sha256": "5ed10a5f93ea6e6c024286d9e21ef29f18f70ef6d99b41a74bc7278bb439cc90",
+          "bytes": 20800
         },
         {
           "path": "nod/index.html",
           "source": "nod/index.html",
-          "sha256": "2290d97fe30c2d318fa7509b9c5bbe5e8cabd483a424a2931568cd84d73f7d25",
-          "bytes": 5558
+          "sha256": "2054b0621bfd6a88d8c5e308e0ab54fa929e8875bb742e892ad83e61c324ac12",
+          "bytes": 5602
         },
         {
           "path": "nod/levels.js",
@@ -3987,16 +4016,22 @@
           "bytes": 7842
         },
         {
+          "path": "nod/look.js",
+          "source": "nod/look.js",
+          "sha256": "d66ca6c1f495f0fa90559410568572da7a29b7602b392a20ccfefad5865b4bc3",
+          "bytes": 8322
+        },
+        {
           "path": "nod/nod.css",
           "source": "nod/nod.css",
-          "sha256": "af1385066a0e0a521068782dc18d707df22e984521a6b5e5d4a9a9f2748eff55",
-          "bytes": 9226
+          "sha256": "88037aff704295353296ca5cf0b4a7dc5adf1f5b42ec89f4c6e55417462ebb0b",
+          "bytes": 9972
         },
         {
           "path": "nod/nod.js",
           "source": "nod/nod.js",
-          "sha256": "1b98f9387812120dee6729eae1deb758246f0e092e481a65d913bc07590d6f88",
-          "bytes": 61699
+          "sha256": "61773b84e34fcb49d6a88d5aa7bf27d33de2f338ef7b6a05010a42314c12e57b",
+          "bytes": 64891
         },
         {
           "path": "nod/payoff.js",
@@ -4007,8 +4042,8 @@
         {
           "path": "nod/runtime.json",
           "source": "nod/runtime.json",
-          "sha256": "ef6c85b5e6a82a3c0636d9fc566dff0e582234caf6a1b976e9aa0b23209dd715",
-          "bytes": 621
+          "sha256": "e2daa6f4b3f9e445ef27a5e1b65bca09d0cdc69bc5783eadab87e670ea9cbce3",
+          "bytes": 636
         },
         {
           "path": "nod/track.js",
@@ -4024,7 +4059,7 @@
       "id": "noon",
       "title": "Noon",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "noon/index.html",
       "runtime": {
         "id": "noon",
@@ -4075,8 +4110,8 @@
         {
           "path": "noon/controls.css",
           "source": "noon/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "noon/controls.js",
@@ -4117,7 +4152,7 @@
         {
           "path": "noon/index.html",
           "source": "noon/index.html",
-          "sha256": "8ee16c0c84a1ff6fcf4b6770c067b85e819116937114b7e65278f341384f02f1",
+          "sha256": "e69d2e9b6f9e9e1592526f2bb2c9776c08a18a5f30082467ad7ba9c52713f496",
           "bytes": 5556
         },
         {
@@ -4146,7 +4181,7 @@
       "id": "sweep",
       "title": "Sweep",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "sweep/index.html",
       "runtime": {
         "id": "sweep",
@@ -4199,8 +4234,8 @@
         {
           "path": "sweep/controls.css",
           "source": "sweep/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "sweep/controls.js",
@@ -4241,7 +4276,7 @@
         {
           "path": "sweep/index.html",
           "source": "sweep/index.html",
-          "sha256": "948c0ad71326e27ff778d8d989688a5db6cce16aaafbbf85c45d89921dc490c8",
+          "sha256": "8dfca174b591afa404d4b7b8042643017c06659e48272836ba4f3f8f653e0e5f",
           "bytes": 5889
         },
         {
@@ -4282,7 +4317,7 @@
       "id": "ticker",
       "title": "Ticker",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "entry": "ticker/index.html",
       "runtime": {
         "id": "ticker",
@@ -4327,8 +4362,8 @@
         {
           "path": "ticker/controls.css",
           "source": "ticker/controls.css",
-          "sha256": "bc09977c47fd97a6baa63c821de47ee07cbf399496f7d1cf0e6446925c043a6d",
-          "bytes": 12203
+          "sha256": "6cc22416cd19ba47ce437186dd05ba9df28b6570e933e09fb529b47bc582c717",
+          "bytes": 12360
         },
         {
           "path": "ticker/controls.js",
@@ -4369,7 +4404,7 @@
         {
           "path": "ticker/index.html",
           "source": "ticker/index.html",
-          "sha256": "33308ea786ca81a86d2fc32d6c7151a01f27d461d1630e943edb502a7e5be2cc",
+          "sha256": "498a4490b6aa095a5b07bfcd3a8de81c74d5d0b976a5ea46b19464646332f969",
           "bytes": 5863
         },
         {
@@ -4406,7 +4441,7 @@
       "id": "mediapipe",
       "title": "MediaPipe Face Landmarker (Apache-2.0)",
       "repository": "lukeslp/game-riffs",
-      "commit": "6c9bbb78587ea6d6c56afed9c4d3028be8ac4324",
+      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
       "files": [
         {
           "path": "glance/vendor/LICENSE-MEDIAPIPE.txt",

@@ -1,7 +1,5 @@
-Hexsweeper's menu now gives touch or mouse instructions to match your device, and closes with Escape.
+In Slant, Akari, Bridges, Folding and Spiral Galaxies, the Campaign list in Settings now shows the board you are on during the opening boards and New Game+. Bending asks before it erases your progress, and its Settings and Notan's are laid out like the other games'. Tap the board number in Tilt · 3D to open its board list.
 
-Balance now goes on with new boards after its last one. Spiral Galaxies' New Game+ no longer hands back boards you already solved.
-
-In Spiral Galaxies, the board no longer blanks out for a moment when a drag finishes the first shape on a board. The faint stars now hold still; the bright ones still twinkle.
+Glance, Glyph, Pursuit, Shoo and Nod start from the Access choice in the library's Settings until you choose otherwise in the game.
 
 Saved boards and progress are kept.

@@ -95,7 +95,7 @@ function dom({op, selector, extra}) {
     const nodes = all('*').filter(e => {
       if (e.matches(semantic)) return true;
       if (extra?.library && e.id === 'accessible') return true;
-      if (extra?.library && e.parentElement === document.body && !['player','duo-pane','library'].includes(e.id) && !visible(e) && ['fixed','absolute'].includes(getComputedStyle(e).position)) return true;
+      if (extra?.library && e.parentElement === document.body && !['player','library'].includes(e.id) && !visible(e) && ['fixed','absolute'].includes(getComputedStyle(e).position)) return true;
       if (!pattern.test(e.id + ' ' + e.getAttribute('class'))) return false;
       return ['fixed', 'absolute'].includes(getComputedStyle(e).position) && (!visible(e)||extra?.includeVisible) && !e.matches(controls);
     });

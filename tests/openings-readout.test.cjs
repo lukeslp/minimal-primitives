@@ -75,8 +75,9 @@ test('horologist: a 0.5.14 save opens on its own board, not the openings',async 
 });
 
 const levelGames=h.games.filter(g=>configOf(g.id).levels);
-test('every game but Notan, Constellations and Tilt · 3D names a level list',()=>assert.deepEqual(levelGames.map(g=>g.id).sort(),
-  ['akari','balance','bending','bridges','cast','cube-maze','fold','galaxies','horologist','shoo-minimal','slant','tangles','tents','tilt','towers','weaves']));
+// Tilt · 3D's readout opens its board list since game-riffs PR 290 (0.5.22).
+test('every game but Notan and Constellations names a level list',()=>assert.deepEqual(levelGames.map(g=>g.id).sort(),
+  ['akari','balance','bending','bridges','cast','cube-maze','fold','galaxies','horologist','shoo-minimal','slant','tangles','tents','tilt','tilt-3d','towers','weaves']));
 for(const game of levelGames)for(const [name,viewport] of Object.entries({phone,landscape,iphone}))test(`${game.id} ${name}: the readout opens the level list and stays clear of Home`,async t=>{
   const config=configOf(game.id);
   const ctx=await h.context(await getBrowser(),viewport);t.after(()=>ctx.close());

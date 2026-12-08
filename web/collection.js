@@ -364,12 +364,28 @@
   // never arrived) gets the collection's own way Home, over the frame. It goes when the game reports ready.
   let stallTimer;
   const stalled = shown => { clearTimeout(stallTimer); $('stalled').hidden = !shown; };
-  $('stalled-home').onclick = async () => { const key = active?.key; await library(); document.querySelector(`#tiles [data-open="${key}"], #access-tiles [data-open="${key}"]`)?.focus({preventScroll: true}); };
+  $('stalled-home').onclick = () => library();
+  // Leaving a game returns focus to what opened it: the game's tile, or the link on its card for a mode opened from
+  // "Also" (the tile itself where that link is out of sight), so a keyboard or screen reader player is back where they
+  // were, not at the top of the page. Every way out comes here: the game's Home, Back, the stalled Home, Leave anyway.
+  function focusTile(key) {
+    const link = key && [...document.querySelectorAll('#tiles [data-open], #access-tiles [data-open]')].find(n => n.dataset.open === key);
+    if (!link) return;
+    // A mode's link on the card shows only while its tile has focus within, so the tile takes focus first; the tile
+    // keeps it if the link cannot.
+    const tile = link.closest('.tile'), go = tile?.querySelector('a.go');
+    if (go && go !== link) go.focus({preventScroll: true});
+    link.focus({preventScroll: true});
+    if (document.activeElement !== document.body) document.activeElement.scrollIntoView({block: 'nearest'});
+    // Focus shows the tile's card. On a touch screen that is the first tap's work, so the card is marked shown and the
+    // next tap on it opens the game, as it would after a first tap.
+    if (tile?.querySelector('.more') && !matchMedia('(hover: hover)').matches) { hideCard(); shown = tile; tile.classList.add('show'); }
+  }
   function close() {
-    const list = active && accessible(active.game) ? 'accessible' : 'library';
+    const list = active && accessible(active.game) ? 'accessible' : 'library', key = active?.key;
     stalled(false); $('unsaved').hidden = true;
     frame?.remove(); frame = null; active = null; attempt = null;
-    $('player').hidden = true; renderLibrary(); showList(list);
+    $('player').hidden = true; renderLibrary(); showList(list); focusTile(key);
   }
   async function library() {
     if (busy) return;
@@ -400,7 +416,7 @@
     $('unsaved').hidden = false; $('unsaved-stay').focus({preventScroll: true});
     return 'asked';
   }
-  $('unsaved-leave').onclick = () => { const key = active?.key; close(); document.querySelector(`#tiles [data-open="${key}"], #access-tiles [data-open="${key}"]`)?.focus({preventScroll: true}); };
+  $('unsaved-leave').onclick = () => close();
   $('unsaved-stay').onclick = () => { $('unsaved').hidden = true; frame?.contentWindow.focus(); };
   window.MinimalLibrary = { leave };
   async function launch(game, mode) {

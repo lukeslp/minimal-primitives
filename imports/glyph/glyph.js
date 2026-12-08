@@ -1,7 +1,7 @@
 /* Glyph. By Luke Steuber. */
 (function () {
   'use strict';
-  const E = GlyphEngine, boards = GlyphBoards, G = GlyphGaze, T = GlyphTrack, R = GlyphTrace, P = GlyphPayoff;
+  const E = GlyphEngine, boards = GlyphBoards, G = GlyphGaze, T = GlyphTrack, LOOK = MinimalLook, R = GlyphTrace, P = GlyphPayoff;
   const $ = s => document.querySelector(s), NS = 'http://www.w3.org/2000/svg', KEY = 'glyph.v1';
   const boardNode = $('#board'), layer = $('#gaze-layer');
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)'), darkQuery = matchMedia('(prefers-color-scheme: dark)');
@@ -9,7 +9,7 @@
   const INPUTS = ['head', 'eyes', 'pointer'], SELECTS = ['dwell', 'tap'], HOLDS = [600, 800, 1000, 1400], REWARDS = ['colour', 'calm'], SOUNDS = ['off', 'on'];
   let board = boards[0], state = E.start(), hits = 0, history = [], miss = null, finished = new Set();
   let prefs = { theme: 'system', motion: 'system', input: 'head', select: 'tap', dwell: 800, rewards: 'colour', sound: 'off' };
-  let calibration = { head: null, eyes: null }, lastCamera = 'head', protectSave = false;
+  let calibration = { head: null, eyes: null }, lastCamera = 'head', protectSave = false, ownSaved = null;
   const isPoint = (p, b) => Number.isInteger(p) && p >= 0 && p < b.n * b.n;
   const validState = (s, b) => !!s && typeof s === 'object' && Number.isInteger(s.drawn) && s.drawn >= 0 && (s.drawn & ~E.parse(b).full) === 0 && Number.isInteger(s.last) && (s.last === -1 || isPoint(s.last, b)) && typeof s.pen === 'boolean' && (!s.pen || s.last >= 0);
   const validMiss = (m, b) => m === null || (Array.isArray(m) && m.length === 2 && isPoint(m[0], b) && isPoint(m[1], b) && m[0] !== m[1]);
@@ -25,9 +25,19 @@
       // again); it used to discard the whole save, boards and all.
       if (!s.calibration || typeof s.calibration !== 'object') s.calibration = { head: null, eyes: null };
       for (const k of ['head', 'eyes']) if (!(s.calibration[k] === null || (G.validCalibration(s.calibration[k]) && s.calibration[k].kind === k))) s.calibration[k] = null;
-      board = b; state = E.copy(s.state); hits = s.hits; history = s.history; miss = s.miss; finished = new Set(s.finished); prefs = { rewards: 'colour', sound: 'off', ...s.settings }; calibration = { head: s.calibration.head, eyes: s.calibration.eyes }; lastCamera = s.lastCamera;
+      board = b; state = E.copy(s.state); hits = s.hits; history = s.history; miss = s.miss; finished = new Set(s.finished); prefs = { rewards: 'colour', sound: 'off', ...s.settings }; calibration = { head: s.calibration.head, eyes: s.calibration.eyes }; lastCamera = s.lastCamera; ownSaved = { own: s.own };
     }
   } catch (_) { protectSave = true; }
+  // ---- The shared look settings (look.js). Look with, Select by and Hold
+  // come from the choice made outside the game (the Accessibility dialog's
+  // default, or the accessible app's player) until the player chooses in
+  // this game's Settings; `own` records which they chose here, and is saved.
+  // The hold in force is `holdMs()`: it can be a value this game has no quick
+  // pick for (an exact 2.5 s), so it is never written to the save.
+  let shared = LOOK.read(), holdHere = false;
+  const own = LOOK.owned(ownSaved && ownSaved.own, ownSaved && { input: prefs.input, select: prefs.select, hold: prefs.dwell }, { input: 'head', select: 'tap', hold: 800 });
+  { const c = LOOK.choose(shared, prefs, own); prefs.input = c.input; prefs.select = c.select; }
+  const holdMs = () => LOOK.hold(shared, prefs.dwell, own, holdHere);
   // Every board is open from the start; a new player begins on board 1.
   // ---- The end, the same in all eight accessible games. Next goes to the
   // following board and, past the last, to the first unfinished one. Once
@@ -55,7 +65,7 @@
   function announce(text) { $('#announcement').textContent = text; }
   function save() {
     if (protectSave) return;
-    try { localStorage.setItem(KEY, JSON.stringify({ board: board.id, state, hits, history, miss, finished: [...finished], settings: prefs, campaign: 1, calibration, lastCamera })); } catch (_) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ board: board.id, state, hits, history, miss, finished: [...finished], settings: prefs, own, campaign: 1, calibration, lastCamera })); } catch (_) {}
   }
   function svg(tag, attrs, parent) {
     const n = document.createElementNS(NS, tag);
@@ -258,7 +268,8 @@
     const on = ['starting', 'calibrating', 'camera'].includes(phase);
     $('#camera-btn').setAttribute('aria-pressed', String(on)); $('#camera-btn').setAttribute('aria-label', on ? 'Stop the camera' : 'Start the camera');
     $('#select').disabled = prefs.input !== 'pointer'; $('#calibrate').disabled = prefs.input === 'pointer';
-    $('#input').value = prefs.input; $('#select').value = prefs.input === 'pointer' ? prefs.select : 'dwell'; $('#dwell').value = String(prefs.dwell);
+    $('#input').value = prefs.input; $('#select').value = prefs.input === 'pointer' ? prefs.select : 'dwell'; LOOK.showHold($('#dwell'), holdMs());
+    LOOK.lock([[$('#input')], [$('#select'), prefs.input !== 'pointer'], [$('#dwell')]], shared.locked);
     catalog(); placeGlyph(); placeGlyphSoon();
   }
   // Settings lists every board as current, completed or available.
@@ -375,7 +386,7 @@
   const inSafe = (x, y) => x >= geo.band && y >= geo.band && x <= innerWidth - geo.band && y <= innerHeight - geo.band;
   const within = (t, x, y, grow) => Math.hypot(x - t.cx, y - t.cy) <= t.r + grow;
   const zoneAt = (x, y, grow = 0) => { for (const z of geo.points) if (Math.hypot(x - z.x, y - z.y) <= z.r + grow) return z.id; return null; };
-  const tracer = R.tracer({ dead: geo.dead }), rester = R.rest({ time: prefs.dwell, radius: 18 });
+  const tracer = R.tracer({ dead: geo.dead }), rester = R.rest({ time: holdMs(), radius: 18 });
   // The camera glyph stands in the rest area below the square, centred
   // between the square and the toolbar where the Next disc would sit; where
   // the square fills the height, beside it instead (between square and rail
@@ -405,7 +416,7 @@
   // look and hold (and only while they would do something).
   function toolTargets() {
     if (!dwellOn()) return [];
-    return [['undo-btn', 'tool:undo'], ['hint-btn', 'tool:hint']].map(([el, id]) => { const n = $('#' + el); if (!n || n.disabled || n.offsetParent === null) return null; const b = n.getBoundingClientRect(); return { id, kind: 'tool', x: b.left, y: b.top, w: b.width, h: b.height, cx: b.left + b.width / 2, cy: b.top + b.height / 2, r: Math.min(b.width, b.height) / 2 }; }).filter(Boolean);
+    return [['undo-btn', 'tool:undo'], ['hint-btn', 'tool:hint'], ['home-btn', 'tool:home']].map(([el, id]) => { const n = $('#' + el); if (!n || n.disabled || n.offsetParent === null) return null; const b = n.getBoundingClientRect(); return { id, kind: 'tool', x: b.left, y: b.top, w: b.width, h: b.height, cx: b.left + b.width / 2, cy: b.top + b.height / 2, r: Math.min(b.width, b.height) / 2 }; }).filter(Boolean);
   }
   const inRect = (t, x, y, grow) => x >= t.x - grow && x <= t.x + t.w + grow && y >= t.y - grow && y <= t.y + t.h + grow;
   // What a held look at (x, y) would choose: the toolbar's Undo and Hint and
@@ -439,7 +450,7 @@
     if (toolTargets().some(t => inRect(t, x, y, geo.dead))) return false;
     const n = nextTarget(); return !(n && within(n, x, y, geo.dead));
   }
-  const dwell = G.dwell({ time: prefs.dwell, targets: targetAt, holds });
+  const dwell = G.dwell({ time: holdMs(), targets: targetAt, holds });
   // Off the square: further than the dead zone beyond its frame.
   const offSquare = (x, y) => { const b = geo.rect, d = geo.dead; return x < b.left - d || x > b.right + d || y < b.top - d || y > b.bottom + d; };
   // Each look: points entered draw while the pen is down; a held look sets
@@ -460,6 +471,7 @@
     if (t.kind === 'point') register(t.p, 'look');
     else if (t.id === 'tool:undo') undo();
     else if (t.id === 'tool:hint') doHint('look');
+    else if (t.id === 'tool:home') goHome();
     else if (t.id === 'next') next();
     else if (t.id === 'camera') startCamera(prefs.input === 'pointer' ? lastCamera : prefs.input);
   }
@@ -472,8 +484,12 @@
     if (phase === 'camera' || phase === 'calibrating') { freshHold = true; tracer.reset(); }
     else { freshHold = false; tracer.reset(); if (pointerDwell() && pointer.present) { dwell.hold(targetAt(pointer.x, pointer.y)); tracer.place(pointer.x, pointer.y, geo.points); } }
   }
+  // Inside the accessible app Home stands with Undo and Hint as a look
+  // target, so a player who chooses by looking can leave the game that way.
+  const homeBtn = LOOK.homeButton($('#hint-btn')), goHome = () => LOOK.goHome(phase === 'camera' ? 'look' : 'pointer');
   function setPhase(next) {
     phase = next; document.body.dataset.phase = next;
+    if (homeBtn) homeBtn.hidden = !dwellOn();
     $('#camera-start').hidden = !(next === 'prompt' || next === 'starting');
     gaze = null; relayout(); settleLook();
     if (next !== 'camera' && next !== 'calibrating') setFace(false);
@@ -728,21 +744,27 @@
   };
   $('#undo-btn').onclick = once('tool:undo', undo); $('#restart-btn').onclick = restart; $('#hint-btn').onclick = once('tool:hint', () => doHint());
   $('#next-btn').onclick = once('next', () => next());
+  if (homeBtn) homeBtn.onclick = once('tool:home', goHome);
   $('#camera-start').onclick = () => startCamera(prefs.input === 'pointer' ? lastCamera : prefs.input);
   $('#camera-btn').onclick = () => { if (['starting', 'calibrating', 'camera'].includes(phase)) stopCamera(); else startCamera(prefs.input === 'pointer' ? lastCamera : prefs.input); };
   for (const id of ['settings', 'help']) {
-    $('#' + id + '-btn').onclick = () => { gestures.clear(); drag = null; hover = null; draw(); $('#' + id).showModal(); };
+// The lock can change while the page is open (the app sets it); Settings shows the current one.
+    $('#' + id + '-btn').onclick = () => { gestures.clear(); drag = null; hover = null; draw(); shared.locked = LOOK.read().locked; chrome(); $('#' + id).showModal(); };
     $('#' + id).addEventListener('close', () => { $('#' + id + '-btn').focus(); settleLook(); wake(); });
   }
+  // A choice made in these rows is the player's own from then on (`own`),
+  // and wins over the shared default. Under a clinician's lock they do nothing.
   $('#input').onchange = e => {
     const mode = e.target.value;
+    if (shared.locked) { chrome(); return; }
+    own.input = true;
     if (mode === 'pointer') { if (phase !== 'pointer') stopCamera(); else { prefs.input = 'pointer'; save(); chrome(); } return; }
     $('#settings').close();
     if (['calibrating', 'camera'].includes(phase) && (T.running || virtual)) { prefs.input = mode; lastCamera = mode; save(); beginCalibration(!G.current(calibration[mode])); [fu, fv] = filters(); }
     else startCamera(mode);
   };
-  $('#select').onchange = e => { prefs.select = e.target.value; save(); setPhase(phase); announce(prefs.select === 'dwell' ? 'Draw by looking and holding.' : 'Draw by tapping and dragging.'); };
-  $('#dwell').onchange = e => { prefs.dwell = +e.target.value; dwell.time = prefs.dwell; rester.time = prefs.dwell; save(); announce(`Hold for ${prefs.dwell / 1000} seconds.`); };
+  $('#select').onchange = e => { if (shared.locked) { chrome(); return; } own.select = true; prefs.select = e.target.value; save(); setPhase(phase); announce(prefs.select === 'dwell' ? 'Draw by looking and holding.' : 'Draw by tapping and dragging.'); };
+  $('#dwell').onchange = e => { if (shared.locked || !HOLDS.includes(+e.target.value)) { chrome(); return; } own.hold = holdHere = true; prefs.dwell = +e.target.value; dwell.time = prefs.dwell; rester.time = prefs.dwell; save(); chrome(); announce(`Hold for ${prefs.dwell / 1000} seconds.`); };
   $('#calibrate').onclick = () => { $('#settings').close(); if (prefs.input === 'pointer') return; if (phase === 'camera' || phase === 'calibrating') beginCalibration(true); else startCamera(prefs.input, { full: true }); };
   function applyPrefs() {
     document.documentElement.dataset.theme = prefs.theme; document.documentElement.dataset.motion = prefs.motion;
@@ -774,7 +796,7 @@
     boards,
     get board() { return board.id; },
     get state() { const B = E.parse(board); return { n: board.n, lines: B.E, inked: inked(), drawn: B.lines.filter((_, i) => state.drawn >> i & 1).map(([a, b]) => '' + a + b), last: state.last, pen: state.pen, solved: isSolved(), hits, par: parOf(board), hint: hint && { ...hint }, focus, miss: miss && miss.slice(), undo: history.length }; },
-    get input() { return { phase, mode: prefs.input, select: prefs.select, dwell: prefs.dwell, camera: { ...T.status(), virtual }, face, calibrating: calib && { step: calib.step, of: calib.spots.length, progress: calib.progress, full: calib.full }, gaze: gaze && { ...gaze }, current: dwell.current && dwell.current.id, blocked: dwell.blocked, rings: dwell.rings(), inside: tracer.inside, rest: rester.progress, calibration: JSON.parse(JSON.stringify(calibration)) }; },
+    get input() { return { phase, mode: prefs.input, select: prefs.select, dwell: holdMs(), own: { ...own }, locked: shared.locked, home: !!homeBtn && !homeBtn.hidden, camera: { ...T.status(), virtual }, face, calibrating: calib && { step: calib.step, of: calib.spots.length, progress: calib.progress, full: calib.full }, gaze: gaze && { ...gaze }, current: dwell.current && dwell.current.id, blocked: dwell.blocked, rings: dwell.rings(), inside: tracer.inside, rest: rester.progress, calibration: JSON.parse(JSON.stringify(calibration)) }; },
     get payoff() { return { ...payoff, blooming: blooms.length, wave: !!wave && !wave.done, palette: boards.indexOf(board) % 6, name: P.NAMES[boards.indexOf(board) % 6], rewards: prefs.rewards, sound: prefs.sound, audio: !!(audio && audio.context) }; },
     register: p => register(p, 'hook'), lift: () => lift(), undo, restart, go, next, hint: () => doHint(),
     point(p) { const q = geo.points[p]; return q && { x: q.x, y: q.y, r: q.r, s: geo.s }; },

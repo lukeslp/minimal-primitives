@@ -890,7 +890,7 @@ const way = (dx, dy) => Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'R' : 'L') : (d
 // a direction on screen. This page watches the same stroke to lean the stack while the finger is down, and owns looking
 // around: two fingers, or a right-drag or Shift-drag at a desk, turn and tilt the view, and a pinch or Ctrl and the
 // wheel zoom. A stroke that becomes a look is never a move, and a swipe brought back toward its start cancels.
-const control = t => !!(t && t.closest && t.closest('button,a,select,input,textarea,label,summary,dialog'));
+const control = t => !!(t && t.closest && t.closest('button,[role="button"],a,select,input,textarea,label,summary,dialog'));
 const sheetOpen = () => !!document.querySelector('dialog[open]');
 const html = document.documentElement;
 const touches = new Map(), mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });

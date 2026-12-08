@@ -2,6 +2,7 @@
   "name": "minimal-primitives",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Small offline puzzle games for the browser, Android and iOS",
   "scripts": {
     "import": "python3 tools/import-games.py",

@@ -19,7 +19,7 @@ version.
   camera's WebAssembly and the gaze bridge.
 - Open-license assets only: Hexsweeper Sphere has four themes and no history
   picture (see Licenses).
-- Every game stays: all 29, with the motor-accessible set in its own grid, and
+- Every game stays: all 28, with the motor-accessible set in its own grid, and
   every switch, touch, keyboard and pointer mode unchanged.
 - Android: no CAMERA permission (it lives in `android/app/src/full/`), page
   permission requests are refused, and VIBRATE is the only permission.

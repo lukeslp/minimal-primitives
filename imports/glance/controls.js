@@ -365,6 +365,7 @@
       row('rest','Rest after',[['0','Never'],['2','2 passes'],['4','4 passes'],['8','8 passes']]),row('highlight','Highlight',[['invert','Invert'],['outline','Outline']]),
       row('brake','Brake',[['off','Off'],['on','On']]),
       row('look','Look with',[['head','Head',!camOK],['eyes','Eyes',!camOK],['pointer','Pointer'],['tracker','Eye tracker',!trackOK]]),row('hold','Hold',HOLDS.map(h=>[String(h),h/1000+' s'])),row('flip','Up and down',[['off','As I move'],['on','Flipped']]),cal);
+    if(cameraGame)sheet.querySelector('#calibrate')?.closest('.row')?.after(rows.flip.node);
     // A clinician's lock (minimal-access.v1:locked, set by the accessible app):
     // the Access rows show their values but cannot be changed here.
     const locked=()=>{try{return localStorage.getItem('minimal-access.v1:locked')==='1';}catch(_){return false;}};

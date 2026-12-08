@@ -19,7 +19,9 @@ async function base_settings(f,id,fn) {
 }
 async function base_campaign(f,id) {
   if(['akari','galaxies','bridges','slant','fold'].includes(id))await settings(f,id,async()=>{
-    const first=await f.locator('#campaign option').first().getAttribute('value');
+    // On an opening or New Game+ board the list names that board first (data-here, game-riffs PR 292), and choosing
+    // it does nothing: the campaign's first board is the first numbered one.
+    const first=await f.locator('#campaign option:not([data-here])').first().getAttribute('value');
     await f.locator('#campaign').selectOption(first);
   });
 }

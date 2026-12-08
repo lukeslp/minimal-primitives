@@ -1,7 +1,7 @@
 /* Pursuit. By Luke Steuber. */
 (function () {
   'use strict';
-  const E = PursuitEngine, boards = PursuitBoards, G = PursuitGaze, T = PursuitTrack, PO = PursuitPayoff;
+  const E = PursuitEngine, boards = PursuitBoards, G = PursuitGaze, T = PursuitTrack, LOOK = MinimalLook, PO = PursuitPayoff;
   const $ = s => document.querySelector(s), KEY = 'pursuit.v1', TAU = Math.PI * 2;
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)'), darkQuery = matchMedia('(prefers-color-scheme: dark)');
   const clamp = E.clamp, smooth = E.smooth, INPUTS = ['head', 'eyes', 'pointer'];
@@ -19,7 +19,7 @@
   // gain per axis) and the five-dot calibration of the gaze dot.
   let board = boards[0], state = E.start(), hits = 0, finished = new Set();
   let prefs = { theme: 'system', motion: 'system', input: 'head', rewards: 'colour', sound: 'off' };
-  let tuning = { head: null, eyes: null }, calibration = { head: null, eyes: null }, lastCamera = 'head', protectSave = false;
+  let tuning = { head: null, eyes: null }, calibration = { head: null, eyes: null }, lastCamera = 'head', protectSave = false, ownSaved = null;
   const indexList = (a, b) => Array.isArray(a) && a.length <= b.targets.length && a.every(i => Number.isInteger(i) && i >= 0 && i < b.targets.length) && new Set(a).size === a.length;
   const validState = (s, b) => !!s && indexList(s.filled, b) && indexList(s.crossed, b) && s.filled.every(i => b.targets[i].mark) && !s.filled.some(i => s.crossed.includes(i));
   try {
@@ -40,12 +40,23 @@
       }
       board = b; state = { filled: s.state.filled.slice(), crossed: s.state.crossed.slice(), history: s.state.history.map(h => ({ filled: h.filled.slice(), crossed: h.crossed.slice() })) };
       hits = s.hits; finished = new Set(s.finished); prefs = { theme: s.settings.theme, motion: s.settings.motion, input: s.settings.input, rewards: s.settings.rewards || 'colour', sound: s.settings.sound || 'off' };
-      tuning = { head: s.tuning.head, eyes: s.tuning.eyes }; calibration = { head: s.calibration.head, eyes: s.calibration.eyes }; lastCamera = s.lastCamera;
+      tuning = { head: s.tuning.head, eyes: s.tuning.eyes }; calibration = { head: s.calibration.head, eyes: s.calibration.eyes }; lastCamera = s.lastCamera; ownSaved = { own: s.own };
     }
   } catch (_) { protectSave = true; }
+  // ---- The shared look settings (look.js). Look with comes from the choice
+  // made outside the game (the Accessibility dialog's default, or the
+  // accessible app's player) until the player chooses in this game's
+  // Settings; `own` records that they chose here, and is saved. Pursuit has
+  // no hold: a ring is chosen by following it.
+  let shared = LOOK.read();
+  const own = LOOK.owned(ownSaved && ownSaved.own, ownSaved && { input: prefs.input }, { input: 'head' });
+  const chosen = LOOK.choose(shared, { input: prefs.input, select: 'tap' }, own);
+  prefs.input = chosen.input;
+  // A look by pointer (or by a tracker that moves it) cannot press Home, so inside the app Home is followed.
+  const pointerLooks = chosen.from !== 'game' && chosen.select === 'dwell';
   function save() {
     if (protectSave) return;
-    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, board: board.id, state, hits, finished: [...finished], settings: prefs, tuning, calibration, lastCamera })); } catch (_) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, board: board.id, state, hits, finished: [...finished], settings: prefs, own, tuning, calibration, lastCamera })); } catch (_) {}
   }
   const reduced = () => prefs.motion === 'reduce' || motionQuery.matches;
   const dark = () => prefs.theme === 'dark' || (prefs.theme === 'system' && darkQuery.matches);
@@ -91,7 +102,7 @@
   // Undo grows to a sixth of the short side and its glyph orbits inside it.
   const node = $('#board'), canvas = $('#scene'), ctx = canvas.getContext('2d');
   const GAP = 12, NEXT_ROOM = 64 + 2 * 18 + 16, RING = .13;
-  const geo = { s: 60, rt: 10, ox: 0, oy: 0, band: 16, rect: null, area: null, next: null, undo: null };
+  const geo = { s: 60, rt: 10, ox: 0, oy: 0, band: 16, rect: null, area: null, next: null, undo: null, home: null };
   const extents = new Map(), extentOf = b => { if (!extents.has(b.id)) extents.set(b.id, E.extent(b)); return extents.get(b.id); };
   const railMode = () => matchMedia('(max-height:520px) and (min-width:560px)').matches;
   const toolSize = () => clamp(Math.round(Math.min(innerWidth, innerHeight) / 6), 64, 160);
@@ -99,7 +110,7 @@
   let dpr = 1;
   function fit() {
     const short = Math.min(innerWidth, innerHeight), band = Math.max(10, Math.round(short * .03));
-    document.body.dataset.look = following() ? 'follow' : 'plain'; document.body.style.setProperty('--tool', toolSize() + 'px');
+    document.body.dataset.look = following() ? 'follow' : 'plain'; document.body.dataset.home = homeOn() ? 'follow' : 'plain'; document.body.style.setProperty('--tool', toolSize() + 'px');
     const tools = [...document.querySelectorAll('.toolbar button')].filter(n => n.offsetParent !== null).map(n => n.getBoundingClientRect()), rail = railMode() && tools.length > 0;
     let right = innerWidth - band, bottom = innerHeight - band;
     if (rail) right = Math.min(right, Math.min(...tools.map(r => r.left)) - GAP - NEXT_ROOM);
@@ -121,7 +132,7 @@
     Object.assign(geo, { s, rt, band, ox: r.left + m + ex * s, oy: r.top + m + ey * s, rect: { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height } });
     dpr = Math.min(3, devicePixelRatio || 1);
     canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
-    placeGlyph(); geo.next = null; geo.undo = null; cands = null;
+    placeGlyph(); geo.next = null; geo.undo = null; geo.home = null; cands = null;
   }
   const rectOf = n => { const b = n.getBoundingClientRect(); return { left: b.left, top: b.top, right: b.right, bottom: b.bottom }; };
   function obstacles() {
@@ -138,6 +149,20 @@
     const b = n.getBoundingClientRect(), d = Math.min(b.width, b.height); if (!d) return null;
     return (geo.undo = { cx: b.left + b.width / 2, cy: b.top + b.height / 2, r: d / 2, o: Math.max(4, d / 2 - d * .18 - 4) });
   }
+  // Inside the accessible app Home stands in the toolbar the same way: its
+  // glyph orbits in a grown slot on a path of its own (E.homePath, slower
+  // than any ring and shaped unlike them), and following it goes Home. It is
+  // there with the camera on, and for a player who looks with a pointer.
+  const homeBtn = LOOK.homeButton($('#hint-btn')), goHome = () => LOOK.goHome(phase === 'camera' ? 'look' : 'pointer');
+  function homeOn() { return !!homeBtn && (following() || (phase === 'pointer' && pointerLooks)); }
+  function homeTool() {
+    if (!homeOn() || (phase !== 'camera' && phase !== 'pointer')) return null;
+    if (geo.home) return geo.home;
+    if (!homeBtn.getClientRects().length) return null;
+    const b = homeBtn.getBoundingClientRect(), d = Math.min(b.width, b.height); if (!d) return null;
+    return (geo.home = { cx: b.left + b.width / 2, cy: b.top + b.height / 2, r: d / 2, o: Math.max(4, d / 2 - d * .18 - 4) });
+  }
+  const homeAt = t => { const u = homeTool(); if (!u) return [0, 0]; const q = E.local(E.homePath(board), t - epoch); return [u.cx + u.o * q[0], u.cy + u.o * q[1]]; };
   // The Next disc is the shared frame's; it drifts on a small orbit by its
   // own `translate`, measured from where the frame put it, as large as the room allows.
   let nextShift = [0, 0], nextShown = 0;
@@ -175,6 +200,7 @@
     for (const i of E.contention(board, state)) list.push({ id: i, at: t => targetAt(i, t) });
     if (undoTool()) list.push({ id: 'undo', at: padAt });
     if (nextLive()) list.push({ id: 'next', at: nextAt });
+    if (homeTool()) list.push({ id: 'home', at: homeAt });
     return (cands = list);
   }
 
@@ -186,7 +212,7 @@
   const signature = () => board.id + ':' + state.history.length + ':' + state.filled.length + ':' + state.crossed.length;
   const justFollowed = id => lastFollow.id === id && performance.now() - lastFollow.at < 800 && lastFollow.sig === signature();
   function apply(id, t = performance.now()) {
-    if (id === 'next') next(); else if (id === 'undo') undo(t); else chooseTarget(id, t);
+    if (id === 'home') goHome(); else if (id === 'next') next(); else if (id === 'undo') undo(t); else chooseTarget(id, t);
     lastFollow = { id, at: performance.now(), sig: signature() };
   }
   function chooseTarget(i, t = performance.now()) {
@@ -267,6 +293,7 @@
     $('#camera-btn').setAttribute('aria-pressed', String(on)); $('#camera-btn').setAttribute('aria-label', on ? 'Stop the camera' : 'Start the camera');
     $('#calibrate').disabled = prefs.input === 'pointer';
     $('#input').value = prefs.input;
+    LOOK.lock([[$('#input')]], shared.locked);
     catalog(); placeGlyph();
   }
   // Settings lists every board as current, completed or available.
@@ -317,7 +344,7 @@
   function glyphTarget() { const n = $('#camera-start'); if (n.hidden) return null; const b = n.getBoundingClientRect(); return { id: 'camera', cx: b.left + b.width / 2, cy: b.top + b.height / 2, r: b.width / 2 }; }
   const glyphDwell = G.dwell({ time: 800, targets: (x, y) => { const g = phase === 'prompt' && !$('dialog[open]') ? glyphTarget() : null; return g && Math.hypot(x - g.cx, y - g.cy) <= g.r ? g : null; }, holds: (t, x, y) => { const g = phase === 'prompt' && !$('dialog[open]') ? glyphTarget() : null; return !!g && Math.hypot(x - g.cx, y - g.cy) <= g.r + 10; } });
   function setPhase(nextPhase) {
-    phase = nextPhase; document.body.dataset.phase = nextPhase; fit();
+    phase = nextPhase; document.body.dataset.phase = nextPhase; if (homeBtn) homeBtn.hidden = !homeOn(); fit();
     $('#camera-start').hidden = !(nextPhase === 'prompt' || nextPhase === 'starting'); placeGlyph();
     gaze = null; glyphDwell.reset(); selectorsReset();
     if (nextPhase !== 'camera' && nextPhase !== 'calibrating' && nextPhase !== 'tuning') setFace(false);
@@ -497,7 +524,7 @@
     for (const i of E.marks(board)) if (!filled.has(i)) { const [x, y] = socketPx(i); disc(x, y, 2.5, faint); }
     // The trail of the target (or pad, or Next) being followed.
     if (followView && followView.leader !== null && followView.confidence > .03) {
-      const id = followView.leader, at = typeof id === 'number' ? (moving.has(id) ? t => targetAt(id, t) : null) : id === 'undo' ? (undoTool() ? padAt : null) : id === 'next' && geo.next ? nextAt : null;
+      const id = followView.leader, at = typeof id === 'number' ? (moving.has(id) ? t => targetAt(id, t) : null) : id === 'undo' ? (undoTool() ? padAt : null) : id === 'home' ? (homeTool() ? homeAt : null) : id === 'next' && geo.next ? nextAt : null;
       if (at) trail(at, now, followView.confidence, typeof id === 'number' ? rt * 1.5 : 14);
     }
     if (tune && phase === 'tuning' && tuneSel.view.leader === 'tune') trail(tuneAt, now, tuneSel.view.confidence, 16);
@@ -549,7 +576,7 @@
   }
   const focusOrder = () => { const moving = new Set(E.contention(board, state)); return E.sweep(board).filter(i => moving.has(i)); };
   // Every frame: the Next disc drifts, a present pointer is sampled, and the scene is drawn.
-  let frameId = 0, undoMoving = false;
+  let frameId = 0, undoMoving = false, homeMoving = false;
   function loop(now) {
     frameId = requestAnimationFrame(loop);
     if (!$('#next-btn').hidden) {
@@ -562,6 +589,11 @@
       const u = undoTool(), svg = $('#undo-btn svg');
       if (u && svg) { const q = E.local(board.pad, now - epoch); svg.style.translate = `${(u.o * q[0]).toFixed(1)}px ${(u.o * q[1]).toFixed(1)}px`; undoMoving = true; }
       else if (undoMoving && svg) { svg.style.translate = ''; undoMoving = false; }
+    }
+    if (homeBtn) {
+      const u = homeTool(), svg = homeBtn.firstChild;
+      if (u) { const q = E.local(E.homePath(board), now - epoch); svg.style.translate = `${(u.o * q[0]).toFixed(1)}px ${(u.o * q[1]).toFixed(1)}px`; homeMoving = true; }
+      else if (homeMoving) { svg.style.translate = ''; homeMoving = false; }
     }
     if (!document.hidden) {
       if (phase === 'prompt') for (const g of glyphDwell.sample(now, pointer.present ? pointer.x : null, pointer.present ? pointer.y : null)) if (g.id === 'camera') startCamera(prefs.input === 'pointer' ? lastCamera : prefs.input);
@@ -621,14 +653,20 @@
   $('#restart-btn').onclick = () => restart();
   $('#hint-btn').onclick = () => hintPress();
   $('#next-btn').onclick = () => { if (justFollowed('next')) return; next(); };
+  if (homeBtn) homeBtn.onclick = () => { if (justFollowed('home')) return; goHome(); };
   $('#camera-start').onclick = () => startCamera(prefs.input === 'pointer' ? lastCamera : prefs.input);
   $('#camera-btn').onclick = () => { if (['starting', 'tuning', 'calibrating', 'camera'].includes(phase)) stopCamera(); else startCamera(prefs.input === 'pointer' ? lastCamera : prefs.input); };
   for (const id of ['settings', 'help']) {
-    $('#' + id + '-btn').onclick = () => { selectorsReset(); $('#' + id).showModal(); };
+    // The lock can change while the page is open (the app sets it); Settings shows the current one.
+    $('#' + id + '-btn').onclick = () => { selectorsReset(); shared.locked = LOOK.read().locked; chrome(); $('#' + id).showModal(); };
     $('#' + id).addEventListener('close', () => { $('#' + id + '-btn').focus(); selectorsReset(); });
   }
+  // A choice made in this row is the player's own from then on (`own`), and
+  // wins over the shared default. Under a clinician's lock it does nothing.
   $('#input').onchange = e => {
     const mode = e.target.value;
+    if (shared.locked) { chrome(); return; }
+    own.input = true;
     if (mode === 'pointer') { if (phase !== 'pointer') stopCamera(); else { prefs.input = 'pointer'; save(); chrome(); } return; }
     $('#settings').close();
     if (['tuning', 'calibrating', 'camera'].includes(phase) && (T.running || virtual)) { prefs.input = mode; lastCamera = mode; save(); afterStart(false); }
@@ -670,7 +708,7 @@
     get state() { return { filled: state.filled.slice(), crossed: state.crossed.slice(), history: state.history.length, hits, par: E.par(board), solved: solved(), open: E.open(board, state), contention: E.contention(board, state), stage: E.stage(state), hint, focus: focusOrder()[focus] ?? null }; },
     get input() {
       const v = phase === 'camera' ? cameraSel.view : pointerSel.view;
-      return { phase, mode: prefs.input, camera: { ...T.status(), virtual }, face, gaze: gaze && { ...gaze }, tuning: JSON.parse(JSON.stringify(tuning)), calibration: JSON.parse(JSON.stringify(calibration)), tuningNow: tune && { leader: tuneSel.view.leader, confidence: tuneSel.view.confidence }, calibrating: calib && { step: calib.step, of: calib.spots.length, progress: calib.progress }, leader: v.leader, confidence: v.confidence, best: v.best, gated: v.gated, scores: Object.fromEntries(v.scores) };
+      return { phase, mode: prefs.input, own: { ...own }, locked: shared.locked, home: !!homeTool(), camera: { ...T.status(), virtual }, face, gaze: gaze && { ...gaze }, tuning: JSON.parse(JSON.stringify(tuning)), calibration: JSON.parse(JSON.stringify(calibration)), tuningNow: tune && { leader: tuneSel.view.leader, confidence: tuneSel.view.confidence }, calibrating: calib && { step: calib.step, of: calib.spots.length, progress: calib.progress }, leader: v.leader, confidence: v.confidence, best: v.best, gated: v.gated, scores: Object.fromEntries(v.scores) };
     },
     get epoch() { return epoch; },
     get payoff() { return { blooms: bloomsFired, active: blooms.length, finale: !!finale, colourful: colourful(), audio: audio.created, palette: PO.NAMES[boards.indexOf(board) % 6] }; },
@@ -679,6 +717,7 @@
     // Where something is at page time t (now by default): a target by index, 'undo', 'next' or 'tune'.
     where(id, t = performance.now()) {
       if (id === 'undo') { const u = undoTool(); if (!u) return null; const p = padAt(t); return { x: p[0], y: p[1], r: u.r, o: u.o }; }
+      if (id === 'home') { const u = homeTool(); if (!u) return null; const p = homeAt(t); return { x: p[0], y: p[1], r: u.r, o: u.o }; }
       if (id === 'next') { if (!geo.next) measureNext(); if (!geo.next) return null; const p = nextAt(t); return { x: p[0], y: p[1], r: geo.next.r, o: geo.next.o }; }
       if (id === 'tune') { if (!tune) return null; const p = tuneAt(t); return { x: p[0], y: p[1], r: 9 }; }
       if (!board.targets[id]) return null; const p = targetAt(id, t); return { x: p[0], y: p[1], r: geo.rt };

@@ -6,15 +6,16 @@
 // saves-261303e.json from 0.5.8 (261303e), saves-d3d9b9e.json from 0.5.9 (d3d9b9e), saves-29b29ad.json from 0.5.10
 // (29b29ad), saves-4a9c688.json from 0.5.13 (4a9c688; Spiral Galaxies at 476d1b9d and Cast at 5fea7b69, each save
 // names its own source), saves-e9331aaa.json from 0.5.14 (e9331aaa), saves-48f0b354.json from 0.5.19 (48f0b354; no
-// save shape changed from 0.5.15 to 0.5.19, so those builds have none). Add one from each shipped build before its
-// games are pinned again.
+// save shape changed from 0.5.15 to 0.5.19, so those builds have none), saves-6c9bbb78.json from 0.5.21 (6c9bbb78; its
+// release commit 1a1a5e3 rebuilds the shipped zip byte for byte; 0.5.20 had the same games and was never signed). Add
+// one from each shipped build before its games are pinned again.
 const {test,after}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const h=require('./parity-fixtures/browser.cjs'),a=require('./parity-fixtures/actions.cjs');
 const KEY='lukesteuber.minimal.collection.v1:saves';
-const FIXTURES=[['0.5.5','saves-2ba8a67.json'],['0.5.7','saves-c965c4f.json'],['0.5.8','saves-261303e.json'],['0.5.9','saves-d3d9b9e.json'],['0.5.10','saves-29b29ad.json'],['0.5.13','saves-4a9c688.json'],['0.5.14','saves-e9331aaa.json'],['0.5.19','saves-48f0b354.json']].map(([build,name])=>{const fixture=fs.readFileSync(path.join(__dirname,'upgrade-fixtures',name),'utf8');return{build,fixture,old:JSON.parse(fixture)};});
+const FIXTURES=[['0.5.5','saves-2ba8a67.json'],['0.5.7','saves-c965c4f.json'],['0.5.8','saves-261303e.json'],['0.5.9','saves-d3d9b9e.json'],['0.5.10','saves-29b29ad.json'],['0.5.13','saves-4a9c688.json'],['0.5.14','saves-e9331aaa.json'],['0.5.19','saves-48f0b354.json'],['0.5.21','saves-6c9bbb78.json']].map(([build,name])=>{const fixture=fs.readFileSync(path.join(__dirname,'upgrade-fixtures',name),'utf8');return{build,fixture,old:JSON.parse(fixture)};});
 const {old}=FIXTURES[0];
 let browser;const getBrowser=async()=>browser||(browser=await h.launch());
 after(async()=>browser?.close());
@@ -385,4 +386,71 @@ test('a refused save the device has no room to set aside is left in place, said 
   await page.waitForFunction(()=>!document.querySelector('iframe'));
   now=await stored(page);assert.deepEqual(now.refused.slant.state,state);assert.notEqual(now.saves.slant.state.at,'no-such-board');
   assert.deepEqual(ctx.parity.errors,[]);
+});
+
+// Upgrade cases from the shipped 0.5.21 build (game-riffs 6c9bbb78), made by driving that build as a player would.
+// Slant, Akari, Bridges, Folding and Spiral Galaxies (`opening2`): the first opening board solved, Next, one move on the
+// second, Home. The games keep nothing of an opening board in their own keys (`native` holds at most Akari's look), so
+// the library save is what brings the player back there. It opens on that board with its move, alone or beside those
+// keys, and since game-riffs PR 292 the Campaign list names the board in hand at its head, as the game names it when it
+// reaches that board by itself.
+const CASES_0521=JSON.parse(fs.readFileSync(path.join(__dirname,'upgrade-fixtures','saves-6c9bbb78-cases.json'),'utf8')).cases;
+const campaignHead=async frame=>{
+  await frame.locator('#settings-btn').click();await frame.waitForFunction(()=>document.querySelector('#settings')?.open);
+  const head=await frame.locator('#campaign option').first().evaluate(o=>({here:'here' in o.dataset,selected:o.selected,text:o.textContent.trim()}));
+  await frame.locator('#settings').evaluate(d=>d.close());
+  return head;
+};
+for(const c of CASES_0521.filter(c=>c.save))test(`${c.game}: a 0.5.21 save on the second opening board opens there, named first in the Campaign list`,async t=>{
+  const game=h.games.find(g=>g.id===c.game);
+  assert.equal(c.save.source.slice(0,8),'6c9bbb78');
+  assert.equal(c.save.state.at,'p2');
+  const library=await opened(t,game,{[KEY]:JSON.stringify({[c.game]:c.save})});
+  h.sameSnapshot(library.state,c.save.state,c.game+' restores the saved state');
+  const both=await opened(t,game,{...c.native,[KEY]:JSON.stringify({[c.game]:c.save})});
+  assert.deepEqual(where(c.game,both.state),where(c.game,library.state),c.game+' with the game\'s own keys on the device too');
+  // This build's game on its own second opening board, reached as a player reaches it.
+  const fresh=await opened(t,game,{});
+  await a.solve(fresh.frame,c.game);await fresh.frame.locator('#next-btn').click();await a.tick(fresh.page,1200);
+  assert.equal((await h.snapshot(fresh.frame)).at,'p2');
+  const head=await campaignHead(library.frame);
+  assert.deepEqual(head,await campaignHead(fresh.frame),'the list reads as the game\'s own on that board');
+  assert.equal(head.here&&head.selected,true,'the board in hand heads the list, chosen');
+  assert.match(head.text,/^Opening 2 of \d+$/);
+  await home(library.page,game);
+});
+
+// Glance, Glyph, Pursuit, Shoo and Nod keep only their own save. Since game-riffs PR 288 they start from the library's
+// Access choice (minimal-access.v1:default, which adapters/bootstrap.js keeps for every game) until the player chooses
+// in the game; a save records which settings were chosen there (`own`), and a 0.5.21 save, which has no record, counts
+// a value that differs from the game's first one as chosen. `chosen`: the 0.5.21 player set Look with to Pointer (and
+// Select by to Look and hold, Hold to the longest pick) and the library says One switch: the player's choices stand.
+// `plain`: the save holds the game's own first values (only Sound changed) and the library says Look and hold: the game
+// opens on Pointer with Look and hold. Either way the rest of the save is read (Sound as saved).
+const ACCESS='lukesteuber.minimal.shared:minimal-access.v1:default';
+const HOLD={glance:'dwell',glyph:'dwell',shoo:'dwell',nod:'hold'};
+for(const c of CASES_0521.filter(c=>!c.save))test(`${c.game}: a 0.5.21 save (${c.case}) meets the library's Access choice`,async t=>{
+  const key=Object.keys(c.native).find(k=>k.endsWith(`:${c.game}.v1`)),old=JSON.parse(c.native[key]).settings;
+  const access=c.case==='chosen'?'switch':'look';
+  const ctx=await h.context(await getBrowser(),{width:390,height:844},{seed:{localStorage:{...c.native,[ACCESS]:JSON.stringify({mode:access})}}});
+  t.after(()=>ctx.close());
+  const page=await ctx.newPage();await page.goto(h.ORIGIN+'/export/index.html#game='+c.game);
+  await page.waitForSelector('#player iframe');const frame=page.frames().find(f=>f.parentFrame()===page.mainFrame());
+  await frame.waitForFunction(()=>document.readyState==='complete'&&!!document.getElementById('minimal-home'));
+  const input=await frame.evaluate(id=>window['__'+id].input,c.game);
+  const shown=await frame.evaluate(hold=>({input:document.querySelector('#input').value,select:document.querySelector('#select')?.value,
+    hold:hold&&document.querySelector('#'+hold).value,sound:document.querySelector('#sound').value}),HOLD[c.game]);
+  const hold=old.dwell??old.hold;
+  if(c.case==='chosen'){
+    assert.equal(old.input,'pointer','the 0.5.21 player chose Pointer');
+    assert.deepEqual(input.own,HOLD[c.game]?{input:true,select:true,hold:true}:{input:true},'the old save counts as chosen');
+    assert.deepEqual(shown,{input:'pointer',select:HOLD[c.game]&&'dwell',hold:HOLD[c.game]&&String(hold),sound:old.sound},'the player\'s choices stand over One switch');
+  }else{
+    assert.equal(old.input,'head','the 0.5.21 save holds the game\'s first Look with');
+    assert.deepEqual(input.own,{},'nothing counts as chosen');
+    assert.deepEqual(shown,{input:'pointer',select:HOLD[c.game]&&'dwell',hold:HOLD[c.game]&&String(hold),sound:'on'},'the library\'s Look and hold, Sound as saved');
+  }
+  assert.equal(input.mode,'pointer');
+  assert.deepEqual(ctx.parity.errors,[]);
+  await frame.locator('#minimal-home').focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>!document.querySelector('iframe'));
 });

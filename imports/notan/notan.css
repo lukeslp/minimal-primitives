@@ -470,3 +470,6 @@ dialog.sheet::backdrop { background:var(--scrim); }
    manipulation on the root stops double-tap zoom page-wide (readouts, gaps
    between controls, sheet backdrops) while pinch zoom still works. */
 html, body { touch-action: manipulation; }
+
+#settings.sheet h3.group { display:block; margin:0 0 8px; color:inherit; font:500 1em/1.4 var(--sans); }
+#settings.sheet h3.access-group { border-top:1px solid var(--line); margin-top:20px; padding-top:20px; }

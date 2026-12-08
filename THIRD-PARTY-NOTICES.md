@@ -49,3 +49,7 @@ photograph, whose source was never confirmed. The importer leaves both out
   in `LICENSE-MEDIAPIPE.txt` there. Not in the F-Droid build.
 - Three.js (`vendor/` in Cast, Tilt · 3D and Cube Maze, unmodified): three.js
   authors, MIT License, retained in each `vendor/LICENSE-THREE.txt`.
+- Constellations star and figure data (`imports/constellations/sky.json`,
+  `boards.js`): derived from d3-celestial, Copyright (c) 2015 Olaf Frohn, BSD
+  3-Clause License; its star data comes from XHIP (Anderson and Francis 2012,
+  VizieR V/137D). The full notice is in `imports/constellations/THIRD_PARTY.md`.

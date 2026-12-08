@@ -2,7 +2,7 @@
   "schema": 1,
   "repository": "lukeslp/luke-portfolio",
   "page": "minimal/index.html",
-  "commit": "298f3e8c0afaff17e3bcf4e5a15f6a6b7ee2c0e3",
+  "commit": "a769acd0e91ba3c282d280a596aa7fec18320ccc",
   "styleSha256": "a0841eb19a722fd0974e9f953db790c808671e41a95981a0b003b06fec92e962",
   "opening": "<div class=\"intro\" id=\"intro\" aria-hidden=\"true\" hidden>\n    <p>minimal primitives</p>\n    <ul><li>get</li><li>put</li><li>push</li><li>turn</li><li>join</li><li>split</li><li>bend</li><li>switch</li></ul>\n  </div>",
   "header": "<header class=\"top\">\n    <h1 class=\"masthead\" id=\"masthead\"><span id=\"masthead-text\">minimal primitives</span></h1>\n    <button type=\"button\" class=\"gear\" id=\"gear\" aria-label=\"Settings\" aria-haspopup=\"dialog\" aria-controls=\"settings\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg></button>\n  </header>",
@@ -210,6 +210,254 @@
     },
     {
       "classes": [
+        "akari"
+      ],
+      "name": "Akari",
+      "label": "Akari",
+      "line": "Light every square; stay out of sight.",
+      "href": "https://lukesteuber.com/games/akari/?look=dark",
+      "art": {
+        "file": "assets/tiles/akari-c6295f3a2f56.png",
+        "sha256": "40f9e6480abe2a08ff23bd492727021f07c9006cdaf849eabd77045f8a98faee"
+      },
+      "artWide": null,
+      "svg": null,
+      "also": [],
+      "game": "akari",
+      "mode": null,
+      "lines": {
+        "file": "assets/tiles/akari-lines.svg",
+        "sha256": "583df57dde35296a656869261634d4705709531a9202b633052e33c16ab1241d"
+      },
+      "set": [
+        "akari.progress.v1",
+        "completed",
+        [
+          "a01",
+          "a03",
+          "a04",
+          "a08",
+          "a07",
+          "a02",
+          "a06",
+          "a10",
+          "a05",
+          "a09",
+          "a30",
+          "a25",
+          "a16",
+          "a29",
+          "a14",
+          "a20",
+          "a22",
+          "a18",
+          "a27",
+          "a12",
+          "a15",
+          "a17",
+          "a19",
+          "a11",
+          "a21",
+          "a24",
+          "a13",
+          "a28",
+          "a26",
+          "a23",
+          "a43",
+          "a32",
+          "a35",
+          "a39",
+          "a42",
+          "a41",
+          "a48",
+          "a44",
+          "a45",
+          "a47",
+          "a36",
+          "a37",
+          "a49",
+          "a31",
+          "a38",
+          "a33",
+          "a50",
+          "a34",
+          "a46",
+          "a40"
+        ]
+      ],
+      "solved": {
+        "dark": {
+          "file": "assets/tiles/akari-solved-fb8348251a57.webp",
+          "sha256": "fb8348251a5733b59ea879f861159d342a7f4bcbe94ac4d864028f44ba0dab10"
+        },
+        "light": {
+          "file": "assets/tiles/akari-solved-fb8348251a57.webp",
+          "sha256": "fb8348251a5733b59ea879f861159d342a7f4bcbe94ac4d864028f44ba0dab10"
+        },
+        "fill": 0.64
+      }
+    },
+    {
+      "classes": [
+        "balance"
+      ],
+      "name": "Balance",
+      "label": "Balance",
+      "line": "Black and white: never three in a row, as many of each.",
+      "href": "https://lukesteuber.com/games/balance/",
+      "art": {
+        "file": "assets/tiles/balance-6958e7c50e8f.png",
+        "sha256": "6275fd8dea309d52c4e1805609ab7ea02950c35a122479bdc911ed9ac5848ef9"
+      },
+      "artWide": null,
+      "svg": null,
+      "also": [],
+      "game": "balance",
+      "mode": null,
+      "lines": {
+        "file": "assets/tiles/balance-lines.svg",
+        "sha256": "835db91641a94785f5173c356c9bff98e9c55189b959a8112e60ccd33cab61b1"
+      },
+      "set": [
+        "balance.progress.v1",
+        "completed",
+        [
+          "b01",
+          "b02",
+          "b03",
+          "b04",
+          "b05",
+          "b06",
+          "b07",
+          "b08",
+          "b09",
+          "b10",
+          "b11",
+          "b12",
+          "b13",
+          "b14",
+          "b15",
+          "b16",
+          "b17",
+          "b18",
+          "b31",
+          "b32",
+          "b33",
+          "b19",
+          "b20",
+          "b21",
+          "b22",
+          "b23",
+          "b24",
+          "b34",
+          "b25",
+          "b26",
+          "b27",
+          "b28",
+          "b35",
+          "b36",
+          "b29",
+          "b37",
+          "b30",
+          "b38",
+          "b39"
+        ]
+      ],
+      "solved": {
+        "dark": {
+          "file": "assets/tiles/balance-solved-fa12051d22bc.webp",
+          "sha256": "fa12051d22bc1f8a2f6c5a67172fe07ac9ca34e75fc5a1c6a9a158ac9e50e3bd"
+        },
+        "light": {
+          "file": "assets/tiles/balance-solved-fa12051d22bc.webp",
+          "sha256": "fa12051d22bc1f8a2f6c5a67172fe07ac9ca34e75fc5a1c6a9a158ac9e50e3bd"
+        },
+        "fill": 0.68
+      }
+    },
+    {
+      "classes": [
+        "towers"
+      ],
+      "name": "Towers",
+      "label": "Towers",
+      "line": "Raise the towers. Each number counts what it can see.",
+      "href": "https://lukesteuber.com/games/towers/",
+      "art": {
+        "file": "assets/tiles/towers-01d20ccee430.png",
+        "sha256": "808a3fbe1e986e4bc8746a181af8fa8e25985731170cd3b51f8024a44460cb64"
+      },
+      "artWide": null,
+      "svg": null,
+      "also": [],
+      "game": "towers",
+      "mode": null,
+      "lines": {
+        "file": "assets/tiles/towers-lines.svg",
+        "sha256": "c58c8a01eb4a9f6b6a00a9ef807905c36f486d5a71bca57811b84887ea1c0aff"
+      },
+      "set": [
+        "towers.progress.v1",
+        "completed",
+        [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "t13",
+          "t14",
+          "t15",
+          "t16",
+          "t17",
+          "t18",
+          "t19",
+          "t20",
+          "t21",
+          "t22",
+          "t23",
+          "t24",
+          "t25",
+          "t26",
+          "t27",
+          "t28",
+          "t29",
+          "t30",
+          "t31",
+          "t32",
+          "t33",
+          "t34",
+          "t35",
+          "t36",
+          "t37",
+          "t38",
+          "t39",
+          "t40",
+          "t41",
+          "t42"
+        ]
+      ],
+      "solved": {
+        "dark": {
+          "file": "assets/tiles/towers-solved-409fbee1e37e.webp",
+          "sha256": "409fbee1e37e38d262c5294e5b5c245cd8cdc7970b1b01226f8133a11b5157a5"
+        },
+        "light": {
+          "file": "assets/tiles/towers-solved-409fbee1e37e.webp",
+          "sha256": "409fbee1e37e38d262c5294e5b5c245cd8cdc7970b1b01226f8133a11b5157a5"
+        },
+        "fill": 0.68
+      }
+    },
+    {
+      "classes": [
         "hexsweeper"
       ],
       "name": "Hexsweeper",
@@ -263,6 +511,61 @@
           "sha256": "8e30f811a3836a9db1e71cb97400e7de23e807b74a1ce0018d8fa6002d6b9851"
         },
         "fill": 0.7
+      }
+    },
+    {
+      "classes": [
+        "weave"
+      ],
+      "name": "Weaves",
+      "label": "Weaves",
+      "line": "Pass each thread over or under. None may float past two crossings.",
+      "href": "https://lukesteuber.com/games/weave-minimal/",
+      "art": {
+        "file": "assets/tiles/weave-4cfacf5e45d4.png",
+        "sha256": "4cfacf5e45d46b84adbb406269c799df066c5d1e43824a85c8c6e706b519a4c5"
+      },
+      "artWide": null,
+      "svg": null,
+      "also": [],
+      "game": "weaves",
+      "mode": null,
+      "lines": {
+        "file": "assets/tiles/weave-lines.svg",
+        "sha256": "357aae39265ce1650f42badbfbdd87463a2eb89c23870216b3d3b76a800b50fd"
+      },
+      "set": [
+        "weave-minimal.v1",
+        "finished",
+        [
+          "w01",
+          "w02",
+          "w03",
+          "c01",
+          "c02",
+          "w04",
+          "c03",
+          "c04",
+          "c05",
+          "c06",
+          "w05",
+          "c07",
+          "c08",
+          "c09",
+          "c10",
+          "w07"
+        ]
+      ],
+      "solved": {
+        "dark": {
+          "file": "assets/tiles/weave-solved-bdcc2322786b.webp",
+          "sha256": "bdcc2322786b129d8e6de713f6061bbfa8039491714d53ba73b4e79d08bc08c3"
+        },
+        "light": {
+          "file": "assets/tiles/weave-solved-light-14ccb555912a.webp",
+          "sha256": "14ccb555912a41ff334ed5f692547213a51666689b1a7a8bd4ed3c5e341ad124"
+        },
+        "fill": 0.68
       }
     },
     {
@@ -364,231 +667,6 @@
     },
     {
       "classes": [
-        "akari"
-      ],
-      "name": "Akari",
-      "label": "Akari",
-      "line": "Light every square; stay out of sight.",
-      "href": "https://lukesteuber.com/games/akari/?look=dark",
-      "art": {
-        "file": "assets/tiles/akari-c6295f3a2f56.png",
-        "sha256": "40f9e6480abe2a08ff23bd492727021f07c9006cdaf849eabd77045f8a98faee"
-      },
-      "artWide": null,
-      "svg": null,
-      "also": [],
-      "game": "akari",
-      "mode": null,
-      "lines": {
-        "file": "assets/tiles/akari-lines.svg",
-        "sha256": "583df57dde35296a656869261634d4705709531a9202b633052e33c16ab1241d"
-      },
-      "set": [
-        "akari.progress.v1",
-        "completed",
-        [
-          "a01",
-          "a03",
-          "a04",
-          "a08",
-          "a07",
-          "a02",
-          "a06",
-          "a10",
-          "a05",
-          "a09",
-          "a30",
-          "a25",
-          "a16",
-          "a29",
-          "a14",
-          "a20",
-          "a22",
-          "a18",
-          "a27",
-          "a12",
-          "a15",
-          "a17",
-          "a19",
-          "a11",
-          "a21",
-          "a24",
-          "a13",
-          "a28",
-          "a26",
-          "a23",
-          "a43",
-          "a32",
-          "a35",
-          "a39",
-          "a42",
-          "a41",
-          "a48",
-          "a44",
-          "a45",
-          "a47",
-          "a36",
-          "a37",
-          "a49",
-          "a31",
-          "a38",
-          "a33",
-          "a50",
-          "a34",
-          "a46",
-          "a40"
-        ]
-      ],
-      "solved": {
-        "dark": {
-          "file": "assets/tiles/akari-solved-fb8348251a57.webp",
-          "sha256": "fb8348251a5733b59ea879f861159d342a7f4bcbe94ac4d864028f44ba0dab10"
-        },
-        "light": {
-          "file": "assets/tiles/akari-solved-fb8348251a57.webp",
-          "sha256": "fb8348251a5733b59ea879f861159d342a7f4bcbe94ac4d864028f44ba0dab10"
-        },
-        "fill": 0.64
-      }
-    },
-    {
-      "classes": [
-        "towers"
-      ],
-      "name": "Towers",
-      "label": "Towers",
-      "line": "Raise the towers. Each number counts what it can see.",
-      "href": "https://lukesteuber.com/games/towers/",
-      "art": {
-        "file": "assets/tiles/towers-01d20ccee430.png",
-        "sha256": "808a3fbe1e986e4bc8746a181af8fa8e25985731170cd3b51f8024a44460cb64"
-      },
-      "artWide": null,
-      "svg": null,
-      "also": [],
-      "game": "towers",
-      "mode": null,
-      "lines": {
-        "file": "assets/tiles/towers-lines.svg",
-        "sha256": "c58c8a01eb4a9f6b6a00a9ef807905c36f486d5a71bca57811b84887ea1c0aff"
-      },
-      "set": [
-        "towers.progress.v1",
-        "completed",
-        [
-          "t01",
-          "t02",
-          "t03",
-          "t04",
-          "t05",
-          "t06",
-          "t07",
-          "t08",
-          "t09",
-          "t10",
-          "t11",
-          "t12",
-          "t13",
-          "t14",
-          "t15",
-          "t16",
-          "t17",
-          "t18",
-          "t19",
-          "t20",
-          "t21",
-          "t22",
-          "t23",
-          "t24",
-          "t25",
-          "t26",
-          "t27",
-          "t28",
-          "t29",
-          "t30",
-          "t31",
-          "t32",
-          "t33",
-          "t34",
-          "t35",
-          "t36",
-          "t37",
-          "t38",
-          "t39",
-          "t40",
-          "t41",
-          "t42"
-        ]
-      ],
-      "solved": {
-        "dark": {
-          "file": "assets/tiles/towers-solved-409fbee1e37e.webp",
-          "sha256": "409fbee1e37e38d262c5294e5b5c245cd8cdc7970b1b01226f8133a11b5157a5"
-        },
-        "light": {
-          "file": "assets/tiles/towers-solved-409fbee1e37e.webp",
-          "sha256": "409fbee1e37e38d262c5294e5b5c245cd8cdc7970b1b01226f8133a11b5157a5"
-        },
-        "fill": 0.68
-      }
-    },
-    {
-      "classes": [
-        "weave"
-      ],
-      "name": "Weaves",
-      "label": "Weaves",
-      "line": "Pass each thread over or under. None may float past two crossings.",
-      "href": "https://lukesteuber.com/games/weave-minimal/",
-      "art": {
-        "file": "assets/tiles/weave-4cfacf5e45d4.png",
-        "sha256": "4cfacf5e45d46b84adbb406269c799df066c5d1e43824a85c8c6e706b519a4c5"
-      },
-      "artWide": null,
-      "svg": null,
-      "also": [],
-      "game": "weaves",
-      "mode": null,
-      "lines": {
-        "file": "assets/tiles/weave-lines.svg",
-        "sha256": "357aae39265ce1650f42badbfbdd87463a2eb89c23870216b3d3b76a800b50fd"
-      },
-      "set": [
-        "weave-minimal.v1",
-        "finished",
-        [
-          "w01",
-          "w02",
-          "w03",
-          "c01",
-          "c02",
-          "w04",
-          "c03",
-          "c04",
-          "c05",
-          "c06",
-          "w05",
-          "c07",
-          "c08",
-          "c09",
-          "c10",
-          "w07"
-        ]
-      ],
-      "solved": {
-        "dark": {
-          "file": "assets/tiles/weave-solved-bdcc2322786b.webp",
-          "sha256": "bdcc2322786b129d8e6de713f6061bbfa8039491714d53ba73b4e79d08bc08c3"
-        },
-        "light": {
-          "file": "assets/tiles/weave-solved-light-14ccb555912a.webp",
-          "sha256": "14ccb555912a41ff334ed5f692547213a51666689b1a7a8bd4ed3c5e341ad124"
-        },
-        "fill": 0.68
-      }
-    },
-    {
-      "classes": [
         "fold"
       ],
       "name": "Folding",
@@ -647,68 +725,6 @@
         "light": {
           "file": "assets/tiles/fold-solved-light-5fe260442670.webp",
           "sha256": "5fe2604426700d84ec704a34c53e06b23d8a286a74e1fb0d8487abf1da53f848"
-        },
-        "fill": 0.68
-      }
-    },
-    {
-      "classes": [
-        "galaxies",
-        "source-dark"
-      ],
-      "name": "Spiral Galaxies",
-      "label": "Spiral Galaxies",
-      "line": "Build a shape around each center that survives a half turn.",
-      "href": "https://lukesteuber.com/games/galaxies/",
-      "art": {
-        "file": "assets/tiles/galaxies-7a00dabb4fd4.png",
-        "sha256": "13a7e6b60fa89355c106c0e776b263ddaa8525b8a5a209daf47b8b07eb537409"
-      },
-      "artWide": null,
-      "svg": null,
-      "also": [],
-      "game": "galaxies",
-      "mode": null,
-      "lines": null,
-      "set": [
-        "galaxies.progress.v3",
-        "completed",
-        [
-          "g01",
-          "g03",
-          "g02",
-          "g04",
-          "g05",
-          "g06",
-          "g07",
-          "g09",
-          "g10",
-          "g13",
-          "g12",
-          "g15",
-          "g18",
-          "g19",
-          "g21",
-          "g26",
-          "g23",
-          "g30",
-          "g28",
-          "g29",
-          "g33",
-          "g31",
-          "g35",
-          "g40",
-          "g45"
-        ]
-      ],
-      "solved": {
-        "dark": {
-          "file": "assets/tiles/galaxies-solved-e8a264fc7420.webp",
-          "sha256": "e8a264fc7420a179da07e6efd5f0ae8986f65c769cdd447948b3b87f4650a06d"
-        },
-        "light": {
-          "file": "assets/tiles/galaxies-solved-e8a264fc7420.webp",
-          "sha256": "e8a264fc7420a179da07e6efd5f0ae8986f65c769cdd447948b3b87f4650a06d"
         },
         "fill": 0.68
       }
@@ -777,6 +793,68 @@
         "light": {
           "file": "assets/tiles/cast-3d-solved-light-870d7e5c3759.webp",
           "sha256": "870d7e5c3759b3096ff67ce534f90111fc7a99751294cd5156467fc256eb218b"
+        },
+        "fill": 0.68
+      }
+    },
+    {
+      "classes": [
+        "galaxies",
+        "source-dark"
+      ],
+      "name": "Spiral Galaxies",
+      "label": "Spiral Galaxies",
+      "line": "Build a shape around each center that survives a half turn.",
+      "href": "https://lukesteuber.com/games/galaxies/",
+      "art": {
+        "file": "assets/tiles/galaxies-7a00dabb4fd4.png",
+        "sha256": "13a7e6b60fa89355c106c0e776b263ddaa8525b8a5a209daf47b8b07eb537409"
+      },
+      "artWide": null,
+      "svg": null,
+      "also": [],
+      "game": "galaxies",
+      "mode": null,
+      "lines": null,
+      "set": [
+        "galaxies.progress.v3",
+        "completed",
+        [
+          "g01",
+          "g03",
+          "g02",
+          "g04",
+          "g05",
+          "g06",
+          "g07",
+          "g09",
+          "g10",
+          "g13",
+          "g12",
+          "g15",
+          "g18",
+          "g19",
+          "g21",
+          "g26",
+          "g23",
+          "g30",
+          "g28",
+          "g29",
+          "g33",
+          "g31",
+          "g35",
+          "g40",
+          "g45"
+        ]
+      ],
+      "solved": {
+        "dark": {
+          "file": "assets/tiles/galaxies-solved-e8a264fc7420.webp",
+          "sha256": "e8a264fc7420a179da07e6efd5f0ae8986f65c769cdd447948b3b87f4650a06d"
+        },
+        "light": {
+          "file": "assets/tiles/galaxies-solved-e8a264fc7420.webp",
+          "sha256": "e8a264fc7420a179da07e6efd5f0ae8986f65c769cdd447948b3b87f4650a06d"
         },
         "fill": 0.68
       }
@@ -869,76 +947,6 @@
           "d533f790",
           "666f37b5",
           "3addad31"
-        ]
-      ],
-      "solved": null
-    },
-    {
-      "classes": [
-        "tilt",
-        "source-dark"
-      ],
-      "name": "Tilt",
-      "label": "Tilt",
-      "line": "Tilt the tray. The marble slides until something stops it.",
-      "href": "https://lukesteuber.com/games/tilt/",
-      "art": {
-        "file": "assets/tiles/tilt-5c826094a198.png",
-        "sha256": "7bacbaa87b21254ca2dc80ebbaa1bf8bd0e66ebc39f1447c7801f15ea461ea21"
-      },
-      "artWide": null,
-      "svg": null,
-      "also": [
-        {
-          "label": "3D",
-          "aria": "Tilt in 3D, the trays as glass",
-          "href": "https://lukesteuber.com/games/tilt-3d/",
-          "game": "tilt-3d",
-          "mode": null
-        },
-        {
-          "label": "Cube Maze",
-          "aria": "Cube Maze, a marble in a turning glass cube",
-          "href": "https://lukesteuber.com/games/cube-maze/",
-          "game": "cube-maze",
-          "mode": null
-        }
-      ],
-      "game": "tilt",
-      "mode": null,
-      "lines": {
-        "file": "assets/tiles/tilt-lines.svg",
-        "sha256": "15e6aa5146f00ea02ddf004bcf869b232340db9dd835777f3c2e6c73f8508c50"
-      },
-      "set": [
-        "tilt-levels-grok.v1",
-        "done",
-        [
-          "l01",
-          "l02",
-          "l03",
-          "l04",
-          "l05",
-          "l06",
-          "l07",
-          "l08",
-          "l09",
-          "l10",
-          "l11",
-          "l12",
-          "l23",
-          "l15",
-          "l25",
-          "l37",
-          "l18",
-          "l33",
-          "l45",
-          "l38",
-          "l42",
-          "l40",
-          "l50",
-          "l39",
-          "l41"
         ]
       ],
       "solved": null
@@ -1149,86 +1157,78 @@
       }
     },
     {
+      "name": "Simple Machines",
+      "notBundled": "Simple Machines is not in the package yet"
+    },
+    {
       "classes": [
-        "balance"
+        "tilt",
+        "source-dark"
       ],
-      "name": "Balance",
-      "label": "Balance",
-      "line": "Black and white: never three in a row, as many of each.",
-      "href": "https://lukesteuber.com/games/balance/",
+      "name": "Tilt",
+      "label": "Tilt",
+      "line": "Tilt the tray. The marble slides until something stops it.",
+      "href": "https://lukesteuber.com/games/tilt/",
       "art": {
-        "file": "assets/tiles/balance-6958e7c50e8f.png",
-        "sha256": "6275fd8dea309d52c4e1805609ab7ea02950c35a122479bdc911ed9ac5848ef9"
+        "file": "assets/tiles/tilt-5c826094a198.png",
+        "sha256": "7bacbaa87b21254ca2dc80ebbaa1bf8bd0e66ebc39f1447c7801f15ea461ea21"
       },
       "artWide": null,
       "svg": null,
-      "also": [],
-      "game": "balance",
+      "also": [
+        {
+          "label": "3D",
+          "aria": "Tilt in 3D, the trays as glass",
+          "href": "https://lukesteuber.com/games/tilt-3d/",
+          "game": "tilt-3d",
+          "mode": null
+        },
+        {
+          "label": "Cube Maze",
+          "aria": "Cube Maze, a marble in a turning glass cube",
+          "href": "https://lukesteuber.com/games/cube-maze/",
+          "game": "cube-maze",
+          "mode": null
+        }
+      ],
+      "game": "tilt",
       "mode": null,
       "lines": {
-        "file": "assets/tiles/balance-lines.svg",
-        "sha256": "835db91641a94785f5173c356c9bff98e9c55189b959a8112e60ccd33cab61b1"
+        "file": "assets/tiles/tilt-lines.svg",
+        "sha256": "15e6aa5146f00ea02ddf004bcf869b232340db9dd835777f3c2e6c73f8508c50"
       },
       "set": [
-        "balance.progress.v1",
-        "completed",
+        "tilt-levels-grok.v1",
+        "done",
         [
-          "b01",
-          "b02",
-          "b03",
-          "b04",
-          "b05",
-          "b06",
-          "b07",
-          "b08",
-          "b09",
-          "b10",
-          "b11",
-          "b12",
-          "b13",
-          "b14",
-          "b15",
-          "b16",
-          "b17",
-          "b18",
-          "b31",
-          "b32",
-          "b33",
-          "b19",
-          "b20",
-          "b21",
-          "b22",
-          "b23",
-          "b24",
-          "b34",
-          "b25",
-          "b26",
-          "b27",
-          "b28",
-          "b35",
-          "b36",
-          "b29",
-          "b37",
-          "b30",
-          "b38",
-          "b39"
+          "l01",
+          "l02",
+          "l03",
+          "l04",
+          "l05",
+          "l06",
+          "l07",
+          "l08",
+          "l09",
+          "l10",
+          "l11",
+          "l12",
+          "l23",
+          "l15",
+          "l25",
+          "l37",
+          "l18",
+          "l33",
+          "l45",
+          "l38",
+          "l42",
+          "l40",
+          "l50",
+          "l39",
+          "l41"
         ]
       ],
-      "solved": {
-        "dark": {
-          "file": "assets/tiles/balance-solved-fa12051d22bc.webp",
-          "sha256": "fa12051d22bc1f8a2f6c5a67172fe07ac9ca34e75fc5a1c6a9a158ac9e50e3bd"
-        },
-        "light": {
-          "file": "assets/tiles/balance-solved-fa12051d22bc.webp",
-          "sha256": "fa12051d22bc1f8a2f6c5a67172fe07ac9ca34e75fc5a1c6a9a158ac9e50e3bd"
-        },
-        "fill": 0.68
-      }
-    },
-    {
-      "name": "Simple Machines",
-      "notBundled": "Simple Machines is not in the package yet"
+      "solved": null
     },
     {
       "classes": [

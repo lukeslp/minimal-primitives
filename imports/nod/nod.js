@@ -5,10 +5,10 @@
    Glance. */
 (function () {
   'use strict';
-  const E = TiltStack, Boards = TiltStackBoards, G = NodGaze, T = NodTrack, P = NodPayoff;
+  const E = TiltStack, Boards = TiltStackBoards, G = NodGaze, LOOK = MinimalLook, T = NodTrack, P = NodPayoff;
   const $ = s => document.querySelector(s), NS = 'http://www.w3.org/2000/svg', KEY = 'nod.v1';
   const CELL = 64, GAP = 44, PAD = 26, RAIL = '(max-height:520px) and (min-width:560px)';
-  const NAMES = { U: 'Up', D: 'Down', L: 'Left', R: 'Right' }, ANGLE = { R: 0, D: 90, L: 180, U: -90, UL: -135, UR: -45 };
+  const NAMES = { U: 'Up', D: 'Down', L: 'Left', R: 'Right' }, ANGLE = { R: 0, D: 90, L: 180, U: -90, UL: -135, UR: -45, DL: 135 };
   const INPUTS = ['head', 'eyes', 'pointer'], SELECTS = ['dwell', 'tap'], HOLDS = [300, 500, 800, 1200];
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)'), darkQuery = matchMedia('(prefers-color-scheme: dark)');
   const clamp = G.clamp, boardNode = $('#board'), layer = $('#gaze-layer');
@@ -19,7 +19,7 @@
   let current = Boards[0], parsed = E.prepare(current), place = { ...parsed.start }, hits = 0, history = [], finished = new Set();
   const DEFAULTS = { theme: 'system', motion: 'system', input: 'head', select: 'tap', hold: 500, rewards: 'colour', sound: 'off' };
   let prefs = { ...DEFAULTS };
-  let calibration = { head: null, eyes: null }, lastCamera = 'head', protectSave = false;
+  let calibration = { head: null, eyes: null }, lastCamera = 'head', protectSave = false, ownSaved = null;
   const validPlace = (pz, p) => !!p && [p.level, p.row, p.col].every(Number.isInteger) && p.level >= 0 && p.level < pz.levels && p.row >= 0 && p.col >= 0 && p.row < pz.size && p.col < pz.size && pz.grid[p.level][p.row][p.col] !== '#' && (pz.grid[p.level][p.row][p.col] !== 'o' || p.level === pz.levels - 1);
   const validHits = n => Number.isSafeInteger(n) && n >= 0 && n <= 1000000;
   const validSettings = s => !!s && typeof s === 'object' && ['system', 'light', 'dark'].includes(s.theme) && ['system', 'reduce'].includes(s.motion) && INPUTS.includes(s.input) && SELECTS.includes(s.select) && HOLDS.includes(s.hold) && (s.rewards === undefined || ['colour', 'calm'].includes(s.rewards)) && (s.sound === undefined || ['off', 'on'].includes(s.sound));
@@ -37,9 +37,29 @@
       for (const k of ['head', 'eyes']) if (!(s.calibration[k] === null || (G.validCalibration(s.calibration[k]) && s.calibration[k].kind === k))) s.calibration[k] = null;
       current = b; parsed = pz; place = { level: s.place.level, row: s.place.row, col: s.place.col }; hits = s.hits;
       history = s.history.map(h => ({ level: h.level, row: h.row, col: h.col, hits: h.hits }));
-      finished = new Set(s.finished); prefs = { ...DEFAULTS, ...s.settings }; calibration = { head: s.calibration.head, eyes: s.calibration.eyes }; lastCamera = s.lastCamera;
+      finished = new Set(s.finished); prefs = { ...DEFAULTS, ...s.settings }; calibration = { head: s.calibration.head, eyes: s.calibration.eyes }; lastCamera = s.lastCamera; ownSaved = { own: s.own };
     }
   } catch (_) { protectSave = true; }
+  // ---- The shared look settings (look.js). Look with, Select by and Hold
+  // come from the choice made outside the game (the Accessibility dialog's
+  // default, or the accessible app's player) until the player chooses in
+  // this game's Settings; `own` records which they chose here, and is saved.
+  // The hold in force is `holdMs()`: it can be a value this game has no quick
+  // pick for (1.4 s, or an exact 2.5 s), so it is never written to the save.
+  let shared = LOOK.read(), holdHere = false;
+  const own = LOOK.owned(ownSaved && ownSaved.own, ownSaved && { input: prefs.input, select: prefs.select, hold: prefs.hold }, { input: DEFAULTS.input, select: DEFAULTS.select, hold: DEFAULTS.hold });
+  { const c = LOOK.choose(shared, prefs, own); prefs.input = c.input; prefs.select = c.select; }
+  const holdMs = () => LOOK.hold(shared, prefs.hold, own, holdHere);
+  // Inside the accessible app Home is reached the way the game is played: a
+  // tilt toward the lower left corner for the head; for the eyes and a
+  // resting pointer, the toolbar's own Home, grown to a size made for looking.
+  const inApp = LOOK.inApp(), goHome = () => LOOK.goHome(phase === 'camera' ? 'look' : 'pointer');
+  const homeBtn = LOOK.homeButton($('#hint-btn'));
+  function homePad() {
+    if (!homeBtn || homeBtn.hidden) return null;
+    const b = homeBtn.getBoundingClientRect(); if (!b.width) return null;
+    return { id: 'pad:home', name: 'home', kind: 'pad', cx: b.left + b.width / 2, cy: b.top + b.height / 2, r: Math.min(b.width, b.height) / 2 };
+  }
   // ---- The end, the same in all eight accessible games. Next goes to the
   // following board and, past the last, to the first unfinished one. Once
   // every board is finished the readout says so, and on the last board Next
@@ -60,7 +80,7 @@
   let solved = solvedAt(place), par = parOf(current), hint = null, busy = false, token = 0;
   function save() {
     if (protectSave) return;
-    try { localStorage.setItem(KEY, JSON.stringify({ version: 1, board: current.id, place, hits, history, finished: [...finished], settings: prefs, calibration, lastCamera })); } catch (_) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ version: 1, board: current.id, place, hits, history, finished: [...finished], settings: prefs, own, calibration, lastCamera })); } catch (_) {}
   }
   const reduced = () => prefs.motion === 'reduce' || motionQuery.matches;
   const dark = () => prefs.theme === 'dark' || (prefs.theme === 'system' && darkQuery.matches);
@@ -112,7 +132,7 @@
   function placePads() {
     const { cx, cy } = centre(), rv = geo.rv;
     const d = rv + 22, r = 11;
-    geo.corners = [['UL', 'undo'], ['UR', 'hint']].map(([dir, name]) => ({ id: 'corner:' + name, name, dir, cx: cx + d * Math.cos(ANGLE[dir] * Math.PI / 180), cy: cy + d * Math.sin(ANGLE[dir] * Math.PI / 180), r }));
+    geo.corners = [['UL', 'undo'], ['UR', 'hint'], ...(inApp ? [['DL', 'home']] : [])].map(([dir, name]) => ({ id: 'corner:' + name, name, dir, cx: cx + d * Math.cos(ANGLE[dir] * Math.PI / 180), cy: cy + d * Math.sin(ANGLE[dir] * Math.PI / 180), r }));
     const pr = clamp(Math.round(geo.rest.room * .28), 24, 34), off = 32 + 18 + pr;
     geo.pads = [['undo', -1], ['hint', 1]].map(([name, side]) => geo.rail ? { id: 'pad:' + name, name, kind: 'pad', cx, cy: cy + side * off, r: pr } : { id: 'pad:' + name, name, kind: 'pad', cx: cx + side * off, cy, r: pr });
   }
@@ -205,7 +225,8 @@
     const on = ['starting', 'calibrating', 'camera'].includes(phase);
     $('#camera-btn').setAttribute('aria-pressed', String(on)); $('#camera-btn').setAttribute('aria-label', on ? 'Stop the camera' : 'Start the camera');
     $('#select').disabled = prefs.input !== 'pointer'; $('#calibrate').disabled = prefs.input === 'pointer';
-    $('#input').value = prefs.input; $('#select').value = prefs.input === 'pointer' ? prefs.select : 'dwell'; $('#hold').value = String(prefs.hold);
+    $('#input').value = prefs.input; $('#select').value = prefs.input === 'pointer' ? prefs.select : 'dwell'; LOOK.showHold($('#hold'), holdMs());
+    LOOK.lock([[$('#input')], [$('#select'), prefs.input !== 'pointer'], [$('#hold')]], shared.locked);
     document.documentElement.dataset.busy = busy ? '1' : '0';
     boardNode.dataset.solved = String(solved);
     markActive(); showHint(); catalog(); placeGlyph(); wake();
@@ -360,7 +381,7 @@
   // (prompt), the camera starting, calibrating, playing by camera, or by pointer.
   let phase = 'pointer', calib = null, face = false, gaze = null, freshHold = false, resumeOnShow = false, virtual = false;
   const pointer = { x: 0, y: 0, present: false };
-  const gesture = G.gesture({ hold: prefs.hold });
+  const gesture = G.gesture({ hold: holdMs(), home: inApp });
   const filters = () => prefs.input === 'eyes' ? [G.oneEuro({ minCutoff: .45, beta: .35 }), G.oneEuro({ minCutoff: .45, beta: .35 })] : [G.oneEuro({ minCutoff: .8, beta: .6 }), G.oneEuro({ minCutoff: .8, beta: .6 })];
   let [fx, fy] = filters();
   const headOn = () => phase === 'camera' && prefs.input === 'head';
@@ -380,7 +401,7 @@
   }
   function glyphTarget() { const n = $('#camera-start'); if (n.hidden) return null; const b = n.getBoundingClientRect(); return b.width ? { id: 'camera', kind: 'camera', cx: b.left + b.width / 2, cy: b.top + b.height / 2, r: b.width / 2 } : null; }
   function nextTarget() { const n = $('#next-btn'); if (n.hidden || !n.isConnected) return null; const b = n.getBoundingClientRect(); return b.width ? { id: 'next', kind: 'next', cx: b.left + b.width / 2, cy: b.top + b.height / 2, r: b.width / 2 } : null; }
-  const padLive = p => p.name === 'undo' ? history.length > 0 : !solved;
+  const padLive = p => p.name === 'home' ? true : p.name === 'undo' ? history.length > 0 : !solved;
   // What a look or a resting pointer at (x, y) would choose: nothing in the
   // outer band or behind a sheet; on the marble's own tray, the side of the
   // marble it rests on; nothing elsewhere on the trays or in the rest area.
@@ -402,6 +423,7 @@
     if (phase === 'prompt') { const g = glyphTarget(); return g && within(g, x, y, 0) ? g : null; }
     if (!lookOn()) return null;
     for (const p of geo.pads) if (within(p, x, y, 0) && padLive(p)) return p;
+    const home = homePad(); if (home && within(home, x, y, 0)) return home;
     const n = nextTarget(); if (n && within(n, x, y, 0)) return n;
     if (solved) return null;
     return dirAt(x, y, 35);
@@ -411,11 +433,12 @@
     if (t.kind === 'camera') { const g = glyphTarget(); return !!g && within(g, x, y, geo.dead); }
     if (!lookOn()) return false;
     if (t.kind === 'next') { const n = nextTarget(); return !!n && within(n, x, y, geo.dead); }
+    if (t.name === 'home') { const home = homePad(); return !!home && within(home, x, y, geo.dead); }
     if (t.kind === 'pad') return padLive(t) && within(t, x, y, geo.dead);
     if (t.kind === 'dir') { if (solved) return false; const d = dirAt(x, y, 45); return !!d && d.dir === t.dir; }
     return false;
   }
-  const dwell = G.dwell({ time: prefs.hold, targets: targetAt, holds });
+  const dwell = G.dwell({ time: holdMs(), targets: targetAt, holds });
   function feedLook(t, x, y) {
     if (freshHold && x !== null) { dwell.hold(targetAt(x, y)); freshHold = false; }
     gaze = x === null ? null : { x, y };
@@ -426,6 +449,7 @@
     if (t.kind === 'dir') { lookBlock = gaze || (pointer.present ? { x: pointer.x, y: pointer.y } : null); tilt(t.dir); }
     else if (t.id === 'pad:undo') undo();
     else if (t.id === 'pad:hint') armHint();
+    else if (t.id === 'pad:home') goHome();
     else if (t.id === 'next') next();
     else if (t.id === 'camera') startCamera(prefs.input === 'pointer' ? lastCamera : prefs.input);
   }
@@ -435,7 +459,8 @@
   function feedHead(t, p) {
     for (const e of gesture.sample(t, p)) {
       if (sheet()) continue;
-      if (e.dir === 'UL') { if (history.length) undo(); }
+      if (e.dir === 'DL') goHome();
+      else if (e.dir === 'UL') { if (history.length) undo(); }
       else if (e.dir === 'UR') { if (!solved) armHint(); }
       else if (solved) next();
       else tilt(e.dir);
@@ -452,6 +477,7 @@
   function afterBoardChange() { settleLook(); placePads(); layerDirty = true; wake(); }
   function setPhase(next) {
     phase = next; document.body.dataset.phase = next;
+    if (homeBtn && homeBtn.hidden === lookOn()) { homeBtn.hidden = !lookOn(); document.body.dataset.home = lookOn() ? 'look' : 'plain'; document.body.style.setProperty('--home', clamp(Math.round(Math.min(innerWidth, innerHeight) / 6), 64, 160) + 'px'); fit(); }
     $('#camera-start').hidden = !(next === 'prompt' || next === 'starting'); placeGlyph();
     gaze = null; settleLook();
     if (next !== 'camera' && next !== 'calibrating') setFace(false);
@@ -573,7 +599,7 @@
   el('circle', { class: 'spot-halo', r: 15 }, spotLayer); el('circle', { class: 'spot', r: 9 }, spotLayer);
   el('circle', { class: 'dwell-track', r: 26 }, spotLayer); const spotArc = el('circle', { class: 'dwell-arc', r: 26 }, spotLayer);
   const rings = new Map();
-  const icons = { restart: 'M5 7a8 8 0 1 1-1 9M5 3v5h5', undo: 'M9 5 4 10l5 5M4 10h9a6 6 0 0 1 0 12', hint: 'M9 18h6M10 22h4M8 14a7 7 0 1 1 8 0l-1 4H9Z', next: 'M5 12h14m-6-6 6 6-6 6', settings: 'M4 7h16M4 17h16M8 4v6M16 14v6', help: 'M9 8a3 3 0 1 1 4 3l-1 2M12 17v.2', camera: 'M3 8h4l2-3h6l2 3h4v11H3ZM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z' };
+  const icons = { home: LOOK.HOME_ICON, restart: 'M5 7a8 8 0 1 1-1 9M5 3v5h5', undo: 'M9 5 4 10l5 5M4 10h9a6 6 0 0 1 0 12', hint: 'M9 18h6M10 22h4M8 14a7 7 0 1 1 8 0l-1 4H9Z', next: 'M5 12h14m-6-6 6 6-6 6', settings: 'M4 7h16M4 17h16M8 4v6M16 14v6', help: 'M9 8a3 3 0 1 1 4 3l-1 2M12 17v.2', camera: 'M3 8h4l2-3h6l2 3h4v11H3ZM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z' };
   function wake() { if (!rafId) rafId = requestAnimationFrame(loop); }
   function loop(now) {
     rafId = 0;
@@ -607,7 +633,7 @@
     }
     const shown = gesture.shown;
     for (const g of cornerLayer.children) {
-      const c = geo.corners.find(x => x.name === g.dataset.corner), live = c.name === 'undo' ? history.length > 0 : !solved, v = shown.dir === c.dir ? shown.value : 0;
+      const c = geo.corners.find(x => x.name === g.dataset.corner), live = c.name === 'home' ? true : c.name === 'undo' ? history.length > 0 : !solved, v = shown.dir === c.dir ? shown.value : 0;
       set(g, { 'data-off': String(!live) });
       set(g.lastChild, { d: arc(c.cx, c.cy, c.r + 4, -90, -90 + 360 * Math.min(v, .999)) });
     }
@@ -661,9 +687,9 @@
         const m = marbleScreen(), a = ANGLE[id.slice(4)], r = geo.cell * .42;
         set(ring.track, { d: arc(m.x, m.y, r, a - 45, a + 45) }); set(ring.arc, { d: arc(m.x, m.y, r, a - 45 * p, a + 45 * p) });
       } else {
-        const t = id.startsWith('pad:') ? geo.pads.find(x => x.id === id) : id === 'next' ? nextTarget() : glyphTarget();
+        const t = id === 'pad:home' ? homePad() : id.startsWith('pad:') ? geo.pads.find(x => x.id === id) : id === 'next' ? nextTarget() : glyphTarget();
         if (!t) continue;
-        const r = t.r + (id.startsWith('pad:') ? 6 : 9);
+        const r = id === 'pad:home' ? t.r - 4 : t.r + (id.startsWith('pad:') ? 6 : 9);
         set(ring.track, { d: arc(t.cx, t.cy, r, -90, 269.9) }); set(ring.arc, { d: arc(t.cx, t.cy, r, -90, -90 + 359.9 * p) });
       }
       live.add(id);
@@ -765,22 +791,28 @@
   $('#camera-btn').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons.camera}"/><circle class="lens-dot" cx="12" cy="13" r="1.6"/></svg>`;
   $('#camera-start').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons.camera}"/></svg>`;
   $('#undo-btn').onclick = () => undo(); $('#restart-btn').onclick = () => restart(); $('#hint-btn').onclick = () => armHint(); $('#next-btn').onclick = () => next();
+  if (homeBtn) homeBtn.onclick = () => { if (dwell.blocked !== 'pad:home') goHome(); };
   $('#camera-start').onclick = () => startCamera(prefs.input === 'pointer' ? lastCamera : prefs.input);
   $('#camera-btn').onclick = () => { if (['starting', 'calibrating', 'camera'].includes(phase)) stopCamera(); else startCamera(prefs.input === 'pointer' ? lastCamera : prefs.input); };
   let lastFocus = null;
   for (const id of ['settings', 'help']) {
-    $('#' + id + '-btn').onclick = () => { stroke = null; lastFocus = $('#' + id + '-btn'); $('#' + id).showModal(); };
+    // The lock can change while the page is open (the app sets it); Settings shows the current one.
+    $('#' + id + '-btn').onclick = () => { stroke = null; lastFocus = $('#' + id + '-btn'); shared.locked = LOOK.read().locked; refresh(); $('#' + id).showModal(); };
     $('#' + id).addEventListener('close', () => { if (lastFocus) lastFocus.focus(); afterBoardChange(); });
   }
+  // A choice made in these rows is the player's own from then on (`own`),
+  // and wins over the shared default. Under a clinician's lock they do nothing.
   $('#input').onchange = e => {
     const mode = e.target.value;
+    if (shared.locked) { refresh(); return; }
+    own.input = true;
     if (mode === 'pointer') { if (phase !== 'pointer') stopCamera(); else { prefs.input = 'pointer'; save(); refresh(); } return; }
     $('#settings').close();
     if (['calibrating', 'camera'].includes(phase) && (T.running || virtual)) { prefs.input = mode; lastCamera = mode; save(); [fx, fy] = filters(); beginCalibration(!G.current(calibration[mode])); }
     else startCamera(mode);
   };
-  $('#select').onchange = e => { prefs.select = e.target.value; save(); setPhase(phase); announce(prefs.select === 'dwell' ? 'Choose by resting the pointer.' : 'Choose by tapping and dragging.'); };
-  $('#hold').onchange = e => { prefs.hold = +e.target.value; dwell.time = prefs.hold; gesture.hold = prefs.hold; save(); announce(`Hold for ${prefs.hold / 1000} seconds.`); };
+  $('#select').onchange = e => { if (shared.locked) { refresh(); return; } own.select = true; prefs.select = e.target.value; save(); setPhase(phase); announce(prefs.select === 'dwell' ? 'Choose by resting the pointer.' : 'Choose by tapping and dragging.'); };
+  $('#hold').onchange = e => { if (shared.locked || !HOLDS.includes(+e.target.value)) { refresh(); return; } own.hold = holdHere = true; prefs.hold = +e.target.value; dwell.time = prefs.hold; gesture.hold = prefs.hold; save(); refresh(); announce(`Hold for ${prefs.hold / 1000} seconds.`); };
   $('#calibrate').onclick = () => { $('#settings').close(); if (prefs.input === 'pointer') return; if (phase === 'camera' || phase === 'calibrating') beginCalibration(true); else startCamera(prefs.input, { full: true }); };
   function applyPrefs() {
     document.documentElement.dataset.theme = prefs.theme; document.documentElement.dataset.motion = prefs.motion;
@@ -816,11 +848,11 @@
     get state() { return { level: place.level, row: place.row, col: place.col, hits, par, solved, hint, busy, history: history.length }; },
     get finished() { return [...finished]; },
     get payoff() { return { ...stats, kinds: stats.kinds.slice(), painted, palette: Boards.indexOf(current) % 6, stops: stops().map(c => c.slice()), audio: audio.created, sounds: audio.count, rewards: prefs.rewards, sound: prefs.sound }; },
-    get input() { return { phase, mode: prefs.input, select: prefs.select, hold: prefs.hold, camera: { ...T.status(), virtual }, face, calibrating: calib && { step: calib.step, of: calib.spots.length, progress: calib.progress, full: calib.full }, gesture: { phase: gesture.phase, reason: gesture.reason, point: gesture.point, shown: gesture.shown, offset: gesture.offset }, gaze: gaze && { ...gaze }, current: dwell.current && dwell.current.id, blocked: dwell.blocked, rings: dwell.rings(), calibration: JSON.parse(JSON.stringify(calibration)) }; },
+    get input() { return { phase, mode: prefs.input, select: prefs.select, hold: holdMs(), own: { ...own }, locked: shared.locked, home: inApp && (headOn() || lookOn()), camera: { ...T.status(), virtual }, face, calibrating: calib && { step: calib.step, of: calib.spots.length, progress: calib.progress, full: calib.full }, gesture: { phase: gesture.phase, reason: gesture.reason, point: gesture.point, shown: gesture.shown, offset: gesture.offset }, gaze: gaze && { ...gaze }, current: dwell.current && dwell.current.id, blocked: dwell.blocked, rings: dwell.rings(), calibration: JSON.parse(JSON.stringify(calibration)) }; },
     tilt: dir => handTip(dir), undo, restart, go, next, hint: armHint,
     geometry() {
       const n = nextTarget(), m = marbleScreen(), c = centre();
-      return { scale: geo.scale, cell: geo.cell, band: geo.band, dead: geo.dead, rail: geo.rail, rest: { ...geo.rest }, glyph: { cx: c.cx, cy: c.cy, r: geo.rv }, corners: geo.corners.map(x => ({ ...x })), pads: geo.pads.map(x => ({ ...x })), next: n, camera: glyphTarget(), marble: m, tray: trayScreen(place.level), trays: { ...geo.trays }, spots: G.SPOTS.map(p => toScreen(p.u, p.v)) };
+      return { scale: geo.scale, cell: geo.cell, band: geo.band, dead: geo.dead, rail: geo.rail, rest: { ...geo.rest }, glyph: { cx: c.cx, cy: c.cy, r: geo.rv }, corners: geo.corners.map(x => ({ ...x })), pads: [...geo.pads, ...(homePad() ? [homePad()] : [])].map(x => ({ ...x })), next: n, camera: glyphTarget(), marble: m, tray: trayScreen(place.level), trays: { ...geo.trays }, spots: G.SPOTS.map(p => toScreen(p.u, p.v)) };
     },
     toScreen, targetAt: (x, y) => { const t = targetAt(x, y); return t && t.id; },
     // Synthetic input for tests: a face reading through the whole pipeline; a

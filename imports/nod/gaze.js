@@ -249,17 +249,21 @@
   // until the point has come back inside the ring. A slow creep past the
   // threshold fires nothing and also waits for the return, as does a face
   // lost for longer than a moment. The two upper corners, reached further
-  // out, are undo (upper left) and hint (upper right).
+  // out, are undo (upper left) and hint (upper right). Inside the accessible
+  // app (`home`) the lower left corner, as far out, is Home.
   const AXES = { R: 0, D: 90, L: 180, U: -90 }, CORNERS = { UL: -135, UR: -45 };
   const gap = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
-  function zoneOf(x, y, cone = 30, cornerCone = 12) {
+  const HOME = { DL: 135 };
+  function zoneOf(x, y, cone = 30, cornerCone = 12, more = null) {
     const m = Math.hypot(x, y); if (m < 1e-9) return null;
     const a = Math.atan2(y, x) * 180 / Math.PI;
     for (const [dir, axis] of Object.entries(AXES)) if (gap(a, axis) <= cone) return { dir, along: dir === 'R' ? x : dir === 'L' ? -x : dir === 'D' ? y : -y, corner: false };
     for (const [dir, axis] of Object.entries(CORNERS)) if (gap(a, axis) <= cornerCone) return { dir, along: m, corner: true };
+    if (more) for (const [dir, axis] of Object.entries(more)) if (gap(a, axis) <= cornerCone) return { dir, along: m, corner: true };
     return null;
   }
-  function gesture({ hold = 500, fire = .5, rest = .3, corner = .8, rise = 1500, lost = 300, follow = 6000, cone = 30, cornerCone = 12 } = {}) {
+  function gesture({ hold = 500, fire = .5, rest = .3, corner = .8, rise = 1500, lost = 300, follow = 6000, cone = 30, cornerCone = 12, home = false } = {}) {
+    const more = home ? HOME : null;
     let phase = 'spent', reason = 'start', dir = null, since = 0, leftAt = -Infinity, last = null, missing = null;
     let offset = { x: 0, y: 0 }, point = null, shown = { dir: null, value: 0 }, fired = null;
     const threshold = z => z.corner ? corner : fire;
@@ -283,9 +287,9 @@
         else { shown = fired ? { dir: fired, value: 1 } : { dir: null, value: 0 }; return out; }
       }
       if (phase === 'build') {
-        const z = zoneOf(q.x, q.y, cone + 8, cornerCone + 6);
+        const z = zoneOf(q.x, q.y, cone + 8, cornerCone + 6, more);
         if (z && z.dir === dir && z.along >= threshold(z) * .8) {
-          if (t - since >= hold) { phase = 'spent'; reason = 'fired'; fired = dir; out.push({ dir, corner: !!CORNERS[dir] }); shown = { dir, value: 1 }; dir = null; return out; }
+          if (t - since >= hold) { phase = 'spent'; reason = 'fired'; fired = dir; out.push({ dir, corner: !!CORNERS[dir] || !!HOME[dir] }); shown = { dir, value: 1 }; dir = null; return out; }
           shown = { dir, value: .5 + .5 * (t - since) / hold }; return out;
         }
         phase = 'armed'; dir = null;
@@ -297,7 +301,7 @@
         const k = 1 - Math.exp(-dt / follow); offset = { x: offset.x + (p.x - offset.x) * k, y: offset.y + (p.y - offset.y) * k };
         shown = { dir: null, value: 0 }; return out;
       }
-      const z = zoneOf(q.x, q.y, cone, cornerCone);
+      const z = zoneOf(q.x, q.y, cone, cornerCone, more);
       if (!z) { shown = { dir: null, value: 0 }; return out; }
       const need = threshold(z);
       if (z.along >= need) {

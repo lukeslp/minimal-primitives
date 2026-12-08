@@ -320,6 +320,17 @@ class ShippedPageTests(unittest.TestCase):
         self.assertNotIn('akari-preview', akari)
         self.assertIn('href="../../games/akari/index.html?look=dark"', self.files['games/akari-light/index.html'])
 
+    def test_games_play_full_screen_on_the_duo(self):
+        # On iPhone Duo a game plays full screen in every pose, across the hinge, as the
+        # Notan, Hexsweeper and Slant apps do. The Duo stylesheet arranges only the library.
+        self.assertFalse('duo-layout.js' in self.files, 'the package ships duo-layout.js')
+        page = self.files['index.html']
+        self.assertIn('href="duo-layout.css"', page)
+        for word in ['duo-layout.js', 'duo-pane']:
+            self.assertNotIn(word, page)
+        rules = re.sub(r'/\*.*?\*/', '', self.files['duo-layout.css'], flags=re.S)
+        self.assertIsNone(re.search(r'#player|iframe|duo-pane', rules), 'no Duo rule shapes the game frame')
+
 
 
 class LibraryIndexTests(unittest.TestCase):
@@ -397,7 +408,7 @@ class LibraryIndexTests(unittest.TestCase):
         # (Akari and Weaves since the index at 95debc8, Tangles and Horologist since b3323f7, Hexsweeper since 298f3e8),
         # and Notan, whose record the package can read and the web page cannot (APP_LIFE in tools/import-index.py).
         solved = {t['name']: t for t in self.tiles if t.get('solved')}
-        self.assertEqual(list(solved), ['Slant', 'Notan', 'Hexsweeper', 'Bridges', 'Akari', 'Towers', 'Weaves', 'Folding', 'Spiral Galaxies', 'Cast', 'Tangles', 'Horologist', 'Tents', 'Shoo', 'Balance'])
+        self.assertEqual(list(solved), ['Slant', 'Notan', 'Akari', 'Balance', 'Towers', 'Hexsweeper', 'Weaves', 'Bridges', 'Folding', 'Cast', 'Spiral Galaxies', 'Tangles', 'Horologist', 'Tents', 'Shoo'])
         for name, tile in solved.items():
             self.assertTrue(tile['set'], name + ' can be finished')
             self.assertTrue(0.5 <= tile['solved']['fill'] <= 0.8, name)
@@ -497,7 +508,7 @@ class LibraryIndexTests(unittest.TestCase):
             if 'data-look' in selector or 'data-color' in selector:
                 self.assertRegex(selector, r'^html\[data-(?:look|color)', selector)
         shell = '\n'.join((ROOT / path).read_text() for path in ['web/index.html', 'web/collection.js', 'web/collection.css', 'web/library-theme.js',
-                                                                 'web/duo-layout.js', 'adapters/bootstrap.js', 'adapters/hooks.js'])
+                                                                 'web/duo-layout.css', 'adapters/bootstrap.js', 'adapters/hooks.js'])
         for word in ['data-color', 'minimal.index.theme.v1', "'minimal.opening'"]:
             self.assertFalse(word in shell, word)
         self.assertIsNone(re.search(r'''get\(\s*["'](?:look|intro|life)["']\s*\)|[?&](?:look|intro|life)=''', shell), 'no address switches')

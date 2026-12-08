@@ -177,3 +177,6 @@ kbd { font: 500 15px/1 var(--mono); color: var(--text); }
   button, dialog { forced-color-adjust: auto; }
   :focus-visible { outline-color: Highlight; }
 }
+
+#settings.sheet h3.group { display:block; margin:0 0 8px; color:var(--sub); font:500 16px/1.3 var(--mono); }
+#settings.sheet h3.access-group { border-top:1px solid var(--line); margin-top:20px; padding-top:20px; }

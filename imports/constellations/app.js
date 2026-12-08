@@ -448,7 +448,7 @@
  function inventory(){
   $('boards').replaceChildren();B.forEach((b,n)=>{
    const done=store.completed.includes(b.id),xs=b.stars.map(a=>a.x),ys=b.stars.map(a=>a.y),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0||1,h=Math.max(...ys)-y0||1,k=80/Math.max(w,h),vw=w*k+20,vh=h*k+20;
-   const button=document.createElement('button');button.setAttribute('aria-label',`Board ${n+1}${done?', '+b.name+', completed':''}`);button.setAttribute('aria-current',String(b.id===p.id));
+   const button=document.createElement('button');button.setAttribute('aria-label',`Board ${n+1}${done?', '+b.name+', completed':b.id===p.id?', current':', available'}`);button.setAttribute('aria-current',String(b.id===p.id));
    button.innerHTML='<svg viewBox="0 0 '+f2(vw)+' '+f2(vh)+'" aria-hidden="true">'+b.stars.map(a=>`<circle cx="${f2((a.x-x0)*k+10)}" cy="${f2((a.y-y0)*k+10)}" r="${f2(Math.max(2.2,4.2-.5*(a.mag??3)))}"/>`).join('')+'</svg><span></span>'+(done?'<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>':'');
    const label=button.querySelector('span');label.textContent=done?b.name:String(n+1);label.classList.toggle('named',done);
    button.onclick=()=>{load(b.id);$('settings').close();};$('boards').append(button);

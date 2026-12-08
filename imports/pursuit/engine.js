@@ -181,6 +181,10 @@
   const solved = (b, s) => s.crossed.length === 0 && marks(b).every(i => s.filled.includes(i));
   // How many choices stand: the stage that sets each target's path.
   const stage = s => s.filled.length + s.crossed.length;
+  // Home's path inside the accessible app: an upright figure of eight, half
+  // again as slow as the board's rings, so following it is never taken for a
+  // ring, the undo pad or Next (test-engine.cjs follows it on every board).
+  const homePath = b => ['8', 1, .6, 90, 1, Math.round(b.period * 1.5), .25];
   const pathOf = (b, i, k) => { const p = b.targets[i].paths; return p[Math.min(k, p.length - 1)]; };
   // The targets still moving: neither filled nor crossed, while the picture is unfinished.
   const contention = (b, s) => solved(b, s) ? [] : b.targets.map((_, i) => i).filter(i => !s.filled.includes(i) && !s.crossed.includes(i));
@@ -219,5 +223,5 @@
     for (const t of b.targets) for (const p of t.paths) { const r = reach(p); x = Math.max(x, r[0]); y = Math.max(y, r[1]); }
     return [x, y];
   }
-  return { WINDOW, LAGS, THRESHOLD, MARGIN, FILL, GAIN, RATIO, COUPLING, SPEED, GAP, SPAN, SAMPLES, GLIDE, TAU, clamp, smooth, local, reach, pearson, selector, start, marks, par, open, solved, stage, pathOf, contention, choose, undo, sweep, hint, answer, offset, extent };
+  return { WINDOW, LAGS, THRESHOLD, MARGIN, FILL, GAIN, RATIO, COUPLING, SPEED, GAP, SPAN, SAMPLES, GLIDE, TAU, clamp, smooth, local, reach, pearson, selector, start, marks, par, open, solved, stage, pathOf, homePath, contention, choose, undo, sweep, hint, answer, offset, extent };
 });
