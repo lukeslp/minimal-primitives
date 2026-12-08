@@ -22,6 +22,8 @@ SIGNING_BLOCKS = {0x7109871A: 'v2', 0xF05368C0: 'v3', 0x1B93AD61: 'v3.1',
                   0x42726577: 'verity-padding', 0x504B4453: 'dependency-metadata',
                   0x6DFF800D: 'source-stamp', 0x2146444E: 'play-frosting'}
 ALLOWED_BLOCKS = {'v2', 'v3', 'v3.1', 'verity-padding'}
+# Unmodified three.js release files in Cast, Tilt · 3D and Cube Maze (THIRD-PARTY-NOTICES.md).
+THREE_JS = re.compile(r'assets/www/games/[^/]+/vendor/(three\.(core|module)\.min\.js|LICENSE-THREE\.txt)')
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('apk', type=Path)
@@ -66,7 +68,9 @@ html = ROOT / 'build/html-fdroid'
 expected = {p.relative_to(html).as_posix(): p.read_bytes() for p in html.rglob('*') if p.is_file()}
 with zipfile.ZipFile(args.apk) as archive:
     names = set(archive.namelist())
-    assert not [n for n in names if n.endswith(('.so', '.wasm', '.task')) or '/vendor/' in n], 'Unexpected binary payload'
+    unexpected = [n for n in names if n.endswith(('.so', '.wasm', '.task'))
+                  or ('/vendor/' in n and not THREE_JS.fullmatch(n))]
+    assert not unexpected, f'Unexpected binary payload: {unexpected[:4]}'
     assert 'META-INF/version-control-info.textproto' not in names, 'vcsInfo must stay off'
     assets = {n[len('assets/www/'):] for n in names if n.startswith('assets/www/') and not n.endswith('/')}
     assert assets == set(expected), f'Assets differ from build/html-fdroid: {sorted(assets ^ set(expected))[:8]}'

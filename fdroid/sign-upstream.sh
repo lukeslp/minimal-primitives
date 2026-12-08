@@ -6,7 +6,7 @@
 # four MINIMAL_PRIMITIVES_RELEASE_* variables from the Keychain for this process only:
 #
 #   scripts/android-release with-signing --profile minimal-primitives -- \
-#     fdroid/sign-upstream.sh app-fdroid-release-unsigned.apk minimal-primitives-0.4.0.apk
+#     fdroid/sign-upstream.sh app-fdroid-release-unsigned.apk minimal-primitives-<version>.apk
 #
 # Passwords are read by apksigner from the environment, never from arguments.
 set -eu

@@ -3,7 +3,7 @@ Categories:
 License: MIT
 AuthorName: Luke Steuber
 AuthorWebSite: https://lukesteuber.com/
-WebSite: https://dr.eamer.dev/downloads/apps/minimal-primitives/
+WebSite: https://lukesteuber.com/downloads/apps/minimal-primitives/
 SourceCode: https://github.com/lukeslp/minimal-primitives
 IssueTracker: https://github.com/lukeslp/minimal-primitives/issues
 
@@ -15,9 +15,9 @@ Binaries:
   https://github.com/lukeslp/minimal-primitives/releases/download/v%v/minimal-primitives-%v.apk
 
 Builds:
-  - versionName: 0.4.0
-    versionCode: 8
-    commit: ffe908f91ff98b0521d256450336b48df372156f
+  - versionName: 0.5.22
+    versionCode: 57
+    commit: c071b914946859185150c170a7933d9d4f4537db
     subdir: android/app
     gradle:
       - fdroid
@@ -31,5 +31,5 @@ AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
 UpdateCheckData: 
   android/app.properties|FDROID_VERSION_CODE=(\d+)|android/app.properties|FDROID_VERSION_NAME=(.+)
-CurrentVersion: 0.4.0
-CurrentVersionCode: 8
+CurrentVersion: 0.5.22
+CurrentVersionCode: 57
