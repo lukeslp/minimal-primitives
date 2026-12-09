@@ -4,13 +4,28 @@
   no INTERNET permission: the WebView cannot reach the network, and outside
   links are handed to the phone's browser. VIBRATE lets the games' existing
   haptic feedback (Hexsweeper's long-press flag, Bending's hits) work as it
-  does in a mobile browser. The full flavor adds CAMERA (src/full); the fdroid
-  flavor has no camera input and asks for nothing else.
+  does in a mobile browser. CAMERA is asked for only when a player turns on
+  camera input: Look and hold by head or eyes in the full flavor, the head
+  mouse in the fdroid flavor. Frames stay on the phone, and a phone with no
+  camera can still install the app.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.VIBRATE" />
+
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+
+    <!-- CAMERA implies these features unless they are explicitly optional. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
 
     <application
         android:allowBackup="false"

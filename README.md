@@ -32,22 +32,26 @@ sentence, which `npm test` checks against that list.
 Primitives are what doing is made of, as simple machines are what machines are
 made of. The collection names eight: get, put, push, turn, join, split, bend,
 switch. Each game is built on one or two of them. See
-[interaction primitives](docs/interaction-primitives.md).
+[interaction primitives](docs/interaction-primitives.md), and
+[how each game is played](docs/inputs.md) for its touch, keyboard, One switch
+and Look and hold input.
 
 ## Two builds
 
 | Build | Command | Output | Used for |
 | --- | --- | --- | --- |
 | Full | `python3 tools/build.py` | `build/html`, `build/minimal-primitives-browser.zip` | Browser, desktop, the direct-download and Google Play Android app, the iOS app |
-| Camera-free | `python3 tools/build.py --variant fdroid` (`--no-zip` for Android) | `build/html-fdroid`, `build/minimal-primitives-fdroid.zip` | F-Droid |
+| F-Droid | `python3 tools/build.py --variant fdroid` (`--no-zip` for Android) | `build/html-fdroid`, `build/minimal-primitives-fdroid.zip` | F-Droid |
 
 The full build adds camera input to the 28 games: head and eye pointing through
 MediaPipe Face Landmarker, which runs in the page, and frames never leave the
-device. The camera-free build is defined in `variants.json`. It leaves out
-MediaPipe and the camera and eye-tracker inputs and keeps every game and every
-switch, touch, keyboard and pointer mode. `tools/camera_recipe.py` makes those
-changes at build time, and the variant leaves the default build byte-for-byte
-unchanged.
+device. The F-Droid build is defined in `variants.json`. It leaves out
+MediaPipe and the head, eye and eye-tracker looks, keeps every game and every
+switch, touch, keyboard and pointer mode, and has one camera input of its own:
+the head mouse (`docs/HEADMOUSE.md`), a template-matching head pointer with no
+model, all source in this repository. `tools/camera_recipe.py` and
+`tools/headmouse_recipe.py` make those changes at build time, and the variant
+leaves the default build byte-for-byte unchanged.
 
 ## Access
 

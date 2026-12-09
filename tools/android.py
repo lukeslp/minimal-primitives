@@ -10,8 +10,9 @@ and the collection shell are never edited for Android.
     python3 tools/android.py --release  release APK and AAB, signed with the
                                         release key; run it through the
                                         toolkit's with-signing (see below)
-    python3 tools/android.py --icons    redraw launcher icons from the tile art
-                                        (needs Pillow; not part of a normal build)
+    python3 tools/android.py --icons    redraw every app icon with tools/icons.py
+                                        (needs resvg and Pillow; not part of a
+                                        normal build)
     python3 tools/android.py --fdroid [--release]
                                         the camera-free fdroid flavor (from
                                         tools/build.py --variant fdroid); its
@@ -43,9 +44,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 ANDROID = ROOT / 'android'
 OUTPUT = ROOT / 'build' / 'android'
-ICON_ART = ROOT / 'web' / 'assets' / 'tiles' / 'sphere.png'
-ICON_DENSITIES = {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}
-ICON_SPHERE_DP = 60  # inside the 66dp adaptive-icon safe zone of a 108dp layer
 # Gradle 8.14 runs on JDK 17 to 24; the Android Gradle Plugin needs 17 or newer.
 SUPPORTED_JDKS = range(17, 25)
 RELEASE_SIGNING = (
@@ -157,35 +155,6 @@ def stage(source, label, app, prefix=''):
     return dest
 
 
-def draw_icons():
-    """Make the launcher layers from the Hexsweeper Sphere tile.
-
-    The tile's black line work becomes an alpha mask: dark ink on the white
-    paper background for the icon, white for the monochrome and splash layer.
-    The lines are thickened by one pixel so they survive launcher sizes.
-    """
-    from PIL import Image, ImageFilter, ImageOps
-
-    art = Image.open(ICON_ART).convert('L').filter(ImageFilter.MinFilter(3))
-    ink = ImageOps.invert(art)
-    sphere = ink.crop(ink.getbbox())
-    for density, scale in ICON_DENSITIES.items():
-        size = round(108 * scale)
-        width = round(ICON_SPHERE_DP * scale)
-        height = round(width * sphere.height / sphere.width)
-        mask = Image.new('L', (size, size), 0)
-        mask.paste(sphere.resize((width, height), Image.LANCZOS),
-                   ((size - width) // 2, (size - height) // 2))
-        folder = ANDROID / 'app/src/main/res' / f'mipmap-{density}'
-        folder.mkdir(parents=True, exist_ok=True)
-        for name, colour in (('ic_launcher_foreground', (17, 17, 17)),
-                             ('ic_launcher_monochrome', (255, 255, 255))):
-            layer = Image.new('RGBA', (size, size), colour + (0,))
-            layer.putalpha(mask)
-            layer.save(folder / f'{name}.png', optimize=True)
-            print(folder / f'{name}.png')
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('--release', action='store_true', help='build release APK and AAB')
@@ -194,7 +163,7 @@ def main():
     parser.add_argument('--fdroid', action='store_true', help='build the camera-free fdroid flavor')
     args = parser.parse_args()
     if args.icons:
-        draw_icons()
+        subprocess.run([sys.executable, str(ROOT / 'tools' / 'icons.py')], check=True)
         return
     app = app_properties()
     outputs = ANDROID / 'app' / 'build' / 'outputs'

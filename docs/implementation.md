@@ -54,7 +54,7 @@ Found in a review of the app package. All of it is build-time or shell work; the
 - Privacy policy: the library's Settings has a Privacy row that opens `web/privacy.html` in a sheet over Settings (the
   page is bundled, so it works offline; opened by itself it is an ordinary page with a link back). The row is added by
   `web/collection.js`, because the sheet's markup is the index's own. `tools/build.py` keeps the page's paragraphs for
-  the build being made: the full build's camera use, or that the camera-free build has no camera input.
+  the build being made: the full build's camera use (MediaPipe), or the F-Droid build's head mouse.
 - Cast: the "Cast · Old" links (`../cast/`) led back into the same packaged page without the collection's handshake,
   where Home, All games and Scores stopped answering. The Settings footer loses the link, and the page shown without
   WebGL offers "Back to all games" instead.

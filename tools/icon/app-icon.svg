@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Minimal Primitives app icon, "four primitives": a dot, a line, an arc and a square. By Luke Steuber.
+       The 108 x 108 canvas is the Android adaptive-icon layer; the ink sits inside its 66 dp safe zone.
+       tools/icons.py renders every icon size from this file. -->
+  <rect id="paper" width="108" height="108" fill="#fff"/>
+  <g id="ink" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="37" cy="37" r="9" fill="#111" stroke="none"/>
+    <line x1="60" y1="48" x2="80" y2="28"/>
+    <path d="M27 80 A14 14 0 0 1 49 66"/>
+    <rect x="61" y="61" width="20" height="20"/>
+  </g>
+</svg>

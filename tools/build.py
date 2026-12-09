@@ -104,8 +104,9 @@ def privacy_page(text, camera):
     return text.replace(marks[keep][0], '').replace(marks[keep][1], '')
 
 
+SHARED_KEYS = "new Set(['minimal-access.v1:default', 'minimal-access.v1:calibration'])"
 CAMERA_FRAME = "frame.allow = 'fullscreen; camera';"
-CAMERA_FREE_NOTE = (b'> This copy is from the camera-free build of Minimal Primitives. Its camera input is\n'
+CAMERA_FREE_NOTE = (b'> This copy is from the F-Droid build of Minimal Primitives. Its MediaPipe camera input is\n'
                     b'> turned off and the MediaPipe files described below are not included.\n\n')
 
 
@@ -123,6 +124,13 @@ def build(variant='full', make_zip=True):
     free = bool(spec.get('freeAssets'))
     if free:
         games = [dict(game, freeAssets=True) for game in games]
+    # A camera-free variant may take back one camera input F-Droid can build from source: the head mouse
+    # (adapters/headmouse.js, tools/headmouse_recipe.py). It needs the camera-free pages to start from.
+    head_mouse = bool(spec.get('headMouse'))
+    if head_mouse and spec.get('camera', True):
+        raise ValueError('"headMouse" is for camera-free variants only')
+    if head_mouse:
+        games = [dict(game, headMouse=True) for game in games]
     shared_sets = [s for s in sources.get('shared', []) if s['id'] not in spec.get('omitShared', [])]
     # Omitted shared files stay out even where a game also lists them (Glance lists MediaPipe).
     left_out = {f['path'] for s in sources.get('shared', []) if s not in shared_sets for f in s['files']}
@@ -161,16 +169,23 @@ def build(variant='full', make_zip=True):
             dest = output / path.relative_to(ROOT / 'web')
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, dest)
-    # The privacy page says what this build does: the full build's camera use, or that there is no camera input.
-    (output / 'privacy.html').write_text(privacy_page((output / 'privacy.html').read_text(), spec.get('camera', True)))
+    # The privacy page says what this build does: the full build's camera use or the F-Droid head mouse.
+    privacy = privacy_page((output / 'privacy.html').read_text(), spec.get('camera', True))
+    (output / 'privacy.html').write_text(privacy)
     if not spec.get('camera', True):
-        # The library frame no longer asks the browser for camera permission.
+        # Only head mouse variants keep camera access in the library frame.
         library = (output / 'collection.js').read_text()
         if library.count(CAMERA_FRAME) != 1:
             raise ValueError('Camera anchor drift in web/collection.js')
-        (output / 'collection.js').write_text(library.replace(CAMERA_FRAME, "frame.allow = 'fullscreen';"))
-    for name in ['bootstrap.js', 'hooks.js', 'scores-compat.js']:
+        (output / 'collection.js').write_text(library if head_mouse else library.replace(CAMERA_FRAME, "frame.allow = 'fullscreen';"))
+    for name in ['bootstrap.js', 'hooks.js', 'scores-compat.js'] + (['headmouse.js'] if head_mouse else []):
         shutil.copyfile(ROOT / 'adapters' / name, output / name)
+    if head_mouse:
+        # The head mouse's two settings (on or off, how far the head moves) are the player's, for every game.
+        bootstrap = (output / 'bootstrap.js').read_text()
+        if bootstrap.count(SHARED_KEYS) != 1:
+            raise ValueError('Head mouse anchor drift in adapters/bootstrap.js')
+        (output / 'bootstrap.js').write_text(bootstrap.replace(SHARED_KEYS, SHARED_KEYS[:-2] + ", 'minimal-headmouse.v1'])", 1))
     index = json.loads((ROOT / 'index.json').read_text())
     tiles = library_tiles(index, games, output)
     # The opening is the index's own markup, placed first in the body as on the web; collection.js plays it.

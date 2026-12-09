@@ -7,6 +7,7 @@ from hex_recipe import transform as transform_hex
 from score_recipe import transform as transform_scores
 from access_recipe import transform as transform_access
 from camera_recipe import transform as transform_camera, press_first, no_eye_tracker
+from headmouse_recipe import transform as transform_head_mouse
 
 
 def replace_once(text, old, new, path):
@@ -360,6 +361,8 @@ def transform(game, path, text):
                             "ROOT = (STANDALONE ? '../' : './') + 'index.html' + (window.MinimalBridge && MinimalBridge.nonce ? '?minimal=' + MinimalBridge.nonce : '');", path)
     text = transform_camera(game,path,press_first(game,path,transform_access(game,path,transform_scores(game,path,transform_hex(game,path,inject(game,path,text))))))
     text = no_eye_tracker(game, path, text)
+    if path.endswith('.html'):
+        text = transform_head_mouse(game, path, text, posixpath.relpath('.', posixpath.dirname('games/' + path)))
     text = share_sheet_only(path, text)
     if COUNTER_HOST in text:
         raise ValueError(f'The web counter is still named in {path}')

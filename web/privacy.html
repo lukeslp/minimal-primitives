@@ -41,9 +41,10 @@ a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 <!--full:end-->
 <!--camera-free:begin-->
 <h2 class="group">Camera</h2>
-<p>This is the camera-free build. It has no camera input, never asks for the camera, and its Android app has no camera permission. Look and hold works with a finger, a mouse or a head mouse.</p>
+<p>This build has one camera input, the head mouse: the game pointer follows a spot you pick on your face. It starts only when you ask for it in the game you are playing, with Head mouse in that game's Settings or its camera key, and your device asks for permission first. Eye and eye-tracker input are not in this build.</p>
+<p>Camera images are read on this device by code in the app itself; there is no face model and nothing is downloaded. They are never saved, uploaded or shared, and the spot you picked is forgotten when you leave the game. The camera stops when you leave the game or turn Head mouse off, and every game can be played without it.</p>
 <h2 class="group">Permissions</h2>
-<p>The app asks for no permissions. Tilt · 3D can be steered by leaning the phone, once you turn on Phone tilt in its Settings; those readings steer the game and are never saved or sent. On Android the app can vibrate for touch feedback in some games.</p>
+<p>The app asks for the camera, for the head mouse, and for nothing else. Tilt · 3D can be steered by leaning the phone, once you turn on Phone tilt in its Settings; those readings steer the game and are never saved or sent. On Android the app can vibrate for touch feedback in some games.</p>
 <!--camera-free:end-->
 <h2 class="group">Links</h2>
 <p>A few links in the games' settings and help, such as lukesteuber.com, open in your browser, outside the app. Those sites have their own privacy practices.</p>

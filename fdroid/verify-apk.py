@@ -61,8 +61,10 @@ builds = re.findall(r'  - versionName: ([^\n]+)\n    versionCode: (\d+)', args.m
 assert builds and (builds[-1][1], builds[-1][0].strip()) == (package[2], package[3]), \
     "APK version differs from the recipe's latest build"
 permissions = re.findall(r"uses-permission(?:-sdk-\d+)?: name='([^']+)'", badging)
-assert permissions == ['android.permission.VIBRATE'], f'Unexpected permissions: {permissions}'
-assert 'android.hardware.camera' not in badging, 'Camera feature in the fdroid flavor'
+assert permissions == ['android.permission.CAMERA', 'android.permission.VIBRATE'], f'Unexpected permissions: {permissions}'
+assert not re.search(r"^[ \t]*uses-(?:implied-)?feature(?:-sdk-23)?: name='android\.hardware\.camera(?:\.|')",
+                     badging, re.M), \
+    'The fdroid flavor requires camera hardware'
 
 html = ROOT / 'build/html-fdroid'
 expected = {p.relative_to(html).as_posix(): p.read_bytes() for p in html.rglob('*') if p.is_file()}

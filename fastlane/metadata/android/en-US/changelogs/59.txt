@@ -1,0 +1,1 @@
+Minimal Primitives has a new icon: a dot, a line, an arc and a square. New: a head mouse. Turn on Head mouse in a game's Settings and the pointer follows a spot you pick on your face. The app reads the camera itself, with no face model, and keeps nothing; Android asks for camera permission first, and every game still plays without it. Saved boards and progress are kept.

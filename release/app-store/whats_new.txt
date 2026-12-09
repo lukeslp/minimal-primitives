@@ -1,3 +1,5 @@
+Minimal Primitives has a new icon: a dot, a line, an arc and a square. The library follows the web collection's order, and when you leave a game, keyboard and screen reader focus goes back to its tile.
+
 On the iPhone Duo, a game now fills the whole screen when the phone is open like a book or half open like a laptop, as it already did when flat. In Slant, Akari, Bridges, Folding and Spiral Galaxies, the Campaign list in Settings now shows the board you are on during the opening boards and New Game+. Bending asks before it erases your progress, and its Settings and Notan's are laid out like the other games'. Tap the board number in Tilt · 3D to open its board list. Slant's keyboard cursor now shows only while you use the keyboard. Glance, Glyph, Pursuit, Shoo and Nod start from the Access choice in the library's Settings until you choose otherwise in the game.
 
 On the iPhone Duo's folded screen, the library's Settings button, its right-hand games and the close buttons in Settings and Scores no longer sit under the camera. Hexsweeper's menu now gives touch or mouse instructions to match your device, and closes with Escape.

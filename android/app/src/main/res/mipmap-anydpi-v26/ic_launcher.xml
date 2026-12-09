@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Hexsweeper Sphere tile from the library: black line work on white paper. -->
+<!-- Four primitives (dot, line, arc, square): black line work on white paper. Drawn by tools/icons.py. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/icon_paper" />
     <foreground android:drawable="@mipmap/ic_launcher_foreground" />

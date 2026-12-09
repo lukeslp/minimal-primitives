@@ -1,0 +1,1 @@
+Minimal Primitives has a new icon: a dot, a line, an arc and a square. The library follows the web collection's order, and when you leave a game, keyboard and screen reader focus goes back to its tile. Saved boards and progress are kept.

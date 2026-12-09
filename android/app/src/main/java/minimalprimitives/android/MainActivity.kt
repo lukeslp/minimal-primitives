@@ -155,14 +155,14 @@ class MainActivity : Activity() {
     }
 
     /**
-     * Look and hold by head or eyes asks the page for the camera. Only the
+     * A page asks for the camera when a player turns on camera input. Only the
      * camera, and only for the bundled collection, is passed on to Android's
      * own permission prompt; everything else a page asks for is refused.
      */
     private inner class CameraClient : WebChromeClient() {
         override fun onPermissionRequest(request: PermissionRequest) {
             val camera = PermissionRequest.RESOURCE_VIDEO_CAPTURE
-            // The fdroid flavor has no camera input and no CAMERA permission.
+            // Both flavors allow video capture for bundled pages.
             if (!BuildConfig.CAMERA_INPUT || request.origin.host != UrlPolicy.ASSET_HOST || camera !in request.resources) {
                 request.deny()
                 return
@@ -228,7 +228,7 @@ class MainActivity : Activity() {
     // smallestScreenWidthDp (526 on an emulated 2208x1840 inner screen) would keep it locked after a foldable opens.
     // The screen's smallest width does not change when a phone turns, so this never flips back and forth, and
     // orientation, screen size and smallest screen size are handled config changes: setting it recreates nothing and
-    // loses no state. Both flavors (full and the camera-free fdroid) run this activity.
+    // loses no state. Both flavors (full and fdroid) run this activity.
     private fun holdPortraitOnPhones() {
         val wanted = if (screenSmallestWidthDp() < 600) ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT
             else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED

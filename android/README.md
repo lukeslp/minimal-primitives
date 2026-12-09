@@ -63,11 +63,14 @@ release key (see Release signing).
   game.
 - The app follows the device's light or dark setting, so games that theme
   themselves by `prefers-color-scheme` look as they do in a mobile browser.
-- The launcher icon and splash are the Hexsweeper Sphere tile from the library
-  (`web/assets/tiles/sphere.png`): black line work on white paper for the
-  icon, and the same lines in white on the library's dark ground for the splash.
-  `python3 tools/android.py --icons` redraws them from that artwork (it needs
-  Pillow); a normal build does not.
+- The launcher icon and splash are "four primitives", a dot, a line, an arc
+  and a square (`tools/icon/app-icon.svg`): black line work on white paper for
+  the icon, and the same lines in white on the library's dark ground for the
+  splash and for themed icons (the monochrome layer).
+  `python3 tools/android.py --icons` (or `python3 tools/icons.py`) renders every
+  size from that vector, along with the iOS icon and the F-Droid listing icon
+  (`fastlane/metadata/android/en-US/images/icon.png`). It needs resvg and
+  Pillow; a normal build does not.
 
 ## Identity
 

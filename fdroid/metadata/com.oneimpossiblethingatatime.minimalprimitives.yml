@@ -17,7 +17,7 @@ Binaries:
 Builds:
   - versionName: 0.5.22
     versionCode: 57
-    commit: c071b914946859185150c170a7933d9d4f4537db
+    commit: 3020bc147700559b9f34b63f4c5c387c8939d8df
     subdir: android/app
     gradle:
       - fdroid

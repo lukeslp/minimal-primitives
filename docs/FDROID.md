@@ -1,33 +1,37 @@
 # Minimal Primitives on F-Droid
 
-F-Droid gets the camera-free build: the `fdroid` Android flavor, made from
+F-Droid gets the `fdroid` Android flavor, made from
 `python3 tools/build.py --variant fdroid`. The full build, with head and eye
 pointing through MediaPipe, stays the browser, desktop and direct-download
 version.
 
-## What the camera-free build changes
+## What the F-Droid build changes
 
 - No MediaPipe. The variant leaves out the shared MediaPipe set and Glance's
   copy of it, and the F-Droid recipe deletes `imports/glance/vendor/` before
   building (`scandelete`), so no WebAssembly file or model is in the build tree.
-- No camera input. Every game's control frame reports no camera and no eye
-  tracker, so Look and hold works by pointer only (a finger, mouse or head
-  mouse) and any saved head or eye choice falls back to pointer. Glance, Glyph,
-  Shoo, Nod and Pursuit lose their camera button, their Input, calibration, and
-  Up and down rows, and their camera help and privacy lines. Their pages see no
-  camera API, so they start on pointer. Every page's own policy drops the
-  camera's WebAssembly and the gaze bridge.
-- Open-license assets only: Hexsweeper Sphere has four themes and no history
+- The optional [head mouse](HEADMOUSE.md) is the only camera input. It follows
+  a spot the player picks on their face using template matching, with all
+  source in this repository.
+- Look and hold works by pointer only in the shared control frame. A finger,
+  mouse or head mouse can move the pointer. The frame offers no Head, Eyes or
+  Eye tracker choices, and any saved head or eye choice falls back to pointer.
+  Glance, Glyph, Shoo, Nod and Pursuit also use pointer play and hide their
+  original camera controls and help. Game code can access the camera only
+  through the head mouse, and page policies exclude the gaze bridge and
+  WebAssembly.
+- Open-license assets only. Hexsweeper Sphere has four themes and no history
   picture (see Licenses).
-- Every game stays: all 28, with the motor-accessible set in its own grid, and
-  every switch, touch, keyboard and pointer mode unchanged.
-- Android: no CAMERA permission (it lives in `android/app/src/full/`), page
-  permission requests are refused, and VIBRATE is the only permission.
+- Every game stays. All 28 are included, with the motor-accessible set in its
+  own grid and every switch, touch, keyboard and pointer mode unchanged.
+- Android declares CAMERA and VIBRATE. The app asks for camera permission only
+  when the player turns the head mouse on. Camera hardware is optional.
 
-`tools/camera_recipe.py` makes the page changes with anchored build transforms;
-the game snapshots in `imports/` are not edited, and an upstream change that
-moves an anchor fails the build. `tests/test_build.py` checks the variant: the
-full game list, no MediaPipe or head and eye input, and reproducible output.
+`tools/camera_recipe.py` and `tools/headmouse_recipe.py` make the page changes
+with anchored build transforms. The game snapshots in `imports/` are not
+edited. An upstream change that moves an anchor fails the build.
+`tests/test_build.py` checks the full game list, the head mouse, the absence of
+MediaPipe and native head and eye look choices, and reproducible output.
 
 ## Licenses
 

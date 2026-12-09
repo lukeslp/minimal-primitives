@@ -1,5 +1,5 @@
-In Slant, Akari, Bridges, Folding and Spiral Galaxies, the Campaign list in Settings now shows the board you are on during the opening boards and New Game+. Bending asks before it erases your progress, and its Settings and Notan's are laid out like the other games'. Tap the board number in Tilt · 3D to open its board list.
+Minimal Primitives has a new icon: a dot, a line, an arc and a square.
 
-Glance, Glyph, Pursuit, Shoo and Nod start from the Access choice in the library's Settings until you choose otherwise in the game.
+The library follows the web collection's order, and when you leave a game, keyboard and screen reader focus goes back to its tile.
 
 Saved boards and progress are kept.

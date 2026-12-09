@@ -2,6 +2,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import posixpath
 import re
 import subprocess
 import sys
@@ -136,8 +137,8 @@ class AssetsRecipeTests(unittest.TestCase):
                         rewrite(game, SOURCES, corrected.replace(current, replacement).encode())
 
 
-class CameraFreeVariantTests(unittest.TestCase):
-    """The fdroid variant: no MediaPipe and no head or eye input; every game and switch/touch mode stays."""
+class FDroidVariantTests(unittest.TestCase):
+    """The fdroid variant: the head mouse is the only camera input; every game and switch/touch mode stays."""
 
     @classmethod
     def setUpClass(cls):
@@ -156,7 +157,9 @@ class CameraFreeVariantTests(unittest.TestCase):
 
     def test_no_mediapipe_and_every_game_kept(self):
         # MediaPipe's folder; Tilt · 3D's three.js vendor folder is ordinary game code.
-        self.assertFalse([n for n in self.names if n.endswith(('.wasm', '.task')) or 'glance/vendor/' in n])
+        self.assertFalse([n for n in self.names if n.endswith(('.wasm', '.task', '.tflite', '.onnx', '.bin')) or 'glance/vendor/' in n])
+        self.assertFalse([n for n in self.names if 'vision_bundle' in n or 'vision_wasm' in n])
+        self.assertIn('This is the fdroid build', self.texts['NOTICES.txt'])
         catalog = json.loads(self.texts['catalog.json'])
         full = json.loads((ROOT / 'sources.json').read_text())['games']
         self.assertEqual(sorted(g['id'] for g in catalog), sorted(g['id'] for g in full))
@@ -164,7 +167,7 @@ class CameraFreeVariantTests(unittest.TestCase):
         self.assertNotIn('MediaPipe Face Landmarker', self.texts['NOTICES.txt'])
         self.assertIn('"game":"accessible"', self.texts['tiles.json'], 'the last tile still opens the accessible puzzles')
 
-    def test_no_camera_input_anywhere(self):
+    def test_no_head_or_eye_look(self):
         for name, text in self.texts.items():
             self.assertNotIn("['head','Head'", text, name)
             self.assertNotIn('cameraAllowed(),trackOK', text, name)
@@ -172,7 +175,6 @@ class CameraFreeVariantTests(unittest.TestCase):
             for policy in re.findall(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', text, re.I):
                 self.assertNotIn("'wasm-unsafe-eval'", policy, name)
                 self.assertNotIn('ws://127.0.0.1', policy, name)
-        self.assertIn("frame.allow = 'fullscreen';", self.texts['collection.js'])
 
     def test_camera_games_play_by_pointer(self):
         for game in ['glance', 'glyph', 'shoo', 'nod', 'pursuit']:
@@ -267,6 +269,35 @@ class CameraFreeVariantTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             camera({'id': 'akari', 'camera': False}, 'akari/controls.js', 'no frame here')
         self.assertEqual(camera({'id': 'akari'}, 'akari/controls.js', 'untouched'), 'untouched')
+
+    def test_head_mouse_is_our_own_source_on_every_page(self):
+        self.assertEqual(self.texts['headmouse.js'], (ROOT / 'adapters/headmouse.js').read_text())
+        pages = [n for n in self.names if n.startswith('games/') and n.endswith('.html')]
+        self.assertGreater(len(pages), 30)
+        for name in pages:
+            page = self.texts[name]
+            root = posixpath.relpath('.', posixpath.dirname(name))
+            self.assertEqual(page.count(f'<script src="{root}/headmouse.js"></script></body>'), 1, name)
+            # The games still see no camera; only the head mouse is handed one.
+            self.assertIn("Object.defineProperty(window,'MINIMAL_HEADMOUSE_MEDIA'", page, name)
+            self.assertIn("Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:undefined});", page, name)
+
+    def test_settings_shared_and_privacy_says_so(self):
+        self.assertIn("'minimal-headmouse.v1'])", self.texts['bootstrap.js'])
+        self.assertIn("frame.allow = 'fullscreen; camera';", self.texts['collection.js'])
+        privacy = self.texts['privacy.html']
+        self.assertIn('This build has one camera input, the head mouse', privacy)
+        self.assertIn('there is no face model and nothing is downloaded', privacy)
+        self.assertNotIn('MediaPipe', privacy)
+        self.assertNotIn('This is the camera-free build. It has no camera input', privacy)
+
+    def test_head_mouse_needs_legacy_camera_disabled_and_anchors_hold(self):
+        from headmouse_recipe import transform as head_mouse
+        game = {'id': 'akari', 'camera': False, 'headMouse': True}
+        with self.assertRaises(ValueError):
+            head_mouse(game, 'akari/index.html', '<html><body></body></html>', '../..')
+        self.assertEqual(head_mouse({'id': 'akari', 'headMouse': True}, 'akari/index.html', 'untouched', '../..'), 'untouched')
+        self.assertEqual(head_mouse({'id': 'akari', 'camera': False}, 'akari/index.html', 'untouched', '../..'), 'untouched')
 
 
 class ShippedPageTests(unittest.TestCase):
@@ -645,8 +676,10 @@ class PackageOffersOnlyWhatWorksTests(unittest.TestCase):
             self.assertNotRegex(page, r'<a\b[^>]*href="(?:https?:|mailto:)', 'nothing on the page needs the network or another app')
         self.assertIn('Camera images are processed on this device, by MediaPipe Face Landmarker', full)
         self.assertIn('They are never saved, uploaded or shared.', full)
-        self.assertIn('This is the camera-free build. It has no camera input', free)
-        for word in ['MediaPipe', 'Eye tracker', 'The app asks for the camera']:
+        self.assertIn('This build has one camera input, the head mouse', free)
+        self.assertIn('The app asks for the camera, for the head mouse', free)
+        self.assertIn('They are never saved, uploaded or shared', free)
+        for word in ['MediaPipe', 'Eye tracker']:
             self.assertNotIn(word, free)
         # No build offers the Eye tracker choice (test_eye_tracker_is_not_offered), so neither page describes it.
         self.assertNotRegex(full, r'(?i)eye tracker|helper program')
@@ -654,11 +687,15 @@ class PackageOffersOnlyWhatWorksTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 privacy_page(broken, True)
         # The page's facts, where they are kept: no score service in any build made here, no network permission on
-        # Android, the camera permission in the full flavor only.
+        # Android, and optional camera hardware in both flavors.
         self.assertEqual(json.loads((ROOT / 'web/settings.json').read_text()), {'apiBase': ''}, 'privacy.html says scores stay on the device')
         manifest = (ROOT / 'android/app/src/main/AndroidManifest.xml').read_text()
-        self.assertEqual(re.findall(r'<uses-permission android:name="([^"]+)"', manifest), ['android.permission.VIBRATE'])
-        self.assertEqual(re.findall(r'<uses-permission android:name="([^"]+)"', (ROOT / 'android/app/src/full/AndroidManifest.xml').read_text()), ['android.permission.CAMERA'])
+        self.assertEqual(re.findall(r'<uses-permission android:name="([^"]+)"', manifest),
+                         ['android.permission.CAMERA', 'android.permission.VIBRATE'])
+        for feature in ['camera.any', 'camera', 'camera.autofocus']:
+            self.assertRegex(manifest, rf'<uses-feature\s+android:name="android\.hardware\.{re.escape(feature)}"\s+android:required="false"')
+        gradle = (ROOT / 'android/app/build.gradle.kts').read_text()
+        self.assertRegex(gradle, r'create\("fdroid"\) \{[^}]*buildConfigField\("boolean", "CAMERA_INPUT", "true"\)')
         # The library opens it from Settings, and the page is in both builds' manifests.
         self.assertIn("fetch('privacy.html')", (ROOT / 'web/collection.js').read_text())
         for root in (self.full, self.free):

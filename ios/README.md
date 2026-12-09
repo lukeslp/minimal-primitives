@@ -21,7 +21,7 @@ browser build makes it, like the Android app. Builds go out through TestFlight a
 - If the collection cannot be loaded (a failed navigation, or a missing page), the
   shell shows "The games could not load." with Retry instead of a blank screen. The
   library does the same when its own data cannot be read.
-- Identity: `com.oneimpossiblethingatatime.minimalprimitives`, version 0.5.22 (build 42), matching Android,
+- Identity: `com.oneimpossiblethingatatime.minimalprimitives`, version 0.5.23 (build 43), matching Android,
   team 596T7J7FB6, iPhone and iPad.
 
 ## Build
@@ -39,9 +39,9 @@ For the TestFlight upload script, set `MINIMAL_ASC_CONFIG` to a JSON file with
 `ios/scripts/testflight.sh BUILD_NUMBER` from a logged-in macOS session with the
 signing keychain unlocked. The build number must exceed the previous upload.
 
-The app icon comes from the Hexsweeper Sphere tile, as on Android:
-`swift ios/tools/draw-icons.swift` from the repository root redraws it into
-`Assets.xcassets`.
+The app icon is "four primitives", as on Android: `python3 tools/icons.py`
+from the repository root renders it from `tools/icon/app-icon.svg` into
+`Assets.xcassets` (it needs resvg and Pillow).
 
 The loader is the Minimal index's opening. The launch screen is its first frame,
 the ground alone: `LaunchBackground`, white in light appearance and black in

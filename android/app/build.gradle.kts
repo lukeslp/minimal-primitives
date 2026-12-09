@@ -69,8 +69,8 @@ android {
     }
 
     // full: the whole collection with camera input (the browser build, the
-    // direct download). fdroid: the camera-free collection from
-    // `python3 tools/build.py --variant fdroid`, with no CAMERA permission and
+    // direct download). fdroid: the collection from
+    // `python3 tools/build.py --variant fdroid`, with the head mouse as its only camera input and
     // its own version, built unsigned for F-Droid's reproducible-build check and
     // signed afterwards with apksigner. Both keep the same application id.
     flavorDimensions += "build"
@@ -83,7 +83,7 @@ android {
             dimension = "build"
             versionCode = appValue("FDROID_VERSION_CODE").toInt()
             versionName = appValue("FDROID_VERSION_NAME")
-            buildConfigField("boolean", "CAMERA_INPUT", "false")
+            buildConfigField("boolean", "CAMERA_INPUT", "true")
         }
     }
 
