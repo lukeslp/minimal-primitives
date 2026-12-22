@@ -335,7 +335,9 @@
     // Faint hairline borders round every tile, under the lines and tints, shown
     // when the setting is on. A turning ring's borders turn with it; a tile's
     // own turns and nudges leave its border still.
+    // They lie under the ring's outline, which follows the same edges.
     const borders = svg('g', { class: 'borders', 'aria-hidden': true }, board), still = svg('g', {}, borders); rims = new Map();
+    board.insertBefore(borders, guides);
     for (const k of current.rings || []) rims.set(k, svg('g', { 'data-ring': k, transform: 'rotate(0 0 0)' }, borders));
     for (const t of shape.tiles) svg('polygon', { class: 'tile-border', points: hex(t, 1) }, rims.get(E.ring(t.q, t.r)) || still);
     // On the first boards each tile's edge shows until the first turn, so the

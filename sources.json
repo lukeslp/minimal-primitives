@@ -298,7 +298,7 @@
       "id": "notan",
       "title": "Notan",
       "repository": "lukeslp/game-riffs",
-      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
+      "commit": "3ed09e86abfa31784d88be2b6e0e33bf12afd22d",
       "entry": "notan/index.html",
       "runtime": {
         "id": "notan",
@@ -389,8 +389,8 @@
         {
           "path": "notan/index.html",
           "source": "notan/index.html",
-          "sha256": "6aab4a43935f0845d115c912b59ae0eea84a91ac70a74a35a858b076b9fc76ab",
-          "bytes": 12639
+          "sha256": "ab37b5fbf563adfacd4d620808de7cfae226827004dca43cf52f2aaeb2cab7c0",
+          "bytes": 12696
         },
         {
           "path": "notan/levels.js",
@@ -419,8 +419,8 @@
         {
           "path": "notan/paint-input.js",
           "source": "notan/paint-input.js",
-          "sha256": "94f8a0feee32c574bc54c272915702f5e5e0febdc3253d74d13c6b28521d054e",
-          "bytes": 4189
+          "sha256": "3e1387ceb2cb5048f0a3e947a3cf7602776407e4db87e8f8d911f175ec26ec51",
+          "bytes": 4854
         },
         {
           "path": "notan/plus-levels.js",
@@ -2917,7 +2917,7 @@
       "id": "tangles",
       "title": "Tangles",
       "repository": "lukeslp/game-riffs",
-      "commit": "4cc2dad9ac5d70eac4d02cbd23e85ce20eeb13df",
+      "commit": "3ed09e86abfa31784d88be2b6e0e33bf12afd22d",
       "entry": "tangles/index.html",
       "runtime": {
         "id": "loop",
@@ -3057,20 +3057,20 @@
         {
           "path": "tangles/index.html",
           "source": "loop/index.html",
-          "sha256": "068d4cac52d8d42c1ed7e3fa8a466684ef935f533d9d90de2b68ee70c9d6e26a",
+          "sha256": "6398a99044954f9c8dbe9ea57c2472a1d1014bcc2dcc44fffb25ceb3a0ebb6c8",
           "bytes": 6163
         },
         {
           "path": "tangles/loop.css",
           "source": "loop/loop.css",
-          "sha256": "abab5929831eb295e1598897b12863cb6cd0717a1ae0918700860d0f6ec5827a",
-          "bytes": 10725
+          "sha256": "57f6faa955946d2a1cab77801bd2ac864382b25425baf3d4e49dacbb75643212",
+          "bytes": 11128
         },
         {
           "path": "tangles/loop.js",
           "source": "loop/loop.js",
-          "sha256": "3a4cd88676d02af91583ac3f5cfd7199e0f6c99d9d7230c13ab3ec044ad8e949",
-          "bytes": 103916
+          "sha256": "c098123c9002137ae20fb42b14f17e6522c0b62bdfbabe8cade7d965ce5f1041",
+          "bytes": 104029
         },
         {
           "path": "tangles/og.png",

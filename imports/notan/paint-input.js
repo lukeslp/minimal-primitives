@@ -1,7 +1,7 @@
 /* Shared pointer painting for the puzzle and practice rows. No storage or solution access. */
 (function () {
   'use strict';
-  const toggle = (v, mark) => v === (mark ? 2 : 1) ? 0 : (mark ? 2 : 1);
+  const value = mark => mark ? 2 : 1, toggle = (v, mark) => v === value(mark) ? 0 : value(mark);
   function bind(o) {
     const {root, state: s} = o;
     const point = e => {
@@ -10,9 +10,14 @@
         y: Math.max(0, Math.min(h - 1e-6, (e.clientY-b.top)/b.height*h))};
     };
     const index = p => Math.floor(p.y)*o.size().w+Math.floor(p.x);
+    // A press changes its own square, set or not. Once it reaches another square it is a
+    // drag, and every square it crosses, the one it began on included, goes by what it held
+    // when the drag began. A fill drag begun on a filled square clears the filled ones; any
+    // other drag sets the blank ones. The rest stay as they were.
     function paint(i) {
       if (o.locked?.(i)) return;
-      s.drag.painted.add(i); s.cells[i]=s.drag.to; o.render(i);
+      const d=s.drag,was=d.snap[i],erase=d.value===1&&d.snap[d.start]===1;
+      d.painted.add(i); s.cells[i]=!d.moved?d.to:erase?(was===1?0:was):was||d.value; o.render(i);
     }
     function move(e) {
       const d=s.drag, a=d.point, b=point(e), ts=[0,1];
@@ -24,7 +29,7 @@
       ts.sort((a,b)=>a-b);
       const visit=t=>{
         const i=index({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
-        if(i!==d.start)d.moved=true;
+        if(i!==d.start&&!d.moved){d.moved=true;paint(d.start);}
         paint(i); return i;
       };
       for(let n=1;n<ts.length;n++)if(ts[n]-ts[n-1]>1e-10)visit((ts[n]+ts[n-1])/2);
@@ -47,7 +52,8 @@
         s.cells=d.before; if(d.double)s.undo.push(d.snap);
         s.lastTap=null; o.restore(); return;
       }
-      s.undo.push(d.snap); if(s.undo.length>400)s.undo.shift();
+      // A drag that finds nothing to set changes nothing, so it adds no Undo step.
+      if(d.snap.some((v,i)=>v!==s.cells[i])){s.undo.push(d.snap); if(s.undo.length>400)s.undo.shift();}
       if(d.tap&&!d.moved)s.lastTap={i:d.start,time:performance.now(),snap:d.snap};
       o.commit([...d.painted]);
     }
@@ -62,8 +68,8 @@
       const double=e.button===0&&last&&last.i===i&&performance.now()-last.time<=300&&s.undo.at(-1)===last.snap;
       s.lastTap=null;
       const before=Int8Array.from(s.cells),snap=double?s.undo.pop():Int8Array.from(s.cells);
-      const to=double?toggle(snap[i],true):toggle(snap[i],e.button===2?!s.mark:s.mark);
-      s.drag={id:e.pointerId,start:i,to,snap,before,double,painted:new Set(),point:pt,tap:e.button===0&&!double,moved:false};
+      const mark=double||(e.button===2?!s.mark:!!s.mark);
+      s.drag={id:e.pointerId,start:i,to:toggle(snap[i],mark),value:value(mark),snap,before,double,painted:new Set(),point:pt,tap:e.button===0&&!double,moved:false};
       o.start?.(); o.focus?.(i);
       try{root.setPointerCapture(e.pointerId);}catch(_){}
       paint(i);
@@ -71,7 +77,7 @@
         const pending={id:e.pointerId,timer:0};
         pending.timer=setTimeout(()=>{
           if(s.pending!==pending||!s.drag)return;
-          s.pending=null; s.drag.to=toggle(s.drag.snap[i],!s.mark); s.drag.tap=false;
+          s.pending=null; s.drag.to=toggle(s.drag.snap[i],!s.mark); s.drag.value=value(!s.mark); s.drag.tap=false;
           paint(i); o.preview?.([i]);
         },380);
         s.pending=pending;
