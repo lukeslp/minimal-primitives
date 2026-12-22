@@ -30,8 +30,16 @@ and What Color pick up the same fix.
   Hexsweeper have no fold code, and Slant's `duo-layout.css` has been empty on
   purpose since 2026-11-14.
 - **Outer display (folded).** iOS puts a full-height column for the corner camera
-  and status bar on the right (about 83 pt). The library and its sheets pad by the
-  side safe-area insets (PR 112, in `collection.css`), so nothing sits under it.
+  and status bar on the right (about 84 pt). Since 2026-12-08 the app uses it, as
+  the Notan, Slant and Hexsweeper apps do (Luke, 2026-11-30: use the full screen,
+  including that column): `CollectionViewController.fillScreen()` cancels the side
+  and bottom insets in portrait (side insets in landscape too on a hinged device),
+  so the library and every game center on the whole screen and their bars run to
+  both edges. Only the camera dot itself (about 11 pt into the column, at the top)
+  is kept clear: every frame gets the column width as `--front-column`, sheet
+  headers pad by it, and the library's gear stops at the dot. From PR 112 to
+  0.5.23 the library and games padded by the inset instead, which left an empty
+  strip and put content off center.
 - **Orientation.** Phones play in portrait; the open inner display (669×951 pt)
   is not phone-sized, so it turns freely (PR 105).
 

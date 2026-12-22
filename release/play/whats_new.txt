@@ -1,5 +1,7 @@
-Minimal Primitives has a new icon: a dot, a line, an arc and a square.
+Fixes for three problems a player reported.
 
-The library follows the web collection's order, and when you leave a game, keyboard and screen reader focus goes back to its tile.
+Notan: dragging to fill a line skips the squares you've marked as empty. Start the drag on a filled square to clear filled squares instead.
+
+Tangles: the lowest tile now takes a tap anywhere on it, and a turning ring's outline shows over the tile borders.
 
 Saved boards and progress are kept.

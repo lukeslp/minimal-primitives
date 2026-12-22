@@ -80,6 +80,8 @@ final class CollectionViewController: UIViewController, WKNavigationDelegate, WK
         #endif
         view = webView
         duo.attach(to: webView)
+        watchHinge()
+        watchFrontColumn()
     }
 
     override func viewDidLayoutSubviews() {
@@ -94,7 +96,91 @@ final class CollectionViewController: UIViewController, WKNavigationDelegate, WK
         // made-up fold (a 24 pt band across the middle) so the layouts can be photographed.
         if let pose = UserDefaults.standard.string(forKey: "MPDuoSimulate") { duo.simulated = Self.simulatedFold(pose, in: view.bounds.size) }
         #endif
+        fillScreen()
         duo.refresh()
+    }
+
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        fillScreen()
+    }
+
+    /// The collection uses the whole screen, as the Notan, Slant and Hexsweeper apps do. On an iPhone Duo the
+    /// folded front screen reserves a full-height column beside its corner camera (about 84 pt of side safe area),
+    /// and every device reserves a band above the home indicator. The library and the games pad themselves with
+    /// env(safe-area-inset-*), so those areas stayed empty and the games' bars stopped short of the edge. In
+    /// portrait the side insets (only the folded Duo has any) and the bottom inset are cancelled; on a device with
+    /// a hinge the side insets are cancelled in landscape too. Landscape keeps its bottom inset, a landscape iPhone
+    /// keeps its side insets (the Dynamic Island), and the top inset always stays.
+    private var hasHinge = false
+
+    private func watchHinge() {
+        if #available(iOS 27.1, *) {
+            view.addInteraction(UIHingeInteraction { [weak self] _, update in
+                MainActor.assumeIsolated {
+                    self?.hasHinge = update.hinge != nil
+                    self?.fillScreen()
+                }
+            })
+        }
+    }
+
+    private func fillScreen() {
+        // The window's insets are the system's own, whatever this controller has cancelled.
+        guard let system = view.window?.safeAreaInsets else { return }
+        let size = view.bounds.size
+        let portrait = size.height > size.width
+        let sides = portrait || hasHinge
+        let want = UIEdgeInsets(top: 0, left: sides ? -system.left : 0,
+                                bottom: portrait ? -system.bottom : 0, right: sides ? -system.right : 0)
+        if want != additionalSafeAreaInsets { additionalSafeAreaInsets = want }
+        let column = portrait ? max(system.left, system.right) : 0
+        if column != frontColumn {
+            frontColumn = column
+            tellFrontColumn()
+        }
+    }
+
+    /// The folded Duo's camera sits in the top corner of the column the pages now cover, about 11 pt in from the
+    /// column's edge. Nothing in play reaches it, but a sheet's close button and the library's gear would. Every frame (the library and the game inside it) gets the column's
+    /// width as --front-column and pads its sheet headers by it, so a close button sits beside the camera.
+    private var frontColumn: CGFloat = 0
+
+    private func watchFrontColumn() {
+        let content = webView.configuration.userContentController
+        content.addUserScript(WKUserScript(source: """
+            (function () {
+              var style = document.createElement('style');
+              style.textContent = 'html[data-front-column] :is(.sheet-head,dialog.sheet>header){padding-right:calc(var(--front-column) + 4px)!important}'
+                + 'html[data-front-column] .help-overlay{padding-right:var(--front-column)!important}'
+                + 'html[data-front-column] #library .gear{right:calc(var(--front-column) - 10px)!important}'
+                + 'html[data-front-column] #scores .close{margin-right:var(--front-column)!important}';
+              document.head.appendChild(style);
+              var width = 0;
+              try { width = window.top.__minimalFrontColumn || 0; } catch (e) {}
+              document.documentElement.style.setProperty('--front-column', width + 'px');
+              document.documentElement.toggleAttribute('data-front-column', width > 0);
+            })();
+            """, injectionTime: .atDocumentEnd, forMainFrameOnly: false))
+    }
+
+    private func tellFrontColumn() {
+        let width = Int(frontColumn.rounded())
+        // The main frame keeps the width for frames that load later, and hands it to the frames already open.
+        // Same-origin frames take it directly; the insets changing inside a frame is no resize there, so each
+        // frame also gets one, for games that fit their board in script.
+        webView.evaluateJavaScript("""
+            window.__minimalFrontColumn = \(width);
+            (function set(win) {
+              try {
+                var root = win.document.documentElement;
+                root.style.setProperty('--front-column', '\(width)px');
+                root.toggleAttribute('data-front-column', \(width) > 0);
+                win.dispatchEvent(new Event('resize'));
+                for (var i = 0; i < win.frames.length; i++) set(win.frames[i]);
+              } catch (e) {}
+            })(window);
+            """, completionHandler: nil)
     }
 
     #if DEBUG
@@ -241,6 +327,8 @@ final class CollectionViewController: UIViewController, WKNavigationDelegate, WK
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         duo.resend()
+        // A width sent before the library loaded went to the document it replaced.
+        tellFrontColumn()
         #if DEBUG
         if checkFolder == nil, let name = UserDefaults.standard.string(forKey: "MPCheck"), webView.url?.path == "/index.html" {
             checkFolder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent(name, isDirectory: true)

@@ -1,0 +1,1 @@
+Fixes for three problems a player reported. Notan: dragging to fill a line skips the squares you've marked as empty. Start the drag on a filled square to clear filled squares instead. Tangles: the lowest tile now takes a tap anywhere on it, and a turning ring's outline shows over the tile borders. Saved boards and progress are kept.
