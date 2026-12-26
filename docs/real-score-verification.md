@@ -1,7 +1,6 @@
 # Real score verification
 
-Disposable acceptance audit, October 14, 2026.
-This file reports integration failures and main-owned fixes.
+The October 14, 2026 tests covered score submission and recovery after a failed request.
 
 The target is selected by `MINIMAL_ROOT`, otherwise this worktree. No service,
 runtime, adapter, imported snapshot or deployment file is changed by these tests.

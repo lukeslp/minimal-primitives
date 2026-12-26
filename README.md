@@ -106,6 +106,13 @@ output arguments shown in their source comments. After a build,
 ZIP. See [parity coverage](docs/parity-review.md) and
 [score coverage](docs/real-score-verification.md).
 
+## Head mouse test
+
+Run `node --test tests/headmouse-browser.test.cjs` with Playwright Core and its
+Chromium build installed. The test uses Chromium’s simulated camera. To use an
+existing installation, set `MINIMAL_PLAYWRIGHT` to the module path and
+`MINIMAL_CHROME` to the browser executable.
+
 ## Scores
 
 Scores stay on the device unless a score service is configured. `server/` is an
