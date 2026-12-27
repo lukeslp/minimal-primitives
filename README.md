@@ -1,6 +1,6 @@
 # Minimal Primitives
 
-[itch.io](https://lukesteuber.itch.io/minimal-primitives) · [Android download](https://dr.eamer.dev/downloads/apps/minimal-primitives/) · [F-Droid repository](https://dr.eamer.dev/downloads/fdroid/)
+[itch.io](https://lukesteuber.itch.io/minimal-primitives) · [Android download](https://dr.eamer.dev/downloads/apps/minimal-primitives/) · [F-Droid](https://f-droid.org/packages/com.oneimpossiblethingatatime.minimalprimitives/)
 
 Small puzzle games, collected into one offline package for the browser,
 Android and iOS.
